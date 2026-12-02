@@ -109,7 +109,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | Gap | Evidence | Source |
 |---|---|---|
 | Keyword and Top search p95 742 ms and 735 ms at 10x seed, against the 300 ms NFR9 target. The IR NFR1 limit is 3,000 ms, which they meet. Cause: `ts_rank_cd` over about 18,000 matching rows; an index does not help | SRCH-TC23 (the only Fail in 4.5) | `docs/testing/load/2026-10-29_latency.md`, ADR 0090, ADR 0112, `docs/chapter6/limitations.md` |
-| NFR4 and NFR5 wait on UAT, which has not run: five participants (P1 to P5), 5 to 9 Dec | `docs/testing/traceability.md` (all UAT cells pending) | ADR 0111, #86 |
+| NFR4 and NFR5 wait on UAT, which has not run: one anonymous round of 20+ students and 1 lecturer plus up to 3 experts, 5 to 9 Dec | `docs/testing/traceability.md` (all UAT cells pending) | ADR 0114 (supersedes 0111), #86 |
 | At 50 virtual users search p95 was 4,727 ms, over the 3 s of FR5 and NFR1. Recorded as beyond UAT scale | SRCH-TC10 | `docs/testing/load/2026-10-22_local.md` |
 | Feed reported empty when run locally; `db:up` and `UAT_RESET_DATABASE` reported failing in PowerShell. Not reproduced in this audit, so **unverified** | none | `run-logs/realign_2026-12-02/decisions_digest.md` (30 Nov, user) |
 | FR8 survey figure: 62% (20 selections) is correct, as in the IR (owner, 2 Dec). The report's 19 (59.4%) is wrong and must be fixed in the report lane | IR Table 14; report draft Table 33 | `docs/OPEN_QUESTIONS.md` (20 Oct) |
