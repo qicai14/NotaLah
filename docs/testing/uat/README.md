@@ -3,6 +3,13 @@
 User acceptance test plan, participant results and sign-off (Ch 5.4). The plan and results are filled in during
 Finalisation; this page covers the data the participants use.
 
+## Demo and UAT sessions (#175)
+
+`vp run demo:reset` wipes and reseeds a separate database, `notalah_demo`, on the same local Postgres (creating it on
+first use), and `vp run demo` runs the app on it. Run the reset before each participant. Both work in PowerShell and
+need no environment variables beyond `.env`. The reset opts in to `notalah_demo` by exact name through the guard below,
+and refuses production or a `DATABASE_URL` on another machine. Accounts and notes are those of the seed below.
+
 ## UAT seed (#82)
 
 Adds UAT accounts, 3 modules and 14 published notes and 1 hidden note (with valid slide decks) to the database `DATABASE_URL` points at.
