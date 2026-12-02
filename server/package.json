@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@notalah/shared": "workspace:*",
-    "@sentry/node": "11.8.0",
+    "@sentry/node": "11.19.0",
     "aws4fetch": "1.0.20",
     "bcryptjs": "3.0.3",
     "compression": "1.8.2",
