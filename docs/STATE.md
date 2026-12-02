@@ -43,7 +43,7 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 2 Dec:
 | spec auditor, setup auditor (Opus) | SPEC.md and tech-stack.md vs IR; agent setup vs cai suite | FR1-33 built; NFR1 3 s met, 300 ms is NFR9 (limitation); option C recommended |
 | testers, scribes, reviewer (Sonnet) | baselines, ADRs 0111-0112, review of #178 | server 491+, client 221+, E2E 8/8 |
 | ticket sessions (Sonnet) | #173, #145/#175, #176/#177, #146, #186/#187 | merged; sessions archived |
-| owner decisions | spec audit, search target, CI advisory, UAT 5 (superseded 3 Dec by 20+ anonymous, ADR 0114), landscape, option C | FR20-33/NFR6-10 confirmed; R41 future work; supervisor verbal OK; FR8 62% |
+| owner decisions | spec audit, search target, CI advisory, UAT 5 (superseded 3 Dec by 20+ anonymous, ADR 0115), landscape, option C | FR20-33/NFR6-10 confirmed; R41 future work; supervisor verbal OK; FR8 62% |
 
 ## Waiting on the user
 - Book meeting #3 (week of 7 Dec) with supervisor sign-off of the additions on the agenda; log meetings #2 and #3 on PG Bank.

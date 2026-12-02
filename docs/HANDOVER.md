@@ -9,7 +9,7 @@ Read [STATE.md](STATE.md) first (live ledger, open work table), then [PLAN.md](P
   #183 (#176 E2E-TC4), #184 (#177 CLI-TC104), #182 (#146 Ch 4: 32 use cases, 64 Mermaid diagrams), #188 (#186 varied
   rich seed: 15 notes, 11 at 16:9), #189 (#187 editor tool tests). #110 closed. 37 merged remote branches deleted.
 - `vp run check` green on main; owner ran `vp run demo:reset` on 2 Dec after #188.
-- ADRs: 0111 (UAT five participants, superseded 3 Dec), 0112 (300 ms search stretch not met; IR NFR1 3 s met); 0113 reserved by #185; 0114 reserved for the 3 Dec UAT plan (supersedes 0111); 0115 reserved for the expert deployment (changes D82). Next free: 0116.
+- ADRs: 0111 (UAT five participants, superseded 3 Dec), 0112 (300 ms search stretch not met; IR NFR1 3 s met); 0113 reserved by #185; 0114 reserved by #190 (ffmpeg pin); 0115 reserved for the 3 Dec UAT plan (supersedes 0111); 0116 reserved for the expert deployment (changes D82). Next free: 0117.
 
 ## First moves for the next orchestrator (in order)
 1. Check `get_usage`; start ticket work only under 75% of the 5-hour window.
@@ -53,7 +53,7 @@ Full text: `../run-logs/realign_2026-12-02/handoff-2026-12-03.md` (sections "FIN
   Model the form on Jennifer Chok's UAT form and standard SUS. Moderated timed sessions and expert-review method dropped.
 - 3 disclosed experts (optional if not confirmed by ~6 Dec), thanked with consent: test a deployed copy in their own
   time with lecturer accounts; separate short form (SUS + 3-4 teaching-use questions + comments).
-- Deployment for the experts only: free tier, timebox 3-4 Dec, base `render.yaml` and the #120 note, new ADR 0115 (changes
+- Deployment for the experts only: free tier, timebox 3-4 Dec, base `render.yaml` and the #120 note, new ADR 0116 (changes
   D82), security-reviewer pass, AI caps on; fallback: experts test on localhost.
 - Rework the UAT pack (#86, branch `claude/86-uat-pack-949347`) to this plan.
 - Report references to use in Phase 3: structure template in `FYP_Resources/FYP_Pack/3.0_TEMPLATES_FOR_FINAL_DOCUMENTATION/`,

@@ -7,7 +7,7 @@ dates. History: `sprints/`, `DECISIONS.md`, `adr/`.
 ## Endpoint
 On 16 Dec:
 - **Code:** a frozen, green `main` that runs locally from a clean clone.
-- **UAT:** one anonymous round, 20+ students and 1 lecturer on localhost, plus up to 3 named experts on a deployed copy (ADR 0114, supersedes 0111).
+- **UAT:** one anonymous round, 20+ students and 1 lecturer on localhost, plus up to 3 named experts on a deployed copy (ADR 0115, supersedes 0111).
 - **Report:** Chapters 1-6 complete in the `.docx`, with every scope change against the IR justified, Chapter 5 evidence (25 screenshots and 3 code snippets (targets), unit test and UAT tables) and Chapter 6.
 - **Submission files:** named according to the `fyp-standards` skill.
 
@@ -61,7 +61,7 @@ gantt
 ## Phase 2: UAT and meeting #3 (5-9 Dec)
 - **Gate:** 20+ anonymous UAT responses (students and 1 lecturer; 5-10 min hands-on on the owner's localhost, then
   one short Google Form with SUS and ranked vs chronological relevancy and satisfaction); up to 3 named experts test a
-  deployed copy (deployed 3-4 Dec, ADR 0115) and fill a short expert form; results in `testing/uat/` (#86).
+  deployed copy (deployed 3-4 Dec, ADR 0116) and fill a short expert form; results in `testing/uat/` (#86).
 - **Meeting #3** (week of 7 Dec): demo and interim UAT results; logged on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)
