@@ -1,17 +1,17 @@
 # docs/testing/uat
 
-User acceptance testing for Chapter 5.4: five participants, 5 to 9 December 2026 (#86, ADR 0111). No results are
-recorded until the sessions run.
+User acceptance testing for Chapter 5.4 (#86, ADR 0115): an anonymous round with at least 20 students and 1 lecturer,
+and an optional review by up to 3 disclosed experts. No results are recorded until it runs.
 
 | File | Contents |
 |---|---|
-| [plan.md](plan.md) | Objectives, participants, schedule, setup checklist, roles, timing and scoring |
-| [consent-and-info.md](consent-and-info.md) | Participant information sheet and consent form |
-| [scripts/student.md](scripts/student.md) | P1 to P3: UAT-S1 to UAT-S6 |
-| [scripts/lecturer.md](scripts/lecturer.md) | P4: UAT-L1 to UAT-L5 |
-| [scripts/admin.md](scripts/admin.md) | P5: UAT-A1 to UAT-A3 |
-| [results-template.md](results-template.md) | Result tables, SUS, NFR4, NFR5 and summary |
-| [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 time saved with the assistant (#122) |
+| [plan.md](plan.md) | Method, measures, chronological baseline, facilitator checklist, limitations |
+| [consent.md](consent.md) | Consent wording for respondents and experts |
+| [cards/student.md](cards/student.md), [lecturer](cards/lecturer.md), [admin](cards/admin.md), [expert](cards/expert.md) | One task card per role |
+| [forms/respondent-form.md](forms/respondent-form.md), [expert](forms/expert-form.md) | Google Form questions |
+| [results-template.md](results-template.md), `results/*.csv` | Result tables and CSV columns |
+| [analysis.md](analysis.md) | Scoring and Chapter 5 analysis |
+| [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 timing (#122), not run under ADR 0115 |
 
 The rest of this page covers the data the participants use.
 
