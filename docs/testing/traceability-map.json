@@ -184,6 +184,13 @@
       "UAT-L3"
     ]
   ],
+  "FR32": [
+    "Not a survey finding: IR 3.3.3.3, show the ranking through its effects (D24 modify, R6)",
+    [
+      "CLI-TC104"
+    ],
+    []
+  ],
   "NFR1": [
     "D4: results under 3 seconds, 71.9%",
     [
