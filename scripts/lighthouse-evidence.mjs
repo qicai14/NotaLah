@@ -6,30 +6,29 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { USERS, uatPassword } from '../server/src/scripts/uat/data.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const origin = process.env.LH_ORIGIN ?? 'http://localhost:5173';
-// The seed default lives in server/src/scripts/uat/data.ts; read it from there so it is not repeated here.
-const password =
-  process.env.UAT_PASSWORD ??
-  /DEFAULT_UAT_PASSWORD = '([^']+)'/.exec(readFileSync(path.join(root, 'server/src/scripts/uat/data.ts'), 'utf8'))?.[1];
-
 // Pages named after the UAT tasks they belong to (docs/chapter4/4.5_test_cases.md section 4.5.2).
 export const PAGES = [
   { id: 'login', as: null, url: '/login' },
   { id: 'S3-feed-guest', as: null, url: '/' },
   { id: 'S4-search', as: null, url: '/search' },
-  { id: 'S2-editor', as: 'uat.student1@mail.apu.edu.my', url: '/notes/new' },
-  { id: 'S5-messages', as: 'uat.student1@mail.apu.edu.my', url: '/messages' },
-  { id: 'L2-feed-lecturer', as: 'uat.lecturer@mail.apu.edu.my', url: '/' },
-  { id: 'A2-reports', as: 'uat.admin@mail.apu.edu.my', url: '/admin/reports' },
+  { id: 'S2-editor', as: 'daniel@gmail.com', url: '/notes/new' },
+  { id: 'S5-messages', as: 'daniel@gmail.com', url: '/messages' },
+  { id: 'L2-feed-lecturer', as: 'aisha@gmail.com', url: '/' },
+  { id: 'A2-reports', as: 'admin@gmail.com', url: '/admin/reports' },
 ];
+
+// Accounts and passwords come from the UAT seed, so they are not repeated here.
+export const loginFor = (email) => ({ email, password: uatPassword(USERS.find((u) => u.email === email).role) });
 
 async function sessionCookie(email) {
   const res = await fetch(`${origin}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'notalah' },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(loginFor(email)),
   });
   if (!res.ok) throw new Error(`login ${email}: ${res.status}`);
   return res.headers
