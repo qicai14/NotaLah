@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
 import { app } from '../../src/app';
+import { assetRefs } from '../../src/features/notes/assetRefs';
 import { pool } from '../../src/lib/pool';
 import { NOTES, USERS, toDeck, uatPassword } from '../../src/scripts/uat/data';
 import { seedUat } from '../../src/scripts/uat/seed';
@@ -20,7 +21,8 @@ afterAll(() => pool.end());
 const counts = async () => {
   const { rows } = await pool.query<Record<string, string>>(
     `SELECT (SELECT COUNT(*) FROM "USER_T") AS users, (SELECT COUNT(*) FROM "POST_T") AS posts,
-            (SELECT COUNT(*) FROM "SLIDE_T") AS slides, (SELECT COUNT(*) FROM "HASHTAG_T") AS tags, (SELECT COUNT(*) FROM "REPORT_T") AS reports`,
+            (SELECT COUNT(*) FROM "SLIDE_T") AS slides, (SELECT COUNT(*) FROM "HASHTAG_T") AS tags, (SELECT COUNT(*) FROM "REPORT_T") AS reports,
+            (SELECT COUNT(*) FROM "ASSET_T") AS assets, (SELECT COUNT(*) FROM "POST_ASSET_T") AS links`,
   );
   return rows[0];
 };
@@ -54,7 +56,7 @@ describe('UAT seed', () => {
   });
 
   it('OPS-TC22: the UAT seed never wipes data or resets an existing password', async () => {
-    for (const f of ['seed.ts', 'data.ts']) {
+    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts']) {
       const src = readFileSync(new URL(`../../src/scripts/uat/${f}`, import.meta.url), 'utf8');
       expect(src, f).not.toMatch(/TRUNCATE|DELETE|DROP\s/i);
       expect(src, f).not.toMatch(/UPDATE\s+"(USER_T|MODULE_T)"|SET\s+usr_password_hash/i);
@@ -81,6 +83,70 @@ describe('UAT seed', () => {
     expect(rows[0]).toEqual({ usr_role: 'lecturer', usr_lecturer_status: 'approved' });
     const { rows: stored } = await pool.query<{ sld_doc: unknown }>(`SELECT sld_doc FROM "SLIDE_T"`);
     expect(stored.length).toBeGreaterThan(NOTES.length);
+  });
+
+  it('OPS-TC31: most seeded notes are landscape and every seeded image is a stored upload of its note', async () => {
+    const decks = NOTES.map((n) => toDeck(n));
+    expect(decks.filter((d) => d.aspect === '16:9').length).toBeGreaterThan(NOTES.length / 2);
+    expect(decks.some((d) => d.aspect === '4:5')).toBe(true);
+    const slides = decks.flatMap((d) => d.slides);
+    const types = new Set(slides.flatMap((s) => s.elements.map((e) => e.type)));
+    expect([...types].sort()).toEqual(['code', 'image', 'line', 'shape', 'table', 'text']);
+    expect([...new Set(slides.map((s) => s.background.kind))].sort()).toEqual(['color', 'gradient', 'image']);
+
+    // No two notes look alike: each has its own opening background and pictures no other note uses.
+    expect(new Set(decks.map((d) => JSON.stringify(d.slides[0].background))).size).toBe(NOTES.length);
+    const pictures = NOTES.map((n) => {
+      const names = new Set<string>();
+      toDeck(n, (name) => (names.add(name), 1));
+      return [...names];
+    });
+    expect(pictures.every((names) => names.length > 0)).toBe(true);
+    expect(new Set(pictures.flat()).size).toBe(pictures.flat().length);
+
+    await seedUat(pool);
+    const { rows: notes } = await pool.query<{ title: string; aspect: string }>(
+      `SELECT pst_title AS title, pst_aspect AS aspect FROM "POST_T"`,
+    );
+    for (const row of notes) expect(row.aspect, row.title).toBe(NOTES.find((n) => n.title === row.title)!.aspect);
+
+    const { rows: stored } = await pool.query<{
+      id: number;
+      slides: Parameters<typeof assetRefs>[0];
+      links: number[];
+      email: string;
+    }>(
+      `SELECT p.pst_id AS id, (SELECT usr_email FROM "USER_T" WHERE usr_id = p.pst_usr_id) AS email,
+              (SELECT jsonb_agg(s.sld_doc) FROM "SLIDE_T" s WHERE s.sld_pst_id = p.pst_id) AS slides,
+              ARRAY(SELECT pas_ast_id FROM "POST_ASSET_T" WHERE pas_pst_id = p.pst_id ORDER BY 1) AS links
+       FROM "POST_T" p`,
+    );
+    for (const note of stored) {
+      expect([...new Set(assetRefs(note.slides).map((r) => r.id))].sort((a, b) => a - b)).toEqual(note.links);
+    }
+    // "Starvation" is only in a table cell.
+    const { rows: found } = await pool.query<{ title: string }>(
+      `SELECT pst_title AS title FROM "POST_T" WHERE pst_search_doc @@ websearch_to_tsquery('english', 'starvation')`,
+    );
+    expect(found).toEqual([{ title: 'Process scheduling algorithms' }]);
+
+    // Each note's author reads its pictures through the asset route (a hidden note is theirs alone).
+    const cookies = new Map<string, string>();
+    for (const note of stored.filter((n) => n.links.length > 0)) {
+      if (!cookies.has(note.email)) {
+        const author = USERS.find((u) => u.email === note.email)!;
+        const login = await request(app)
+          .post('/api/auth/login')
+          .set(CSRF)
+          .send({ email: author.email, password: uatPassword(author.role) });
+        cookies.set(note.email, ([] as string[]).concat(login.headers['set-cookie'] ?? []).join('; '));
+      }
+      for (const id of note.links) {
+        const file = await request(app).get(`/api/assets/${id}/file`).set('Cookie', cookies.get(note.email)!);
+        expect(file.status, `asset ${id}`).toBe(200);
+        expect(file.headers['content-type']).toBe('image/webp');
+      }
+    }
   });
 
   it('OPS-TC26: the default UAT password is refused in production', () => {
