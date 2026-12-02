@@ -7,6 +7,7 @@ import { EditedBadge } from '../../components/EditedBadge';
 import { LecturerBadge } from '../../components/LecturerBadge';
 import { MusicChip } from '../../components/MusicChip';
 import { NoteActions } from '../../components/NoteActions';
+import { isLandscape, viewerVars } from '../../components/board/geometry';
 import { SlideCarousel } from '../../components/board/SlideCarousel';
 import { VerifiedPill } from '../../components/VerifiedPill';
 import { api } from '../../lib/api';
@@ -45,8 +46,9 @@ function useViewLogger(noteId: number, guest: boolean) {
 }
 
 /**
- * One full-height feed card (wireframes 09, 13): verified mark and "Why this note?" on top, the slides, then the
- * caption; the action rail sits to its right. Memoised: a card re-renders only when its own note changes.
+ * One feed card per viewport (wireframes 09, 13): verified mark and "Why this note?" on top, the slides, then the
+ * caption; the action rail sits to its right. Full height on phones; on desktop it is sized to the note's own aspect
+ * (#185). Memoised: a card re-renders only when its own note changes.
  */
 export const NoteCard = memo(function NoteCard({
   item: initial,
@@ -92,9 +94,11 @@ export const NoteCard = memo(function NoteCard({
     <article
       ref={ref}
       aria-labelledby={titleId}
-      className="flex h-full snap-start snap-always items-end justify-center gap-2 px-2 pt-topbar pb-3 md:gap-5 md:px-6 md:pb-6"
+      // The top row, module line and caption need 13rem around a wide slide and 16rem in a narrow card; music adds 3rem.
+      style={viewerVars(item.aspect, '100cqh', (isLandscape(item.aspect) ? 13 : 16) + (item.music ? 3 : 0))}
+      className="flex h-full snap-start snap-always items-end justify-center gap-2 px-2 pt-topbar pb-3 md:grid md:grid-cols-[auto_auto] md:content-center md:gap-5 md:px-6 md:pb-6 md:[container-type:size] lg:px-22"
     >
-      <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-card shadow-(--shadow-card) md:aspect-[9/16] md:max-w-[34rem] md:flex-none md:rounded-2xl">
+      <div className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-card shadow-(--shadow-card) md:h-auto md:max-h-[100cqh] md:w-[min(100cqw_-_5rem,max(22rem,var(--fit-w)_+_1.625rem))] md:rounded-2xl">
         {(item.verified || item.editedSinceVerification || item.aiAssisted || (item.components && weights)) && (
           <div className="flex min-h-14 items-center justify-between gap-2 px-3 pt-3">
             <span className="flex flex-wrap items-center gap-2">
@@ -113,7 +117,7 @@ export const NoteCard = memo(function NoteCard({
           </div>
         )}
 
-        <div className="relative flex min-h-0 flex-1 flex-col justify-center py-2 max-md:bg-media-backdrop md:px-6">
+        <div className="relative flex min-h-0 flex-1 flex-col justify-center py-2 max-md:bg-media-backdrop md:flex-initial md:px-3">
           {item.module && (
             <p className="mb-2 text-caption font-semibold text-muted-foreground max-md:hidden">
               {item.module.code}
@@ -121,7 +125,7 @@ export const NoteCard = memo(function NoteCard({
             </p>
           )}
           {item.music && <MusicChip music={item.music} className="mb-2 self-start max-md:mx-3" />}
-          <div className="min-h-0 flex-1">
+          <div className="min-h-0 flex-1 md:aspect-(--ratio) md:w-[min(100%,var(--fit-w))] md:flex-initial md:self-center">
             <SlideCarousel
               slides={item.slides}
               aspect={item.aspect}

@@ -85,6 +85,15 @@ describe('Notes', () => {
     expect(empty).toMatchObject({ title: 'Empty', slideCount: 0, cover: null });
   });
 
+  it('NOTE-TC96: a new note saved without an aspect is 16:9; 4:5 and 9:16 are still kept when asked for', async () => {
+    const uid = await insertUser();
+    const bare = await post(uid, { title: 'No aspect', status: 'draft' });
+    expect(bare.status).toBe(201);
+    expect(bare.body.note.aspect).toBe('16:9');
+    for (const aspect of ['4:5', '9:16'])
+      expect((await post(uid, { title: aspect, status: 'draft', aspect })).body.note.aspect).toBe(aspect);
+  });
+
   it('NOTE-TC6: valid public note is published with normalised hashtags and ordered slides', async () => {
     const uid = await insertUser({ displayName: 'Author' });
     const res = await post(uid, await publishBody());

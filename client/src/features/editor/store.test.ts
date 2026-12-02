@@ -74,7 +74,11 @@ describe('editor store', () => {
   });
 
   it('NOTE-TC59: changing the aspect scales and centres content to fit', () => {
-    const deck = { ...emptyDeck(), slides: [{ ...emptyDeck().slides[0], elements: [rect('el-000001', 0)] }] };
+    const deck = {
+      ...emptyDeck(),
+      aspect: '4:5' as const,
+      slides: [{ ...emptyDeck().slides[0], elements: [rect('el-000001', 0)] }],
+    };
     const wide = reaspect(deck, '16:9'); // 1250 -> 562.5 high: s = 0.45
     const e = wide.slides[0].elements[0];
     expect(wide.aspect).toBe('16:9');
