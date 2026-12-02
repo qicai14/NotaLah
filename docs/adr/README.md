@@ -23,3 +23,6 @@ Architecture overview (summaries that link the D-entries and the code): [0101](0
 [0108](0108-local-first-demo-deploy-optional.md) local-first deployment,
 [0109](0109-note-anchored-messaging.md) messaging,
 [0110](0110-dependency-cruiser-architecture-rules.md) dependency rules.
+
+Late decisions: [0111](0111-uat-participants-raised-to-five.md) UAT participants raised to five (supersedes the count
+in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stretch target (NFR9) not met.

@@ -188,8 +188,6 @@
     "D4: results under 3 seconds, 71.9%",
     [
       "SRCH-TC10",
-      "SRCH-TC22",
-      "SRCH-TC23",
       "OPS-TC13"
     ],
     [
@@ -226,6 +224,14 @@
     [
       "RANK-TC8",
       "RANK-TC33"
+    ],
+    []
+  ],
+  "NFR9": [
+    "Internal stretch target from #78, not in the IR: search p95 under 300 ms at 10x load; not met (SRCH-TC23)",
+    [
+      "SRCH-TC22",
+      "SRCH-TC23"
     ],
     []
   ]
