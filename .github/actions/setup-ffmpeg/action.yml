@@ -11,7 +11,8 @@ runs:
         SHA256: 3bd3f0fbc19de29dc1ab395ca8539cd4f202d6a95be6a7ff7a8e2ddb966f92da
       run: |
         cd "$RUNNER_TEMP"
-        curl -fsSL --retry 3 --retry-all-errors --connect-timeout 15 --max-time 100 -o ffmpeg.tar.xz \n          "https://github.com/BtbN/FFmpeg-Builds/releases/download/$RELEASE/$ASSET"
+        curl -fsSL --retry 3 --retry-all-errors --connect-timeout 15 --max-time 100 -o ffmpeg.tar.xz \
+          "https://github.com/BtbN/FFmpeg-Builds/releases/download/$RELEASE/$ASSET"
         echo "$SHA256  ffmpeg.tar.xz" | sha256sum -c -
         mkdir -p ffmpeg
         tar -xJf ffmpeg.tar.xz -C ffmpeg --strip-components 2 --wildcards '*/bin/ffmpeg' '*/bin/ffprobe'
