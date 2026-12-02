@@ -74,7 +74,16 @@
     [
       "NOTE-TC6",
       "NOTE-TC8",
-      "NOTE-TC31"
+      "NOTE-TC31",
+      "CLI-TC110",
+      "CLI-TC111",
+      "CLI-TC112",
+      "CLI-TC113",
+      "CLI-TC114",
+      "CLI-TC115",
+      "CLI-TC116",
+      "CLI-TC117",
+      "CLI-TC118"
     ],
     [
       "UAT-S2"
