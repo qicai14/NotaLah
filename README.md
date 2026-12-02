@@ -16,6 +16,25 @@ vp run dev                  # builds shared, then shared watch + server :4000 + 
 ```
 Check: `curl http://localhost:4000/api/health/db` returns `{"status":"ok","db":"up"}`.
 
+### Demo
+After `.env` and `vp install` above, with Docker Desktop running (PowerShell or any shell):
+
+```sh
+vp run demo:reset           # starts Postgres, then wipes and seeds the demo database notalah_demo
+vp run demo                 # the app on notalah_demo: http://localhost:5173 (stop any other vp run dev first)
+```
+The seed gives 14 posts in the feed and these logins:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@gmail.com | admin123 |
+| Lecturer | aisha@gmail.com | lecturer123 |
+| Student | daniel@gmail.com, priya@gmail.com, weijie@gmail.com | student123 |
+
+`UAT_PASSWORD`, if set, replaces all three passwords. `vp run demo:reset` erases everything in `notalah_demo` and
+never touches the dev database `notalah`; it refuses a `DATABASE_URL` that is not on this machine. Plain
+`vp run dev` still uses `notalah`. Details: [docs/testing/uat/README.md](docs/testing/uat/README.md).
+
 ### First administrator
 Admins cannot self-register (D6). Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12+ chars, upper, lower case
 and a digit) and `ADMIN_NAME` in your local `.env` (or the shell), then run
