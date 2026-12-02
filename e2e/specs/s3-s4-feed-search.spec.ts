@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { checkAxe } from '../helpers/axe';
 import { MODULE_CODE, SEED_HASHTAG } from '../helpers/accounts';
 import { login } from '../helpers/login';
@@ -30,15 +30,29 @@ test('E2E-TC3 S3: like, comment on and save a note from the feed', async ({ page
   await checkAxe(page, 'S3-feed-saved'); // the Saved state's name must contain its caption (#164)
 });
 
+/**
+ * Types a query and waits up to 15 s for the search request it causes, so a slow answer does not run into the 5 s limit
+ * of the result check that follows (#176). A non-200 search fails here by name. TC4 does not guard latency (NFR1 is
+ * measured elsewhere).
+ */
+async function search(page: Page, q: string) {
+  const answered = page.waitForResponse(
+    (r) => {
+      const url = new URL(r.url());
+      return url.pathname === '/api/search' && url.searchParams.get('q') === q;
+    },
+    { timeout: 15_000 },
+  );
+  await page.getByRole('searchbox').fill(q);
+  expect((await answered).status(), `search for ${q}`).toBe(200);
+}
+
 test('E2E-TC4 S4: find notes by module code and by hashtag', async ({ page }) => {
   await login(page, 'student2');
   await page.goto('/search');
 
   await timed('S4-module', async () => {
-    await page
-      .getByLabel(/search/i)
-      .first()
-      .fill(MODULE_CODE);
+    await search(page, MODULE_CODE);
     // The seed has four UAT101 notes; waiting on the count stops the previous results satisfying the check.
     await expect(page.getByRole('status').filter({ hasText: '4 results shown' })).toBeVisible();
   });
@@ -46,10 +60,7 @@ test('E2E-TC4 S4: find notes by module code and by hashtag', async ({ page }) =>
   await checkAxe(page, 'S4-search-module');
 
   await timed('S4-hashtag', async () => {
-    await page
-      .getByLabel(/search/i)
-      .first()
-      .fill(`#${SEED_HASHTAG}`);
+    await search(page, `#${SEED_HASHTAG}`);
     await expect(page.getByRole('status').filter({ hasText: '14 results shown' })).toBeVisible();
   });
   await shoot(page, 'S4', 'search-hashtag');
