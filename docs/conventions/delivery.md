@@ -1,7 +1,7 @@
 # Delivery: branches, commits, PRs, decisions
 
 - Work comes from GitHub issues. One issue, one branch `<type>/<issue#>-<slug>` (`feat`, `fix`, `chore`, `docs`),
-  one PR whose body says `Closes #<issue>`. Never commit to `main` (a ruleset enforces PRs and green CI).
+  one PR whose body says `Closes #<issue>`. This name overrides `/cai:ticket`'s `<issue#>-<slug>`. Never commit to `main` (a ruleset enforces PRs and green CI).
 - Lean change: the smallest diff that fully solves the issue; no speculative options or abstractions.
 - Before opening or merging a PR: merge `origin/main` into the branch, resolve conflicts there, and run
   `vp run check`, `vp run -r test`, `vp run -r build`. Merge only on green CI.

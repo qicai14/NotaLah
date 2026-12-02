@@ -1,6 +1,6 @@
 {
   "env": {
-    "PONYTAIL_SUBAGENT_MATCHER": "^(implementer|frontend|general-purpose|claude)$"
+    "PONYTAIL_SUBAGENT_MATCHER": "^(cai:implementer|implementer|frontend|general-purpose|claude)$"
   },
   "permissions": {
     "additionalDirectories": [".."]
@@ -24,7 +24,9 @@
   "askUserQuestionTimeout": "5m",
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "academic-research-skills@academic-research-skills": true
+    "academic-research-skills@academic-research-skills": true,
+    "humanizer@humanizer": true,
+    "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
     "academic-research-skills": {

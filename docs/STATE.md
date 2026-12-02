@@ -7,9 +7,10 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md).
 ## Now (updated 2 Dec 2026)
 - **Phase:** 0, Realign (2 Dec). Submission is Wed 16 Dec, 11:59 pm: 14 days left.
 - **Scope:** frozen on 2 Dec (user). From now on, only fixes, #145 (demo logins), #173 (dependency advisories) and UAT-blocking bugs.
-- **Workflow:** code through `/cai:ticket` (cai-home `cai:*` agents, Matt Pocock's `tdd` and `code-review` as tools);
-  report through the project's `writer` agent and `fyp-standards` skill; Markdown drafts in `../FYP_Submissions/drafts/`,
-  one `.docx` pass at the end.
+- **Workflow:** code through `/cai:ticket` (cai-home `cai:*` agents, Matt Pocock's `tdd` as a tool), with the
+  `ship-feature` skill as the NotaLah adapter; `cai:escalator` when a test fails twice. Report through the project's
+  `writer` agent and `fyp-standards` skill, `cai:judge` for rubric grading and `cai:verifier` for citations; Markdown
+  drafts in `../FYP_Submissions/drafts/`, one `.docx` pass at the end.
 - **Orchestrator:** Opus medium; Opus high only for spec audit and the final `.docx` pass; Sonnet builds, Haiku looks up.
   Handoff at about 350k context or at a phase checkpoint.
 

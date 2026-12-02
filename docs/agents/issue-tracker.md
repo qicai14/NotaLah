@@ -47,8 +47,10 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 
 ## NotaLah
 
-Repo: `qicai14/NotaLah`. Every issue body has this line:
+Repo: `qicai14/NotaLah`. Every issue body has these lines (template: `.github/ISSUE_TEMPLATE/ticket.md`):
 
 `Traceability: R<n> · FR<n> or "addition (3.3.3.4)" · TC prefix`
+
+`Touches: <files and folders the change may edit, records included>`
 
 Definition of Done: tests pass, no regressions, reachable in the UI (IR §3.1.4.6).

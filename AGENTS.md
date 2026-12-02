@@ -23,6 +23,10 @@ subject search, a slide-note editor and note-anchored messaging. It runs locally
 
 ## Agent skills
 
+### Code tickets
+
+`/cai:ticket <n>` is the single entry point; load the `ship-feature` skill (the NotaLah adapter) before its start step.
+
 ### Issue tracker
 
 GitHub Issues on `qicai14/NotaLah`, via `gh`. See `docs/agents/issue-tracker.md`.
