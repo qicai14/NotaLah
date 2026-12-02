@@ -6,6 +6,7 @@ import type { Pool, PoolClient } from 'pg';
 import { reencodeImage } from '../../features/assets/image';
 import { hashPassword } from '../../features/auth/passport';
 import { assetRefs } from '../../features/notes/assetRefs';
+import { SEARCH_DOC } from '../../features/notes/repository';
 import { storage } from '../../lib/storage';
 import { MODULES, NOTES, REPORTS, USERS, USER_PROGRAMME, toDeck, uatPassword } from './data';
 import type { ImageName } from './slides';
@@ -25,13 +26,13 @@ export interface UatResult {
 
 /**
  * Stores one bundled image as the author's upload, the way the upload route would, and returns its asset id. The key
- * comes from the author and the image name, so a reseed overwrites the same file instead of leaving copies behind.
+ * comes from the database, author and image name, so a reseed overwrites the same file instead of leaving copies behind.
  */
-async function seedImage(client: PoolClient, userId: number, name: ImageName): Promise<number> {
+async function seedImage(client: PoolClient, db: string, userId: number, name: ImageName): Promise<number> {
   const result = await reencodeImage(await readFile(new URL(`./assets/${name}.webp`, import.meta.url)));
   if (!result.ok) throw new Error(`Seed image ${name}: ${result.error}`);
   const { data, width, height } = result.image;
-  const hex = createHash('sha256').update(`uat/${userId}/${name}`).digest('hex');
+  const hex = createHash('sha256').update(`uat/${db}/${userId}/${name}`).digest('hex');
   const uuid = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20, 32)].join('-');
   const key = `i/${uuid}.webp`;
   await storage.put(key, data);
@@ -101,7 +102,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
       const names = new Set<ImageName>();
       toDeck(n, (name) => (names.add(name), 1));
       const assetIds = new Map<ImageName, number>();
-      for (const name of names) assetIds.set(name, await seedImage(client, authorId, name));
+      for (const name of names) assetIds.set(name, await seedImage(client, dbRows[0].db, authorId, name));
       const deck = deckSchema.parse(toDeck(n, (name) => assetIds.get(name)!));
       for (const assetId of new Set(assetRefs(deck.slides).map((r) => r.id))) {
         await client.query(
@@ -125,22 +126,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
          SELECT $1, hsh_id FROM "HASHTAG_T" WHERE hsh_name = ANY($2::TEXT[]) ON CONFLICT DO NOTHING`,
         [id, n.tags],
       );
-      await client.query(
-        `UPDATE "POST_T" p SET pst_search_doc = to_tsvector('english',
-           p.pst_title || ' '
-           || COALESCE((SELECT string_agg(CASE e ->> 'type'
-                                            WHEN 'text' THEN regexp_replace(e ->> 'html', '<[^>]*>', ' ', 'g')
-                                            WHEN 'code' THEN e ->> 'code'
-                                            WHEN 'table' THEN (SELECT string_agg(c, ' ') FROM jsonb_array_elements(e -> 'cells') r,
-                                                                    jsonb_array_elements_text(r) c)
-                                            ELSE e ->> 'alt' END, ' ' ORDER BY s.sld_position, ord)
-                        FROM "SLIDE_T" s, jsonb_array_elements(s.sld_doc -> 'elements') WITH ORDINALITY AS t(e, ord)
-                        WHERE s.sld_pst_id = p.pst_id), '') || ' '
-           || COALESCE((SELECT string_agg(h.hsh_name, ' ') FROM "POST_HASHTAG_T" ph JOIN "HASHTAG_T" h ON h.hsh_id = ph.phs_hsh_id
-                        WHERE ph.phs_pst_id = p.pst_id), ''))
-         WHERE p.pst_id = $1`,
-        [id],
-      );
+      await client.query(`UPDATE "POST_T" p SET pst_search_doc = ${SEARCH_DOC} WHERE p.pst_id = $1`, [id]);
     }
     for (const r of REPORTS) {
       const author = NOTES.find((n) => n.title === r.title)?.author;

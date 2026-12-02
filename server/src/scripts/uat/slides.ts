@@ -1,7 +1,6 @@
 import {
   type Aspect,
   boardHeight,
-  bullets,
   type CodeLang,
   type Deck,
   type El,
@@ -25,7 +24,14 @@ export type ImageName =
   | 'subnet'
   | 'scrum-cycle'
   | 'test-pyramid'
-  | 'threads';
+  | 'threads'
+  | 'join-tables'
+  | 'transfer'
+  | 'cpu-queue'
+  | 'persona'
+  | 'kanban'
+  | 'risk-trend'
+  | 'answer-sheet';
 export type AssetIds = (name: ImageName) => number;
 
 type WithoutId<T> = T extends unknown ? Omit<T, 'id'> : never;
@@ -41,6 +47,9 @@ export interface SlideSpec {
 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, opacity: 1, locked: false });
 
+/** Gives a note its own background: every slide without one gets it. */
+export const tinted = (bg: NonNullable<SlideSpec['bg']>, slides: SlideSpec[]): SlideSpec[] =>
+  slides.map((slide) => ({ bg, ...slide }));
 export const gradient = (from: string, to: string, angle = 135): Fill => ({ kind: 'gradient', from, to, angle });
 export const solid = (color: string): Fill => ({ kind: 'color', color });
 
@@ -56,7 +65,6 @@ export const ul = (...list: string[]) => `<ul>${items(list)}</ul>`;
 export const ol = (...list: string[]) => `<ol>${items(list)}</ol>`;
 export const p = (html: string) => `<p>${html}</p>`;
 export const quote = (html: string) => `<blockquote><p>${html}</p></blockquote>`;
-export { bullets };
 
 type TextProps = Partial<Omit<El<'text'>, 'id' | 'type' | 'html' | 'x' | 'y' | 'w' | 'h'>>;
 

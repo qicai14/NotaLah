@@ -1,5 +1,5 @@
 import type { UatNote } from './data';
-import { b, c, gradient, i, kit, mono, ol, p, quote, s, solid, u, ul } from './slides';
+import { b, c, gradient, i, kit, mono, ol, p, quote, s, solid, tinted, u, ul } from './slides';
 
 /**
  * The seeded notes (#186): mostly 16:9 landscape with a few 4:5 portrait ones, each showing part of what the editor can
@@ -125,7 +125,7 @@ function joins(): UatNote {
     theme: 'howto',
     aspect: '16:9',
     tags: ['uat', 'database', 'sql'],
-    slides: [
+    slides: tinted(gradient('#ecfdf5', '#d1fae5', 150), [
       {
         parts: [
           ...k.title('INNER and LEFT JOIN'),
@@ -178,7 +178,27 @@ function joins(): UatNote {
           }),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Tables that join'),
+          k.image(
+            'join-tables',
+            50,
+            130,
+            530,
+            'A student table linked to a module table, one student without a module',
+          ),
+          k.text(
+            ul(`The ${b('foreign key')} is the link`, `No match means ${mono('NULL')} on the other side`),
+            610,
+            180,
+            340,
+            260,
+            26,
+          ),
+        ],
+      },
+    ]),
   };
 }
 
@@ -241,6 +261,18 @@ function acid(): UatNote {
           ),
         ],
       },
+      {
+        bg: solid('#fff7ed'),
+        parts: [
+          ...k.title('A transfer as a timeline'),
+          k.image('transfer', 280, 115, 440, 'RM 100 moving from account A to account B'),
+          k.line(70, 468, 860, { stroke: '#92400e', strokeWidth: 6 }),
+          ...['BEGIN', 'Debit A', 'Credit B', 'COMMIT'].flatMap((step, n) => [
+            k.shape('ellipse', 90 + n * 255, 462, 36, 36, n === 3 ? '#166534' : '#d97706'),
+            k.text(p(b(step)), 48 + n * 255, 510, 120, 30, 20, { align: 'center' }),
+          ]),
+        ],
+      },
     ],
   };
 }
@@ -255,7 +287,7 @@ function indexes(): UatNote {
     theme: 'plain',
     aspect: '16:9',
     tags: ['uat', 'database', 'index'],
-    slides: [
+    slides: tinted(solid('#ffffff'), [
       {
         parts: [
           ...k.title('What an index does'),
@@ -300,7 +332,7 @@ function indexes(): UatNote {
           ),
         ],
       },
-    ],
+    ]),
   };
 }
 
@@ -317,7 +349,7 @@ function scheduling(): UatNote {
     theme: 'lecture',
     aspect: '16:9',
     tags: ['uat', 'os', 'scheduling'],
-    slides: [
+    slides: tinted(gradient('#f5f3ff', '#e0e7ff', 180), [
       {
         bg: gradient('#1e2a78', '#4338ca', 120),
         parts: [
@@ -361,7 +393,7 @@ function scheduling(): UatNote {
           k.text(p(b('FCFS')), 50, 205, 90, 32, 24),
           ...bar('P1', 150, 468, 190, '#a5b4fc'),
           ...bar('P2', 620, 232, 190, '#fcd34d'),
-          ...bar('P3', 854, 96, 190, '#86efac'),
+          ...bar('P3', 854, 78, 190, '#86efac'),
           k.text(p('Average wait = (0 + 6 + 9) / 3 = 5.0 ms'), 150, 262, 800, 32, 21),
           k.text(p(b('SJF')), 50, 365, 90, 32, 24),
           ...bar('P3', 150, 78, 350, '#86efac'),
@@ -370,7 +402,29 @@ function scheduling(): UatNote {
           k.text(p(`Average wait = (0 + 1 + 4) / 3 = ${c('#166534', b('1.7 ms'))}`), 150, 422, 800, 32, 21),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Process states'),
+          ...[
+            ['New', 50, 150],
+            ['Ready', 200, 150],
+            ['Running', 350, 150],
+            ['Waiting', 200, 320],
+            ['Done', 350, 420],
+          ].flatMap(([label, x, y]) =>
+            k.card(p(b(String(label))), Number(x), Number(y), 120, 70, '#c7d2fe', 20, { align: 'center', color: INK }),
+          ),
+          k.line(172, 173, 26),
+          k.line(322, 173, 26),
+          // Running blocks to Waiting, wakes back to Ready, or finishes.
+          k.line(277, 258, 122, { rotation: 128 }),
+          k.line(212, 258, 96, { rotation: 270 }),
+          k.line(342, 308, 196, { rotation: 90 }),
+          k.text(p('dispatch, block, wake up, exit'), 30, 505, 460, 30, 19, { align: 'center' }),
+          k.image('cpu-queue', 550, 150, 400, 'Three processes in the ready queue before one CPU'),
+        ],
+      },
+    ]),
   };
 }
 
@@ -384,7 +438,7 @@ function paging(): UatNote {
     theme: 'revision',
     aspect: '4:5',
     tags: ['uat', 'os', 'memory'],
-    slides: [
+    slides: tinted(gradient('#fff7ed', '#ffedd5', 180), [
       {
         parts: [
           ...k.title('Paging basics'),
@@ -419,7 +473,7 @@ function paging(): UatNote {
           }),
         ],
       },
-    ],
+    ]),
   };
 }
 
@@ -432,7 +486,7 @@ function tcpUdp(): UatNote {
     theme: 'howto',
     aspect: '16:9',
     tags: ['uat', 'network', 'protocol'],
-    slides: [
+    slides: tinted(gradient('#ecfeff', '#cffafe', 135), [
       {
         parts: [
           ...k.title('TCP'),
@@ -478,7 +532,24 @@ function tcpUdp(): UatNote {
           }),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Where they sit'),
+          ...[
+            ['Application: HTTP, DNS, SMTP', '#0b4f3a'],
+            ['', ''],
+            ['Internet: IP addressing and routing', '#155e75'],
+            ['Link: Ethernet and Wi-Fi', '#334155'],
+          ].flatMap(([label, fill], n) =>
+            label ? k.card(p(b(label)), 150, 135 + n * 100, 700, 84, fill, 24, { align: 'center', color: WHITE }) : [],
+          ),
+          ...k.card(p(b('Transport: TCP')), 150, 235, 342, 84, '#0b7a4b', 24, { align: 'center', color: WHITE }),
+          ...k.card(p(b('Transport: UDP')), 508, 235, 342, 84, '#1d4ed8', 24, { align: 'center', color: WHITE }),
+          k.line(-70, 321, 330, { rotation: 90 }),
+          k.text(p('send'), 20, 500, 150, 30, 19, { align: 'center' }),
+        ],
+      },
+    ]),
   };
 }
 
@@ -607,7 +678,7 @@ function scrum(): UatNote {
     theme: 'lecture',
     aspect: '16:9',
     tags: ['uat', 'agile', 'scrum'],
-    slides: [
+    slides: tinted(gradient('#faf5ff', '#ede9fe', 120), [
       {
         parts: [
           ...k.title('Three roles', { align: 'center' }),
@@ -642,7 +713,7 @@ function scrum(): UatNote {
           ),
         ],
       },
-    ],
+    ]),
   };
 }
 
@@ -656,7 +727,7 @@ function stories(): UatNote {
     theme: 'howto',
     aspect: '4:5',
     tags: ['uat', 'agile', 'requirements'],
-    slides: [
+    slides: tinted(gradient('#f0fdf4', '#fef9c3', 180), [
       {
         parts: [
           ...k.title('The template'),
@@ -703,7 +774,23 @@ function stories(): UatNote {
           }),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Who is it for?'),
+          k.image('persona', 70, 220, 860, 'Persona card: Mei, a second-year student who wants short visual notes'),
+          ...k.card(
+            p(`As ${b('Mei')}, I want to ${u('search by module')}, so that I find revision notes fast.`),
+            70,
+            920,
+            860,
+            230,
+            WHITE,
+            40,
+            { align: 'center' },
+          ),
+        ],
+      },
+    ]),
   };
 }
 
@@ -724,7 +811,7 @@ function sprintPlanning(): UatNote {
     theme: 'plain',
     aspect: '4:5',
     tags: ['uat', 'agile', 'sprint'],
-    slides: [
+    slides: tinted(solid('#f8fafc'), [
       {
         parts: [
           ...list('Before the meeting', [
@@ -735,7 +822,7 @@ function sprintPlanning(): UatNote {
         ],
       },
       {
-        bg: solid('#eef2ff'),
+        bg: solid('#dbeafe'),
         parts: [
           ...list('In the meeting', [
             'Pick stories that fit the capacity',
@@ -744,7 +831,18 @@ function sprintPlanning(): UatNote {
           ]),
         ],
       },
-    ],
+      {
+        bg: gradient('#e2e8f0', '#f8fafc', 180),
+        parts: [
+          ...k.title('The sprint board'),
+          k.image('kanban', 70, 220, 860, 'Kanban board with To do, Doing and Done columns'),
+          ...['Plan', 'Build', 'Review'].flatMap((step, n) => [
+            ...k.card(p(b(step)), 70 + n * 320, 970, 220, 110, '#1e2a78', 34, { align: 'center', color: WHITE }),
+            ...(n < 2 ? [k.line(297 + n * 320, 1013, 86)] : []),
+          ]),
+        ],
+      },
+    ]),
   };
 }
 
@@ -757,7 +855,7 @@ function testingLevels(): UatNote {
     theme: 'revision',
     aspect: '16:9',
     tags: ['uat', 'testing', 'quality'],
-    slides: [
+    slides: tinted(gradient('#f7fee7', '#ecfccb', 160), [
       {
         parts: [
           ...k.title('The pyramid'),
@@ -791,12 +889,12 @@ function testingLevels(): UatNote {
             { align: 'justify' },
           ),
           k.code(
-            'it("totals the cart", () => {\n  const cart = [12, 30];\n  expect(total(cart)).toBe(42);\n});',
-            'javascript',
+            'Task: find a revision note\n\nGiven I am signed in\nWhen I search my module code\nThen I open a note in under\n     one minute',
+            'plaintext',
             500,
-            140,
+            135,
             450,
-            180,
+            245,
             19,
           ),
           ...k.card(
@@ -813,7 +911,28 @@ function testingLevels(): UatNote {
           ),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Red, green, refactor'),
+          ...k.card(p(b('Red')) + p('failing test'), 400, 125, 200, 100, '#991b1b', 22, {
+            align: 'center',
+            color: WHITE,
+          }),
+          ...k.card(p(b('Green')) + p('make it pass'), 650, 380, 200, 100, '#166534', 22, {
+            align: 'center',
+            color: WHITE,
+          }),
+          ...k.card(p(b('Refactor')) + p('tidy the code'), 150, 380, 200, 100, '#1e3a8a', 22, {
+            align: 'center',
+            color: WHITE,
+          }),
+          k.line(560, 290, 170, { rotation: 50 }),
+          k.line(405, 418, 190, { rotation: 180 }),
+          k.line(270, 290, 170, { rotation: 310 }),
+          k.text(p(i('Repeat in small steps')), 350, 310, 300, 36, 23, { align: 'center' }),
+        ],
+      },
+    ]),
   };
 }
 
@@ -830,7 +949,7 @@ function risk(): UatNote {
     theme: 'journal',
     aspect: '16:9',
     tags: ['uat', 'project', 'risk'],
-    slides: [
+    slides: tinted(gradient('#fdf2f8', '#fce7f3', 135), [
       {
         parts: [
           ...k.title('Identify and rate'),
@@ -864,7 +983,15 @@ function risk(): UatNote {
           k.text(ul(`Assign an ${b('owner')} to each risk`, `Review ${u('every sprint')}`), 50, 385, 900, 130, 26),
         ],
       },
-    ],
+      {
+        parts: [
+          ...k.title('Watch the trend'),
+          k.image('risk-trend', 50, 130, 530, 'Line chart of risk exposure falling across five sprints'),
+          ...k.card(p(b('Falling line')) + p('Responses are working.'), 610, 160, 340, 130, WHITE, 23),
+          ...k.card(p(b('Rising line')) + p('Raise it at the review.'), 610, 320, 340, 130, WHITE, 23),
+        ],
+      },
+    ]),
   };
 }
 
@@ -878,12 +1005,13 @@ function copiedAnswers(): UatNote {
     aspect: '4:5',
     hidden: true,
     tags: ['uat', 'moderation'],
-    slides: [
+    slides: tinted(solid('#f3f4f6'), [
       {
         parts: [
           k.shape('triangle', 400, 130, 200, 180, '#fbbf24'),
           k.text(p(b('!')), 400, 190, 200, 100, 76, { align: 'center', color: INK }),
           k.text(p('Past exam answers'), 70, 370, 860, 80, 52, { align: 'center' }),
+          k.image('answer-sheet', 270, 850, 460, 'An exam paper stamped as copied'),
           k.text(
             ul(
               'Answers copied from a past paper',
@@ -891,14 +1019,14 @@ function copiedAnswers(): UatNote {
               'Hidden by moderation, reports still open',
             ),
             70,
-            520,
+            490,
             860,
-            400,
+            330,
             38,
           ),
         ],
       },
-    ],
+    ]),
   };
 }
 
