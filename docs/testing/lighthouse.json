@@ -1,5 +1,5 @@
 {
-  "measured": "2026-11-26T03:47:33.754Z",
+  "measured": "2026-12-02T15:35:12.085Z",
   "lighthouse": "13.6.0",
   "results": {
     "login": {
@@ -25,28 +25,28 @@
     },
     "S2-editor": {
       "url": "/notes/new",
-      "signedInAs": "uat.student1",
+      "signedInAs": "daniel",
       "finalUrl": "/notes/new",
       "accessibility": 100,
       "failed": []
     },
     "S5-messages": {
       "url": "/messages",
-      "signedInAs": "uat.student1",
+      "signedInAs": "daniel",
       "finalUrl": "/messages",
       "accessibility": 100,
       "failed": []
     },
     "L2-feed-lecturer": {
       "url": "/",
-      "signedInAs": "uat.lecturer",
+      "signedInAs": "aisha",
       "finalUrl": "/",
       "accessibility": 100,
       "failed": []
     },
     "A2-reports": {
       "url": "/admin/reports",
-      "signedInAs": "uat.admin",
+      "signedInAs": "admin",
       "finalUrl": "/admin/reports",
       "accessibility": 100,
       "failed": []

@@ -4,7 +4,7 @@ Method: `vp run test:lighthouse` starts the same stack as the E2E suite (Docker 
 reseeded by `server#uat:reset`, Vite dev server, AI stub), then `scripts/lighthouse-evidence.mjs` runs Lighthouse 13.6.0
 (accessibility category only, headless Chromium from Playwright, Lighthouse default settings, which emulate a mobile device) once per page.
 Signed-in pages use the session cookie of a real login as the seeded UAT user, and the run fails if a signed-in page is
-redirected. Results: [`lighthouse.json`](lighthouse.json). Run on 26 Nov 2026, Windows 11, AMD Ryzen 3 3300X, 16 GB.
+redirected. Results: [`lighthouse.json`](lighthouse.json). Run on 2 Dec 2026, Windows 11, AMD Ryzen 3 3300X, 16 GB.
 
 | UAT page | URL | Signed in as | Final path | Accessibility score | Failed audits |
 | --- | --- | --- | --- | --- | --- |

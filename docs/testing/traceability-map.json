@@ -74,7 +74,9 @@
     [
       "NOTE-TC6",
       "NOTE-TC8",
-      "NOTE-TC31"
+      "NOTE-TC31",
+      "NOTE-TC96",
+      "CLI-TC105"
     ],
     [
       "UAT-S2"
@@ -108,7 +110,9 @@
     [
       "FEED-TC1",
       "RANK-TC9",
-      "RANK-TC15"
+      "RANK-TC15",
+      "E2E-TC9",
+      "CLI-TC108"
     ],
     [
       "UAT-S3"
