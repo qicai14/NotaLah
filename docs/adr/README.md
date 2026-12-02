@@ -25,4 +25,5 @@ Architecture overview (summaries that link the D-entries and the code): [0101](0
 [0110](0110-dependency-cruiser-architecture-rules.md) dependency rules.
 
 Late decisions: [0111](0111-uat-participants-raised-to-five.md) UAT participants raised to five (supersedes the count
-in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stretch target (NFR9) not met.
+in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stretch target (NFR9) not met,
+[0113](0113-checksum-pinned-static-ffmpeg-in-ci.md) checksum-pinned ffmpeg in CI.
