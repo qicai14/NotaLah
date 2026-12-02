@@ -31,14 +31,18 @@ test('E2E-TC3 S3: like, comment on and save a note from the feed', async ({ page
 });
 
 /**
- * Types a query and waits for the search request it causes. The response has no 5 s assertion limit (the test timeout
- * bounds it), so a slow API cannot fail the result check that follows, and a refused or failed search fails here by name.
+ * Types a query and waits up to 15 s for the search request it causes, so a slow answer does not run into the 5 s limit
+ * of the result check that follows (#176). A non-200 search fails here by name. TC4 does not guard latency (NFR1 is
+ * measured elsewhere).
  */
 async function search(page: Page, q: string) {
-  const answered = page.waitForResponse((r) => {
-    const url = new URL(r.url());
-    return url.pathname === '/api/search' && url.searchParams.get('q') === q;
-  });
+  const answered = page.waitForResponse(
+    (r) => {
+      const url = new URL(r.url());
+      return url.pathname === '/api/search' && url.searchParams.get('q') === q;
+    },
+    { timeout: 15_000 },
+  );
   await page.getByRole('searchbox').fill(q);
   expect((await answered).status(), `search for ${q}`).toBe(200);
 }
