@@ -1,5 +1,5 @@
-import type { UatNote } from './data';
-import { b, c, gradient, i, kit, mono, ol, p, quote, s, solid, tinted, u, ul } from './slides';
+import type { Deck } from '@notalah/shared';
+import { b, c, gradient, i, kit, mono, ol, p, quote, s, type SlideSpec, solid, tinted, u, ul } from './slides';
 
 /**
  * The seeded notes (#186): mostly 16:9 landscape with a few 4:5 portrait ones, each showing part of what the editor can
@@ -13,6 +13,18 @@ const S3 = 'weijie@gmail.com';
 const [DB, OS, AG] = ['UAT101-3-2', 'UAT102-3-2', 'UAT103-3-2'] as const;
 const WHITE = '#ffffff';
 const INK = '#111827';
+
+export interface UatNote {
+  title: string;
+  author: typeof L | typeof S1 | typeof S2 | typeof S3;
+  module: typeof DB | typeof OS | typeof AG;
+  theme: Deck['theme'];
+  aspect: Deck['aspect'];
+  tags: string[];
+  slides: SlideSpec[];
+  /** Hidden by moderation: the admin's suspend step targets its author. */
+  hidden?: true;
+}
 
 function normalisation(): UatNote {
   const k = kit('lecture', '16:9');

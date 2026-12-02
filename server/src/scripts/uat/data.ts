@@ -1,6 +1,6 @@
 import type { Deck } from '@notalah/shared';
-import { NOTES } from './notes';
-import { type AssetIds, buildDeck, type SlideSpec } from './slides';
+import { NOTES, type UatNote } from './notes';
+import { type AssetIds, buildDeck } from './slides';
 
 export type UatRole = 'admin' | 'lecturer' | 'student';
 /** Public per-role defaults (admin123, lecturer123, student123), for a local demo only. */
@@ -31,18 +31,6 @@ export const MODULES = [
   { code: 'UAT103-3-2', name: 'Agile Software Development', programme: USER_PROGRAMME },
 ] as const;
 
-export interface UatNote {
-  title: string;
-  author: (typeof USERS)[number]['email'];
-  module: (typeof MODULES)[number]['code'];
-  theme: Deck['theme'];
-  aspect: Deck['aspect'];
-  tags: string[];
-  slides: SlideSpec[];
-  /** Hidden by moderation: the admin's suspend step targets its author. */
-  hidden?: true;
-}
-
 export interface UatReport {
   reporter: (typeof USERS)[number]['email'];
   title: string;
@@ -50,7 +38,7 @@ export interface UatReport {
   details: string;
 }
 
-export { NOTES };
+export { NOTES, type UatNote };
 
 /** The note's deck; the default asset id only stands in when validating before the images are stored. */
 export const toDeck = (n: UatNote, assetId: AssetIds = () => 1): Deck =>
