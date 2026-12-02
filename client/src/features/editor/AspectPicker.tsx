@@ -6,15 +6,15 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useEditor } from './store';
 
 const ASPECT_LABELS: Record<Aspect, string> = {
+  '16:9': '16:9 Widescreen',
   '4:5': '4:5 Portrait',
   '9:16': '9:16 Full screen',
-  '16:9': '16:9 Widescreen',
 };
 
 const ASPECT_HINTS: Record<Aspect, string> = {
-  '4:5': 'Fills a feed card; the default.',
+  '4:5': 'A tall page, like a handout.',
   '9:16': 'Fills a phone screen top to bottom.',
-  '16:9': 'Lecture slides and screenshots.',
+  '16:9': 'Fills a desktop screen; the default.',
 };
 /** The outline drawn for each size, in a 28 x 28 box. */
 const ASPECT_ICON: Record<Aspect, { w: number; h: number }> = {
