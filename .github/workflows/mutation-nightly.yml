@@ -74,7 +74,7 @@ jobs:
           node-version: '24'
           cache: true
       - name: Install ffmpeg (video upload tests)
-        run: for i in 1 2 3; do timeout 100 sh -c 'sudo apt-get update && sudo apt-get install -y ffmpeg' && exit 0; sleep 5; done; exit 1
+        uses: ./.github/actions/setup-ffmpeg
       - run: vp install && touch .env
       - run: psql -h localhost -U notalah -d postgres -c "CREATE DATABASE notalah_test"
       - name: Restore the incremental file (later nights only re-run changed code)
