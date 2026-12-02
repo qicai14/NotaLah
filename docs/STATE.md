@@ -35,6 +35,7 @@ One row per session or subagent the orchestrator starts. Newest last.
 | 2 Dec | orchestrator | owner decisions | #110 closed; 3 stale worktrees removed; remote branch deletion left to owner (hook blocks it); CI e2e/mutation stay advisory until Phase 4 |
 | 2 Dec | scribe (Sonnet) | ADR 0111 (UAT 5, 5-9 Dec), 0112 (300 ms stretch not met), traceability re-map | done; NFR1 2/2, NFR9 1/2; `vp run check` pass |
 | 2 Dec | tester (Sonnet) | server tests, E2E, demo seed path | server 491 pass; E2E 8/8 (TC4 flaked once: #176); uat:reset refuses dev DB (#175); feed works after uat:seed |
+| 2 Dec | owner | spec-audit decisions | FR20-33/NFR6-10 confirmed; R41 cut to future work; supervisor verbal OK on additions; FR8 = 62% |
 
 ## Phase 1 queue (one `/cai:ticket` session each)
 1. PR #145 demo logins: rebase on main, review, merge.
@@ -46,5 +47,4 @@ One row per session or subagent the orchestrator starts. Newest last.
 - UAT: confirm 4 peers and book the lecturer session (#86). Participants are anonymised as P1-P5 with role and
   demographic only.
 - Run the remote-branch deletion command (the guard hook blocks it for agents).
-- Answer the spec-audit decisions: FR20+ numbers, FR31-33 numbers, R41 cut, FR8 survey figure (20 or 19).
 - Book meeting #3 and put supervisor sign-off on the additions on its agenda; (week of 7 Dec); log meeting #2 (12 Nov) on PG Bank.
