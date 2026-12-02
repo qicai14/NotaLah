@@ -17,7 +17,7 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md).
 | Phase | Window | Exit criterion | Status |
 |---|---|---|---|
 | 0 Realign | 2 Dec | STATE.md, SPEC.md, tech-stack.md, scope ledger vs IR, PLAN.md roadmap merged | in progress |
-| 1 Code complete | 3-4 Dec | all checks and E2E green on main, #145 and #173 closed, feature freeze tagged | pending |
+| 1 Code complete | 3-4 Dec | all checks and E2E green on main, #145 and #173 closed, feature freeze tagged `v1.0-uat` | pending |
 | 2 UAT + meeting #3 | 5-9 Dec | 5 participants (4 peers, 1 lecturer) done, results in `testing/uat/`; meeting #3 held and logged | pending |
 | 3 Report | 3-13 Dec | Chapters 1-6 drafted, report-lane issues closed, `.docx` pass done | pending |
 | 4 Package | 14-16 Dec | deliverables named and checked, submitted | pending |
@@ -33,7 +33,7 @@ One row per session or subagent the orchestrator starts. Newest last.
 | 2 Dec | report inventory (Haiku) | dissertation state | Ch 1-4 in `.docx` (dated 15 Oct); Ch 5-6 placeholders; 5 activity + 5 sequence diagrams; 149 screenshots; 0 code snippets; no UAT results |
 | 2 Dec | spec auditor (Opus high) | SPEC.md, tech-stack.md vs IR | done: FR1-18 built; NFR1-3 built; NFR4-5 wait on UAT; FR19-33 additions built; R41 not built; NFR1 is 3 s in the IR (met), 300 ms is stretch NFR9 |
 | 2 Dec | orchestrator | owner decisions | #110 closed; 3 stale worktrees removed; remote branch deletion left to owner (hook blocks it); CI e2e/mutation stay advisory until Phase 4 |
-| 2 Dec | scribe (Sonnet) | ADR 0111 (UAT 5, 5-9 Dec), 0112 (300 ms stretch not met), traceability re-map | done; NFR1 2/2, NFR9 1/2; `vp run check` pass |
+| 2 Dec | scribe (Sonnet) | ADR 0111 (UAT 5, 5-9 Dec), 0112 (300 ms stretch not met), traceability re-map | done; NFR1 2 of 2 TCs passing, NFR9 1 of 2; `vp run check` pass |
 | 2 Dec | tester (Sonnet) | server tests, E2E, demo seed path | server 491 pass; E2E 8/8 (TC4 flaked once: #176); uat:reset refuses dev DB (#175); feed works after uat:seed |
 | 2 Dec | owner | spec-audit decisions | FR20-33/NFR6-10 confirmed; R41 cut to future work; supervisor verbal OK on additions; FR8 = 62% |
 

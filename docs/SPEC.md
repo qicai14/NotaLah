@@ -48,7 +48,7 @@ route, and TC IDs from `docs/chapter4/4.5_test_cases.md`. UAT results do not exi
 
 | ID | Requirement | Source | Status | Evidence | Notes |
 |---|---|---|---|---|---|
-| NFR1 | Search returns within 3 seconds under normal load | IR | built | SRCH-TC10, OPS-TC13; at 10x seed keyword p95 742 ms (SRCH-TC23) | Met at UAT scale. SRCH-TC22 and SRCH-TC23 test the 300 ms stretch target and are traced to NFR9 (ADR 0112). |
+| NFR1 | Search returns within 3 seconds under normal load | IR | built | SRCH-TC10, OPS-TC13 | Met at UAT scale. SRCH-TC22 and SRCH-TC23 test the 300 ms stretch target and are traced to NFR9 (ADR 0112). |
 | NFR2 | The interface works on desktop and mobile displays | IR | built | E2E suite at 1440 and 375 px with axe (`e2e/`); Lighthouse mobile emulation, all UAT pages 100 (`docs/testing/lighthouse.md`) | The 375 px screenshots are reviewed, not asserted. Not tested on a physical phone (unverified). |
 | NFR3 | Verified and subject-relevant material ranks ahead of engagement alone | IR | built | RANK-TC13, RANK-TC33, RANK-TC34, SRCH-TC18 | Met on the labelled seed after ADR 0089 (verified 100%, relevant with V = 0 100%). |
 | NFR4 | Fewer separate apps during a study session | IR | partial | MSG-TC4, MSG-TC15, MSG-TC25, NOTE-TC6 | The TCs show notes and messaging in one app. The apps-per-session measure is UAT only, and UAT has not run. |
@@ -82,7 +82,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | NFR6 | Stop every metered feature before it exceeds a provider's free allowance | D57, D74 (R34), ADR 0093 | built | `usage/`, `/api/admin/usage`; USE-TC1 to USE-TC9, AI-TC11 to AI-TC13 | Caps at 80% of each free tier, with a kill switch. |
 | NFR7 | Sessions use an httpOnly JWT cookie, a CSRF header on writes, rate limits and an idle sign-out | D35, D40, ADR 0104, #93 | built | `auth/`, `client/src/lib/activity.ts`; AUTH-TC13, AUTH-TC14, AUTH-TC16, CLI-TC93, CLI-TC95, CLI-TC96 | Replaces the Authorization header of the original design (D13 reversal). |
 | NFR8 | The whole system runs on one laptop with no accounts or keys | D82, ADR 0108 | built | `vp run db:up`, `vp run dev`; E2E suite against local Postgres and an AI stub | Reported 30 Nov: feed empty locally and `db:up` / `UAT_RESET_DATABASE` failing in PowerShell (unverified here; see Known gaps). |
-| NFR9 | Search and feed p95 under 300 ms at 10x the load seed (20,000 notes) | #78, ADR 0090, ADR 0112 | partial | SRCH-TC22 Pass, OPS-TC19 Pass, OPS-TC20 Pass, SRCH-TC23 Fail | Internal stretch target set by #78, not in the IR. Keyword and Top search miss it. ADR 0112 (user, 2 Dec) keeps the code and revises the target in the report; it calls this the "NFR1 target" and sets no new figure. |
+| NFR9 | Search and feed p95 under 300 ms at 10x the load seed (20,000 notes) | #78, ADR 0090, ADR 0112 | not met (1 of 2 TCs passing) | SRCH-TC22 Pass, OPS-TC19 Pass, OPS-TC20 Pass, SRCH-TC23 Fail | Internal stretch target set by #78, not in the IR. Keyword and Top search miss it. ADR 0112 (user, 2 Dec) keeps the code and revises the target in the report; it calls this the "NFR1 target" and sets no new figure. |
 | NFR10 | No serious or critical accessibility violations on the UAT pages | #81 | built | `e2e/helpers/axe.ts`, E2E-TC2, UI-TC1 to UI-TC3; Lighthouse accessibility 100 on all UAT pages | Lighthouse ran on the dev server; performance was not measured. |
 
 ## Scope changes vs the IR

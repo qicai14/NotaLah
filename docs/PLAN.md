@@ -8,7 +8,7 @@ dates. History: `sprints/`, `DECISIONS.md`, `adr/`.
 On 16 Dec:
 - **Code:** a frozen, green `main` that runs locally from a clean clone.
 - **UAT:** 5 anonymised participants with recorded results.
-- **Report:** Chapters 1-6 complete in the `.docx`, with every scope change against the IR justified, Chapter 5 evidence (25 screenshots, 3 code snippets, unit test and UAT tables) and Chapter 6.
+- **Report:** Chapters 1-6 complete in the `.docx`, with every scope change against the IR justified, Chapter 5 evidence (25 screenshots and 3 code snippets (targets), unit test and UAT tables) and Chapter 6.
 - **Submission files:** named according to the `fyp-standards` skill.
 
 ```mermaid
@@ -21,8 +21,8 @@ gantt
   P0 Realign                      :p0, 2026-12-02, 1d
   P1 Code complete + freeze       :p1, 2026-12-03, 2d
   section UAT
-  P2 UAT sessions (5)             :p2, 2026-12-05, 4d
-  Meeting 3                       :milestone, 2026-12-08, 0d
+  P2 UAT sessions (5)             :p2, 2026-12-05, 5d
+  Meeting 3 (interim UAT results) :milestone, 2026-12-08, 0d
   section Report
   P3a Ch 1-3 fixes                :r1, 2026-12-03, 4d
   P3b Ch 4 diagrams + text        :r2, 2026-12-03, 5d
@@ -54,7 +54,8 @@ gantt
   - PR #145 demo logins (`role123` format): rebase, review, merge.
   - #173 dependency advisories.
   - Any IR requirement the spec audit finds broken or unbuilt.
-  - NFR1 search p95: either fix it or revise the target with a justification (the user decides).
+  - Search 300 ms stretch target (NFR9): reported as a limitation (ADR 0112); no code change.
+  - Filed issues: #145, #175, #173, #176, #177.
 - **Out:** new features. Housekeeping such as stale branches, worktrees and #110 is a short orchestrator task.
 
 ## Phase 2: UAT and meeting #3 (5-9 Dec)
@@ -64,7 +65,7 @@ gantt
   - an agent prepares the script, consent form and results template
   - the user runs the sessions
   - an agent tabulates the results
-- **Meeting #3** (week of 7 Dec): show the demo and UAT results, and log the meeting on PG Bank.
+- **Meeting #3** (week of 7 Dec): show the demo and interim UAT results, and log the meeting on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)
 All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project's `writer` agent with `fyp-standards`.
