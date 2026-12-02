@@ -189,7 +189,7 @@ function joins(): UatNote {
             'A student table linked to a module table, one student without a module',
           ),
           k.text(
-            ul(`The ${b('foreign key')} is the link`, `No match means ${mono('NULL')} on the other side`),
+            ul(`The ${b('foreign key')} is the link`, `In a ${mono('LEFT JOIN')}, no match means ${mono('NULL')}`),
             610,
             180,
             340,
@@ -287,7 +287,7 @@ function indexes(): UatNote {
     theme: 'plain',
     aspect: '16:9',
     tags: ['uat', 'database', 'index'],
-    slides: tinted(solid('#ffffff'), [
+    slides: tinted(gradient('#ffffff', '#e0f2fe', 180), [
       {
         parts: [
           ...k.title('What an index does'),
@@ -416,11 +416,14 @@ function scheduling(): UatNote {
           ),
           k.line(172, 173, 26),
           k.line(322, 173, 26),
-          // Running blocks to Waiting, wakes back to Ready, or finishes.
+          // A preempted process goes back to Ready; a blocked one waits, wakes to Ready; a finished one exits.
+          k.line(260, 125, 150, { rotation: 180 }),
           k.line(277, 258, 122, { rotation: 128 }),
           k.line(212, 258, 96, { rotation: 270 }),
           k.line(342, 308, 196, { rotation: 90 }),
-          k.text(p('dispatch, block, wake up, exit'), 30, 505, 460, 30, 19, { align: 'center' }),
+          k.text(p('admit, dispatch, preempt (above), block, wake up, exit'), 30, 505, 460, 30, 19, {
+            align: 'center',
+          }),
           k.image('cpu-queue', 550, 150, 400, 'Three processes in the ready queue before one CPU'),
         ],
       },

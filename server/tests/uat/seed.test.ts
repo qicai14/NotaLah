@@ -95,7 +95,7 @@ describe('UAT seed', () => {
     expect([...new Set(slides.map((s) => s.background.kind))].sort()).toEqual(['color', 'gradient', 'image']);
 
     // No two notes look alike: each has its own opening background and pictures no other note uses.
-    expect(new Set(decks.map((d) => JSON.stringify([d.theme, d.slides[0].background]))).size).toBe(NOTES.length);
+    expect(new Set(decks.map((d) => JSON.stringify(d.slides[0].background))).size).toBe(NOTES.length);
     const pictures = NOTES.map((n) => {
       const names = new Set<string>();
       toDeck(n, (name) => (names.add(name), 1));
