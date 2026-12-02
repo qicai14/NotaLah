@@ -54,7 +54,7 @@ describe('UAT seed', () => {
   });
 
   it('OPS-TC22: the UAT seed never wipes data or resets an existing password', async () => {
-    for (const f of ['seed.ts', 'data.ts']) {
+    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts']) {
       const src = readFileSync(new URL(`../../src/scripts/uat/${f}`, import.meta.url), 'utf8');
       expect(src, f).not.toMatch(/TRUNCATE|DELETE|DROP\s/i);
       expect(src, f).not.toMatch(/UPDATE\s+"(USER_T|MODULE_T)"|SET\s+usr_password_hash/i);
@@ -81,6 +81,37 @@ describe('UAT seed', () => {
     expect(rows[0]).toEqual({ usr_role: 'lecturer', usr_lecturer_status: 'approved' });
     const { rows: stored } = await pool.query<{ sld_doc: unknown }>(`SELECT sld_doc FROM "SLIDE_T"`);
     expect(stored.length).toBeGreaterThan(NOTES.length);
+  });
+
+  it('OPS-TC31: most seeded notes are landscape and every seeded image is a stored upload of its note', async () => {
+    const decks = NOTES.map((n) => toDeck(n));
+    expect(decks.filter((d) => d.aspect === '16:9').length).toBeGreaterThan(NOTES.length / 2);
+    expect(decks.some((d) => d.aspect === '4:5')).toBe(true);
+    const slides = decks.flatMap((d) => d.slides);
+    const types = new Set(slides.flatMap((s) => s.elements.map((e) => e.type)));
+    expect([...types].sort()).toEqual(['code', 'image', 'line', 'shape', 'table', 'text']);
+    expect([...new Set(slides.map((s) => s.background.kind))].sort()).toEqual(['color', 'gradient', 'image']);
+
+    await seedUat(pool);
+    const { rows: notes } = await pool.query<{ title: string; aspect: string }>(
+      `SELECT pst_title AS title, pst_aspect AS aspect FROM "POST_T"`,
+    );
+    for (const row of notes) expect(row.aspect, row.title).toBe(NOTES.find((n) => n.title === row.title)!.aspect);
+
+    const login = await request(app)
+      .post('/api/auth/login')
+      .set(CSRF)
+      .send({ email: 'aisha@gmail.com', password: uatPassword('lecturer') });
+    const cookie = ([] as string[]).concat(login.headers['set-cookie'] ?? []).join('; ');
+    const { rows: linked } = await pool.query<{ id: number }>(
+      `SELECT DISTINCT pa.pas_ast_id AS id FROM "POST_ASSET_T" pa`,
+    );
+    expect(linked.length).toBeGreaterThan(5);
+    for (const asset of linked) {
+      const file = await request(app).get(`/api/assets/${asset.id}/file`).set('Cookie', cookie);
+      expect(file.status).toBe(200);
+      expect(file.headers['content-type']).toBe('image/webp');
+    }
   });
 
   it('OPS-TC26: the default UAT password is refused in production', () => {

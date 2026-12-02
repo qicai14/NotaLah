@@ -1,8 +1,14 @@
 import { deckSchema } from '@notalah/shared';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import type { Pool } from 'pg';
+import type { Pool, PoolClient } from 'pg';
+import { reencodeImage } from '../../features/assets/image';
 import { hashPassword } from '../../features/auth/passport';
+import { assetRefs } from '../../features/notes/assetRefs';
+import { storage } from '../../lib/storage';
 import { MODULES, NOTES, REPORTS, USERS, USER_PROGRAMME, toDeck, uatPassword } from './data';
+import type { ImageName } from './slides';
 
 export interface UatCounts {
   users: number;
@@ -15,6 +21,28 @@ export interface UatResult {
   db: string;
   inserted: UatCounts;
   skipped: UatCounts;
+}
+
+/**
+ * Stores one bundled image as the author's upload, the way the upload route would, and returns its asset id. The key
+ * comes from the author and the image name, so a reseed overwrites the same file instead of leaving copies behind.
+ */
+async function seedImage(client: PoolClient, userId: number, name: ImageName): Promise<number> {
+  const result = await reencodeImage(await readFile(new URL(`./assets/${name}.webp`, import.meta.url)));
+  if (!result.ok) throw new Error(`Seed image ${name}: ${result.error}`);
+  const { data, width, height } = result.image;
+  const hex = createHash('sha256').update(`uat/${userId}/${name}`).digest('hex');
+  const uuid = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20, 32)].join('-');
+  const key = `i/${uuid}.webp`;
+  await storage.put(key, data);
+  const { rows } = await client.query<{ id: number }>(
+    `INSERT INTO "ASSET_T" (ast_usr_id, ast_kind, ast_key, ast_mime, ast_bytes, ast_width, ast_height, ast_status)
+     VALUES ($1, 'image', $2, 'image/webp', $3, $4, $5, 'ready')
+     ON CONFLICT (ast_key) DO UPDATE SET ast_status = 'ready'
+     RETURNING ast_id AS "id"`,
+    [userId, key, data.length, width, height],
+  );
+  return rows[0].id;
 }
 
 /** Adds the UAT accounts (password per role: admin123, lecturer123, student123, or UAT_PASSWORD), modules and notes in one transaction; rows that already exist are left as they are. */
@@ -52,23 +80,36 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
     }
 
     for (const [i, n] of NOTES.entries()) {
-      const { rows } = await client.query<{ pst_id: number }>(
+      const { rows } = await client.query<{ pst_id: number; pst_usr_id: number }>(
         `INSERT INTO "POST_T" (pst_usr_id, pst_mod_id, pst_title, pst_template, pst_aspect, pst_status, pst_visibility,
                                pst_published_at, pst_created_at, pst_updated_at)
-         SELECT u.usr_id, m.mod_id, $3::VARCHAR, $4::VARCHAR, '4:5', $6::VARCHAR, 'public',
+         SELECT u.usr_id, m.mod_id, $3::VARCHAR, $4::VARCHAR, $7::VARCHAR, $6::VARCHAR, 'public',
                 NOW() - ($5::INT * INTERVAL '6 hours'), NOW() - ($5::INT * INTERVAL '6 hours'),
                 -- A hidden note is the most recently changed one, so it is the latest hidden.
                 CASE WHEN $6::VARCHAR = 'hidden' THEN NOW() ELSE NOW() - ($5::INT * INTERVAL '6 hours') END
          FROM "USER_T" u, "MODULE_T" m
          WHERE u.usr_email = $1 AND m.mod_code = $2
            AND NOT EXISTS (SELECT 1 FROM "POST_T" p WHERE p.pst_usr_id = u.usr_id AND p.pst_title = $3::VARCHAR)
-         RETURNING pst_id`,
-        [n.author, n.module, n.title, n.theme, NOTES.length - i, n.hidden ? 'hidden' : 'published'],
+         RETURNING pst_id, pst_usr_id`,
+        [n.author, n.module, n.title, n.theme, NOTES.length - i, n.hidden ? 'hidden' : 'published', n.aspect],
       );
       if (rows.length === 0) continue;
-      const id = rows[0].pst_id;
+      const { pst_id: id, pst_usr_id: authorId } = rows[0];
       inserted.notes += 1;
-      for (const [j, s] of decks[i].slides.entries()) {
+
+      // Store the images the note's slides name, then build the deck again with their real ids.
+      const names = new Set<ImageName>();
+      toDeck(n, (name) => (names.add(name), 1));
+      const assetIds = new Map<ImageName, number>();
+      for (const name of names) assetIds.set(name, await seedImage(client, authorId, name));
+      const deck = deckSchema.parse(toDeck(n, (name) => assetIds.get(name)!));
+      for (const assetId of new Set(assetRefs(deck.slides).map((r) => r.id))) {
+        await client.query(
+          `INSERT INTO "POST_ASSET_T" (pas_pst_id, pas_ast_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+          [id, assetId],
+        );
+      }
+      for (const [j, s] of deck.slides.entries()) {
         const r = await client.query(
           `INSERT INTO "SLIDE_T" (sld_pst_id, sld_position, sld_doc, sld_notes) VALUES ($1, $2, $3, $4)
            ON CONFLICT (sld_pst_id, sld_position) DO NOTHING`,
@@ -87,8 +128,12 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
       await client.query(
         `UPDATE "POST_T" p SET pst_search_doc = to_tsvector('english',
            p.pst_title || ' '
-           || COALESCE((SELECT string_agg(CASE e ->> 'type' WHEN 'text' THEN regexp_replace(e ->> 'html', '<[^>]*>', ' ', 'g')
-                                                            ELSE e ->> 'code' END, ' ' ORDER BY s.sld_position, ord)
+           || COALESCE((SELECT string_agg(CASE e ->> 'type'
+                                            WHEN 'text' THEN regexp_replace(e ->> 'html', '<[^>]*>', ' ', 'g')
+                                            WHEN 'code' THEN e ->> 'code'
+                                            WHEN 'table' THEN (SELECT string_agg(c, ' ') FROM jsonb_array_elements(e -> 'cells') r,
+                                                                    jsonb_array_elements_text(r) c)
+                                            ELSE e ->> 'alt' END, ' ' ORDER BY s.sld_position, ord)
                         FROM "SLIDE_T" s, jsonb_array_elements(s.sld_doc -> 'elements') WITH ORDINALITY AS t(e, ord)
                         WHERE s.sld_pst_id = p.pst_id), '') || ' '
            || COALESCE((SELECT string_agg(h.hsh_name, ' ') FROM "POST_HASHTAG_T" ph JOIN "HASHTAG_T" h ON h.hsh_id = ph.phs_hsh_id
