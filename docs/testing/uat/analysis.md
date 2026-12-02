@@ -20,7 +20,11 @@ In the Sheet, with the respondent columns as in the CSV (`SUS1` to `SUS10` in `A
 =((AM2+AO2+AQ2+AS2+AU2-5)+(25-(AN2+AP2+AR2+AT2+AV2)))*2.5
 ```
 
-The grid answers must be numbers 1 to 5. For the expert sheet, use its own `SUS1` to `SUS10` columns (`H` to `Q`).
+The grid answers must be numbers 1 to 5. For the expert sheet (`SUS1` to `SUS10` in `H` to `Q`):
+
+```text
+=((H2+J2+L2+N2+P2-5)+(25-(I2+K2+M2+O2+Q2)))*2.5
+```
 
 Report mean, standard deviation, minimum, maximum and n (`AVERAGE`, `STDEV`, `MIN`, `MAX`, `COUNT`). A SUS score runs
 from 0 to 100 and is not a percentage. Compare the mean with the target of 80 and with the commonly cited average of 68
@@ -30,10 +34,9 @@ from 0 to 100 and is not a percentage. Compare the mean with the target of 80 an
 
 Use student and lecturer rows with both counts.
 
-- **Relevancy score** per list: `AVERAGE(count) / 5 * 100`. Only three unliked notes of the topic exist, so the highest
-  possible score is 60%; also report `AVERAGE(count) / 3 * 100` as "share of findable topic notes shown in the first
-  five". A count above 3 means the respondent counted liked notes or other topics: list such rows and report with and
-  without them.
+- **Relevancy score** per list: `AVERAGE(count) / 5 * 100`. Only three notes of the topic remain after the two liked ones, so the
+  highest possible score is 60%; also report `AVERAGE(count) / 3 * 100`. A count above 3 means the instruction was not
+  followed: list such rows and report with and without them.
 - **Relevance rating** and **satisfaction score** per list: mean and standard deviation of D5a, D5b, D6a, D6b.
 - **Paired comparison:** for each measure count respondents with ranked higher (w), equal, and lower (l). Two-sided sign
   test: `=MIN(1, 2*BINOMDIST(MIN(w,l), w+l, 0.5, TRUE))`. State the p value and that the sample is small.
@@ -64,7 +67,7 @@ attribution, and keep them separate from the UAT figures.
 1. Fill in the [results template](results-template.md).
 2. Copy the outcome into [Chapter 4.5.2](../../chapter4/4.5_test_cases.md) and rebuild the chapter; its Completed column
    feeds the [traceability matrix](../traceability.md). Chapter 4.5.2 still describes the earlier moderated plan and
-   must be rewritten to ADR 0115 first.
+   must be rewritten to ADR 0115 first (under #86).
 3. Chapter 5.4: background, task completion, feed comparison, SUS, NFR4, NFR5, expert review, feedback and response,
    limitations (see the [plan](plan.md#limitations-to-state)). Add each form chart with 2 to 3 lines of reading.
 4. Thank the named experts in the acknowledgements only if they consented.

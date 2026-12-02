@@ -10,11 +10,20 @@
   fill in a separate form (SUS, teaching-use questions, comments). Moderated timed sessions and a separate expert review
   method are dropped. The five recruited participants join the anonymous pool.
 - **Choices made in the pack:** the chronological baseline is the Following tab of a new account that follows the four
-  seeded authors, so no code changes; the demo database is reset between respondents; an administrator card is done by
+  seeded authors, so the app is unchanged; the UAT seed now publishes the three modules in turn (before, the five
+  newest notes were all one module, which fixed the baseline count); the demo database is reset between respondents; an administrator card is done by
   a student acting as administrator.
+- **Replay before collection (3 Dec, ranking code only, no users):** over the 20 possible liked pairs of the two
+  offered topics, matching notes among the first five unliked were: ranked mean 1.25, newest first 1.45; ranked higher
+  in 3 pairs, equal in 10, lower in 7. Neither the weights nor the seed order was tuned to change this. With 14 notes,
+  recency and lecturer authorship outweigh the interest from two likes.
+- **Departures from the course UAT format (fyp-standards):** respondents are anonymous (no names, positions or start
+  and end times; the form timestamp is kept), a fix cannot be re-tested with the same anonymous person, and the
+  administrator persona is a student. Experts give names, positions and times with consent. To be raised with the
+  supervisor.
 - **Consequences:** no task times, so the UAT-S4 30 second target and the B3 ratio (#122) are not measured; UAT-S6
   (group chat) and accepting a request (UAT-S5) are not on the cards; task completion is self-reported; the comparison
-  is not blind. Chapter 4.5.2 must be rewritten to match.
+  is not blind. Chapter 4.5.2 must be rewritten to match (under #86).
 - **Alternatives:** keep ADR 0111 (timed observations, too few answers for the feed comparison); add a chronological
   switch to the Feed (new code during the freeze).
 - **Reversibility:** High before collection starts; the pack is documentation only.

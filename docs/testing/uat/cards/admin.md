@@ -14,7 +14,7 @@ not apply and are skipped by the form.
 
 ## Facilitator
 
-After `vp run demo:reset`, in a second browser profile:
+After `vp run demo:reset`, start `vp run demo`, then in a second browser profile:
 
 1. Register two lecturer accounts with made-up details, display names "UAT Applicant One" and "UAT Applicant Two".
 2. Sign in with the Student 2 login (Priya Nair), open "Writing good user stories", choose **More actions > Report**,

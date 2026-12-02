@@ -1045,20 +1045,21 @@ function copiedAnswers(): UatNote {
   };
 }
 
+/** Oldest first. Modules take turns, so a newest-first list is not one topic (#86, ADR 0115). */
 export const NOTES: UatNote[] = [
   normalisation(),
-  joins(),
-  acid(),
-  indexes(),
   scheduling(),
-  paging(),
-  tcpUdp(),
-  subnetting(),
-  threads(),
   scrum(),
+  joins(),
+  paging(),
   stories(),
+  acid(),
+  tcpUdp(),
   sprintPlanning(),
+  indexes(),
+  subnetting(),
   testingLevels(),
+  threads(),
   risk(),
   copiedAnswers(),
 ];

@@ -6,18 +6,18 @@ Template: every result cell stays empty until observed. Raw rows go in
 
 ## Respondents
 
-| Role | Count | Programmes and years | Age groups | Gender |
-| --- | --- | --- | --- | --- |
-| Student | | | | |
-| Lecturer | | | | |
-| Student acting as administrator | | | | |
+| Role | Count | First and last submission | Programmes and years | Age groups | Gender |
+| --- | --- | --- | --- | --- | --- |
+| Student | | | | | |
+| Lecturer | | | | | |
+| Student acting as administrator | | | | | |
 
 ## Task completion
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome (without help / with help / not done / not tried) | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
 | UAT-S1 | Register, log in, complete the profile | Made-up details | Profile shows programme and bio | | |
-| UAT-S2 | Create, save as draft and publish a three-slide note | Own text, a module, two hashtags | Public note page opens | | |
+| UAT-S2 | Create, save as draft and publish a note of two or three slides | Own text, a module, two hashtags | Public note page opens | | |
 | UAT-S3 | Browse both feeds and comment | Seeded notes | Comment appears | | |
 | UAT-S4 | Find notes by module code and hashtag | `UAT102-3-2` or `UAT103-3-2`; `#os` or `#agile` | Matching seeded notes listed | | |
 | UAT-S5 | Message the author of a note | "Database normalisation in 3 steps" | Request sent | | |
@@ -103,6 +103,7 @@ say which.
 | Measure | Target | Result | Met (Y/N) |
 | --- | --- | --- | --- |
 | Valid anonymous responses | At least 20 students and 1 lecturer | | |
+| Administrator card done | At least 1 response | | |
 | Tasks done without help / tasks tried | At least 90% | | |
 | Ranked relevancy and satisfaction above chronological | Report both | | |
 | Mean SUS | At least 80 | | |

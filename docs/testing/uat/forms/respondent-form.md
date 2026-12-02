@@ -56,7 +56,7 @@ Description: "**Feed** is ranked for you. **Following** shows newest first."
 
 - **D1.** Which list did you look at first? _Multiple choice:_ Feed; Following.
 - **D2.** Which topic did you pick? _Multiple choice:_ Operating Systems and Networks; Agile Software Development.
-- **D3.** Of the first five notes in **Feed**, how many were about your topic (not counting the two you liked)?
+- **D3.** In **Feed**, skip the two notes you liked and take the first five others. How many were from your topic?
   _Multiple choice:_ 0; 1; 2; 3; 4; 5.
 - **D4.** The same count for **Following**. _Multiple choice:_ 0; 1; 2; 3; 4; 5.
 - **D5a.** The notes shown first in Feed were relevant to my interests. _Scale._

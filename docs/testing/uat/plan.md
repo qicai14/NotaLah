@@ -5,7 +5,7 @@ observed.
 
 | Part | Who | How | Instrument |
 | --- | --- | --- | --- |
-| UAT | At least 20 students and 1 lecturer, anonymous | A 5 to 10 minute hands-on test on the owner's laptop (`localhost`), owner present | Task card, then the [respondent form](forms/respondent-form.md) |
+| UAT | At least 20 students and 1 lecturer, anonymous | A hands-on test of about 10 minutes plus the form (pilot and time it) on the owner's laptop (`localhost`), owner present | Task card, then the [respondent form](forms/respondent-form.md) |
 | Expert review (optional) | Up to 3 disclosed experts (a lecturer and lecturers, tutors or teachers), thanked with consent | The deployed copy with a lecturer account, in their own time (the same card on the laptop if no deployment) | [Expert card](cards/expert.md), then the [expert form](forms/expert-form.md) |
 
 Task cards: [student](cards/student.md), [lecturer](cards/lecturer.md), [administrator](cards/admin.md),
@@ -28,13 +28,23 @@ Not measured in this round: task times (including the UAT-S4 30 second target an
 
 For a new account that follows the four seeded authors, the **Following** tab lists the seeded published notes newest
 first, and the **Feed** tab ranks the same notes with the heuristic. The seed has no likes, so each respondent first
-likes two notes on one topic; the ranked list then has an interest history to use. Respondents judge only notes they
-did not like themselves. The tabs are labelled, so the comparison is not blind; the order of viewing alternates.
+likes two notes on one topic; the ranked list then has an interest history to use. In each list respondents skip the
+two liked notes and judge the first five others; three notes of the topic remain, so at most three of the five can
+match. The seed publishes the modules in turn, so the newest notes are not all one topic. The tabs are labelled, so
+the comparison is not blind. The order of viewing alternates; viewing **Following** first records views that can
+change the ranked list, so the analysis also splits the results by order.
+
+A replay of the ranking code over every possible liked pair (3 Dec, no users involved) gave one or two matching notes
+for both lists, with the newest-first list ahead more often (ADR 0115). Do not expect the ranked list to win on this
+seed, and report whatever respondents give.
 
 ## Facilitator: once
 
 - [ ] Record the commit or tag under test in the results file.
 - [ ] Docker Desktop is running, `.env` exists and `vp install` has been run (root `README.md`, "Setup").
+- [ ] Arrange at least one student to do the [administrator card](cards/admin.md) instead; that response is not one
+      of the 20 students.
+- [ ] Time each card with someone who has not seen the app.
 - [ ] Create the two Google Forms from the form files. Turn off email collection and "Limit to 1 response".
 - [ ] Try the student, lecturer and administrator cards yourself on a fresh reset, then submit and delete a test
       response. Fix any step that does not match the app.
@@ -67,6 +77,10 @@ vp run demo
 Consent is the first section of each form ([wording](consent.md)). Respondents are 18 or over and anonymous: no name,
 email or student number is collected. Experts are named only with their consent. No audio, video or screen recording.
 Accounts and content made during a session are erased by the next reset.
+
+## Outside this pack
+
+Issue #86 also asks for the relevance seed labels used by #77; this pack does not cover them.
 
 ## Limitations to state
 

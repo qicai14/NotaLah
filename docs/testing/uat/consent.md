@@ -8,7 +8,7 @@ researcher.
 > **NotaLah user acceptance test.** NotaLah is a note-sharing platform built as a final-year project at Asia Pacific
 > University of Technology & Innovation (APU) by Lim Qi Cai ([contact]), supervised by [supervisor name].
 >
-> You will try a few tasks in the app (5 to 10 minutes) and answer this form. The software is being tested, not you.
+> You will try a few tasks in the app (about 10 to 15 minutes) and answer this form. The software is being tested, not you.
 >
 > No name, email address, student number or recording is collected. Your answers and comment are reported anonymously
 > in the project report. With only one lecturer taking part, the lecturer's answers may be recognisable.
