@@ -9,6 +9,8 @@ catalog:
   typescript: 7.0.2
   '@types/node': 24.19.2
 overrides:
+  # engine.io-client still pins ws ~8.21.0, below the patched 8.23.0 (GHSA-37g9-w4hg-h9qr, #173); drop when it moves.
+  'engine.io-client>ws': ^8.23.0
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
   '@types/node': 'catalog:'

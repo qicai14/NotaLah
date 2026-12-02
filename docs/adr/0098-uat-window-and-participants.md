@@ -9,3 +9,5 @@
   one lecturer and one admin (kept as a stretch).
 - **Reversibility:** High; dates only, inside the official timeline.
 - **Tests:** none; UAT tasks and results under #84.
+
+Superseded in part by 0111 (participant count, and the window: UAT now runs 5 to 9 Dec, not "finish before 6 Dec").
