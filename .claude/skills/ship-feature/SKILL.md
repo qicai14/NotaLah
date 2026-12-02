@@ -26,7 +26,8 @@ line is missing, add it to the issue yourself (records below included). A ticket
 - Builder: `cai:implementer` for server and logic (`model: opus` for ranking, auth, real-time), `frontend` for UI,
   `scribe` for pure text. Every Bash call starts with `cd "<worktree>" &&`; edits use absolute paths inside it.
 - Every builder brief: load the `fyp-standards` and `typescript-best-practices` skills, use `mattpocock-skills:tdd`
-  at the seams in the issue's testing decisions, and stop on an open decision that changes behaviour or data shape.
+  at the seams in the issue's testing decisions, stop on an open decision that changes behaviour or data shape, and
+  report files changed, commands with results, what is not verified, and `Left:`.
 - The builder names the next free ADR number (`docs/adr/`) and TC IDs; for parallel branches the orchestrator
   reserves them.
 - Same test fails twice: `cai:escalator` diagnoses, the builder applies its plan.
@@ -35,6 +36,8 @@ line is missing, add it to the issue yourself (records below included). A ticket
   [delivery.md](../../../docs/conventions/delivery.md) lists.
 
 ## Review (ticket step 4, run by the ticket session itself)
+- Anything that tests or serves the app shares one test DB and ports: one agent at a time, in the foreground
+  (builder included). Run `tester` last, on the fixed head, after `cai:reviewer` and `/verify` have returned.
 - `cai:reviewer` brief: load `fyp-standards`, diff against `origin/main`, check for duplicate TC IDs and ADR numbers.
 - `no-comments` on the diff, pre-approved: delete, no encodings, report open constraints.
 - `security-reviewer` beside `cai:reviewer` when the diff touches auth, cookies, sessions, sharing, uploads, the

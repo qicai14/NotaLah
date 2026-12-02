@@ -51,6 +51,8 @@ Repo: `qicai14/NotaLah`. Every issue body has these lines (template: `.github/IS
 
 `Traceability: R<n> · FR<n> or "addition (3.3.3.4)" · TC prefix`
 
+`Blocked by: #<n> or none`
+
 `Touches: <files and folders the change may edit, records included>`
 
 Definition of Done: tests pass, no regressions, reachable in the UI (IR §3.1.4.6).
