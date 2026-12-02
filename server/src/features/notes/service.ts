@@ -84,7 +84,7 @@ const baseSchema = z
       .min(1, 'Title is required')
       .max(150, 'Title must be at most 150 characters'),
     theme: themeSchema.default('plain'),
-    aspect: aspectSchema.default('4:5'),
+    aspect: aspectSchema.default('16:9'),
     slides: slidesSchema.default([]),
     music: musicSchema.nullish(),
     moduleId: z.number({ error: 'Invalid module' }).int('Invalid module').positive('Invalid module').nullish(),

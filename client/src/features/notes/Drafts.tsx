@@ -45,7 +45,7 @@ export default function Drafts() {
       {loading && (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <li key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-surface motion-reduce:animate-none" />
+            <li key={i} className="aspect-video animate-pulse rounded-xl bg-surface motion-reduce:animate-none" />
           ))}
         </ul>
       )}
@@ -73,7 +73,7 @@ export default function Drafts() {
               to={`/notes/${n.id}/edit`}
               className="group block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <div className="bg-surface-strong" style={{ aspectRatio: BOARD_WIDTH / boardHeight(n.aspect ?? '4:5') }}>
+              <div className="bg-surface-strong" style={{ aspectRatio: BOARD_WIDTH / boardHeight(n.aspect ?? '16:9') }}>
                 {n.cover && (
                   <div inert aria-hidden="true" className="size-full">
                     <SlideBoard

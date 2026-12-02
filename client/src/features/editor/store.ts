@@ -77,7 +77,7 @@ export const emptyMeta = (): NoteMeta => ({
 });
 
 const blankSlide = (): Slide => ({ background: { kind: 'color', color: '#ffffff' }, elements: [], notes: '' });
-export const emptyDeck = (): Deck => ({ aspect: '4:5', theme: 'plain', slides: [blankSlide()], music: null });
+export const emptyDeck = (): Deck => ({ aspect: '16:9', theme: 'plain', slides: [blankSlide()], music: null });
 
 const initial = (): EditorState => ({
   deck: emptyDeck(),
