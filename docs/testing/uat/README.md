@@ -1,7 +1,19 @@
 # docs/testing/uat
 
-User acceptance test plan, participant results and sign-off (Ch 5.4). The plan and results are filled in during
-Finalisation; this page covers the data the participants use.
+User acceptance testing for Chapter 5.4: five participants, 5 to 9 December 2026 (#86, ADR 0111). No results are
+recorded until the sessions run.
+
+| File | Contents |
+|---|---|
+| [plan.md](plan.md) | Objectives, participants, schedule, setup checklist, roles, timing and scoring |
+| [consent-and-info.md](consent-and-info.md) | Participant information sheet and consent form |
+| [scripts/student.md](scripts/student.md) | P1 to P3: UAT-S1 to UAT-S6 |
+| [scripts/lecturer.md](scripts/lecturer.md) | P4: UAT-L1 to UAT-L5 |
+| [scripts/admin.md](scripts/admin.md) | P5: UAT-A1 to UAT-A3 |
+| [results-template.md](results-template.md) | Result tables, SUS, NFR4, NFR5 and summary |
+| [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 time saved with the assistant (#122) |
+
+The rest of this page covers the data the participants use.
 
 ## Demo and UAT sessions (#175)
 
