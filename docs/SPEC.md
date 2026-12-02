@@ -3,7 +3,7 @@
 Spec of record: the Interim Report (IR), Tables 14 and 15 (FR1-FR18, NFR1-NFR5), in
 `../FYP_Resources/IR/Mine/MR_LIM_QI_CAI_TP072229_APU3F2605SE_SE_IR.docx`. This file adds every later change and its
 status. Status was checked on 2 Dec 2026 against the code on `main` (branch `docs/realign-state-roadmap`) and the
-results column of `docs/chapter4/4.5_test_cases.md` (674 Pass, 1 Fail, 3 N/A). Scope is frozen (2 Dec, user).
+results column of `docs/chapter4/4.5_test_cases.md` (678 Pass, 1 Fail, 3 N/A). Scope is frozen (2 Dec, user).
 
 ## Purpose and scope
 
@@ -74,7 +74,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | FR29 | AI rewrite, shorten and quiz-me on a text box | ADR 0085, 0107 (R28) | built | `ai/routes.ts` (`POST /api/ai/rewrite`, actions `rewrite`, `shorten`, `quiz`); AI-TC30 to AI-TC40 | |
 | FR30 | Notes made with AI carry a signed "AI-assisted" label | ADR 0094 (R28, #116) | built | migration `20261106000001_ai_assisted.sql`, `ai/token.ts`; AI-TC46 to AI-TC55 | The label is not a ranking input (AI-TC54). |
 | FR31 | Admins maintain the module, programme and academic-term catalogues | D7 modify, D37, D47, D48 (R4, R5) | built | `moderation/` (`/api/admin/modules`, `/api/admin/terms`), route `/admin/modules`; ADM-TC21, ADM-TC22, ADM-TC23 | Not in Table 33; supports FR4 and FR15. |
-| FR32 | "Why this note?" shows each ranking score times its weight | D24 modify (R6) | built | `client/src/features/feed/WhyThisNote.tsx`; score components from `/api/feed` | Not in Table 33. No dedicated TC found. Answers IR §3.3.3.3 (show the ranking through its effects). |
+| FR32 | "Why this note?" shows each ranking score times its weight | D24 modify (R6) | built | `client/src/features/feed/WhyThisNote.tsx`; score components from `/api/feed`; panel on the feed card: CLI-TC104 | Not in Table 33. Answers IR §3.3.3.3 (show the ranking through its effects). |
 | FR33 | Users report notes and annotations; admins resolve reports and restrict, suspend, reinstate or delete accounts | IR §1.5 scope text, D26 | built | `engagement/` (report), `moderation/` (`/api/admin/reports`, `/api/admin/users/:userId/:action`), routes `/admin/reports`, `/admin/users`; ADM-TC2, ADM-TC3, ADM-TC4, E2E-TC6 | IR §1.5 names admin moderation but Table 14 has no FR for it. Not in Table 33. |
 | R41 | Import a .pptx into the AI outline pipeline | D83, ADR 0085 | cut | AI-TC43 asserts .pptx is refused (`importFile.ts`) | ADR 0085 kept it "only if time remains". Cut by the owner on 2 Dec; listed as future work. |
 | R35 | AI photo or handwritten page import | ADR 0085 | cut | none | Moved to Chapter 6 future work (29 Oct): no survey finding backs it. |
@@ -112,7 +112,6 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | NFR4 and NFR5 wait on UAT, which has not run: five participants (P1 to P5), 5 to 9 Dec | `docs/testing/traceability.md` (all UAT cells pending) | ADR 0111, #86 |
 | At 50 virtual users search p95 was 4,727 ms, over the 3 s of FR5 and NFR1. Recorded as beyond UAT scale | SRCH-TC10 | `docs/testing/load/2026-10-22_local.md` |
 | Feed reported empty when run locally; `db:up` and `UAT_RESET_DATABASE` reported failing in PowerShell. Not reproduced in this audit, so **unverified** | none | `run-logs/realign_2026-12-02/decisions_digest.md` (30 Nov, user) |
-| FR32 "Why this note?" has no TC | grep of the 4.5 tables and `client/src/features/feed/` | this audit |
 | FR8 survey figure: 62% (20 selections) is correct, as in the IR (owner, 2 Dec). The report's 19 (59.4%) is wrong and must be fixed in the report lane | IR Table 14; report draft Table 33 | `docs/OPEN_QUESTIONS.md` (20 Oct) |
 | FR17 needs a Jamendo key and FR28 to FR30 an AI key; without them the features are hidden or answer 503 | `music/service.ts`, ADR 0107 | by design |
 | Three N/A TCs: NOTE-TC47 and NOTE-TC48 (retired with the old editor adapter), STO-TC12 (opt-in live R2 smoke) | 4.5 results column | D56 |
