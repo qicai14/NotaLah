@@ -39,10 +39,21 @@ flowchart LR
     UC21([UC21 Manage<br/>User Accounts])
     UC22([UC22 Approve<br/>Lecturer Account])
     UC23([UC23 Annotate Note])
+    UC24([UC24 Follow User])
+    UC25([UC25 Block User])
+    UC26([UC26 Share Note<br/>and Collaborate])
+    UC27([UC27 View Notifications])
+    UC28([UC28 Add Media<br/>to Slide])
+    UC29([UC29 Add Background<br/>Audio])
+    UC30([UC30 Draft Deck<br/>with AI])
+    UC31([UC31 Improve Text<br/>with AI])
+    UC32([UC32 Manage Academic<br/>Catalogue])
   end
 
   G --- UC01
   G --- UC02
+  G --- UC09
+  G --- UC14
   S --- UC03
   S --- UC04
   S --- UC05
@@ -57,6 +68,18 @@ flowchart LR
   S --- UC12
   S --- UC13
   S --- UC23
+  S --- UC24
+  S --- UC25
+  S --- UC26
+  S --- UC27
+  S --- UC28
+  S --- UC29
+  S --- UC30
+  S --- UC31
+  UC28 -. "«extend»" .-> UC05
+  UC29 -. "«extend»" .-> UC05
+  UC30 -. "«extend»" .-> UC05
+  UC31 -. "«extend»" .-> UC05
   S --- UC14
   UC14x -. "«extend»" .-> UC14
   S --- UC15
@@ -71,4 +94,5 @@ flowchart LR
   UC20 --- A
   UC21 --- A
   UC22 --- A
+  UC32 --- A
 ```
