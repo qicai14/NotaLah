@@ -1,4 +1,4 @@
-# 0113 - CI uses a checksum-pinned static ffmpeg (#181, 3 Dec 2026)
+# 0114 - CI uses a checksum-pinned static ffmpeg (#181, 3 Dec 2026)
 
 - **Context:** The R21 decision (`docs/DECISIONS.md`) took ffmpeg from the system package in the Docker image and CI.
   On 2 Dec the Ubuntu apt mirror timed out in CI and failed the required `verify` job.
