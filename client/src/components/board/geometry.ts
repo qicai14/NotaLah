@@ -1,8 +1,21 @@
 import { type Aspect, BOARD_WIDTH, boardHeight, type Fill, type FontId, type SlideElement } from '@notalah/shared';
+import type { CSSProperties } from 'react';
 
 /** Scale that fits the whole board inside a box of the given pixel size; 0 until the box has been measured. */
 export const fitScale = (boxW: number, boxH: number, aspect: Aspect): number =>
   boxW > 0 && boxH > 0 ? Math.min(boxW / BOARD_WIDTH, boxH / boardHeight(aspect)) : 0;
+
+export const isLandscape = (aspect: Aspect): boolean => boardHeight(aspect) < BOARD_WIDTH;
+
+/**
+ * Desktop viewer sizing (#185). `--ratio` is the slide's width over height; `--fit-w` is the widest the slide may be so
+ * that it and `chromeRem` of other UI fit in `height` (never shorter than 14rem). CSS takes the smaller of that and the
+ * width on offer, and the slide box keeps `--ratio`.
+ */
+export const viewerVars = (aspect: Aspect, height: '100dvh' | '100cqh', chromeRem: number): CSSProperties => {
+  const ratio = BOARD_WIDTH / boardHeight(aspect);
+  return { '--ratio': ratio, '--fit-w': `calc(max(${height} - ${chromeRem}rem, 14rem) * ${ratio})` } as CSSProperties;
+};
 
 /** Elements in reading order (y, then x) with the z-index each keeps from its place in the array (R21 spec 1.1). */
 export const inReadingOrder = (elements: SlideElement[]): { el: SlideElement; z: number }[] =>

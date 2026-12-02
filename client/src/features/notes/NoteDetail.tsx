@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/UserAvatar';
 import { VerifiedPill } from '@/components/VerifiedPill';
+import { cn } from '@/lib/utils';
 import { AiAssistedBadge } from '@/components/AiAssistedBadge';
 import { DESKTOP, useMediaQuery } from '@/hooks/useMediaQuery';
 import { Coauthors } from '../../components/Coauthors';
@@ -11,6 +12,7 @@ import { EditedBadge } from '../../components/EditedBadge';
 import { LecturerBadge } from '../../components/LecturerBadge';
 import { NoteActions } from '../../components/NoteActions';
 import { MusicChip } from '../../components/MusicChip';
+import { isLandscape, viewerVars } from '../../components/board/geometry';
 import { SlideCarousel } from '../../components/board/SlideCarousel';
 import { timeAgo, visibilityLabel } from '../../lib/format';
 import { useFetch } from '../../lib/useFetch';
@@ -38,7 +40,10 @@ function BackBar() {
   );
 }
 
-/** A note on its own page (wireframes 05, 15): slides and action rail on the left, details and comments on the right. */
+/**
+ * A note on its own page (wireframes 05, 15): slides with the action rail, then details and comments. From `lg` a
+ * portrait note keeps those in a right column; a landscape note takes the full width and has them below (#185).
+ */
 export default function NoteDetail() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -100,6 +105,9 @@ export default function NoteDetail() {
   }
   const n = data.note;
   const published = n.status === 'published';
+  const wide = isLandscape(n.aspect);
+  // What shares the screen's height with the slide: back bar, author, card padding, then the optional lines.
+  const chromeRem = 10 + (n.module ? 1.75 : 0) + (n.music ? 3.25 : 0) + (n.coauthors?.length ? 1.25 : 0);
   const actions = (
     <NoteActions
       note={n}
@@ -123,11 +131,16 @@ export default function NoteDetail() {
   return (
     <article
       aria-labelledby="note-title"
-      className="lg:grid lg:h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)] max-lg:pb-[calc(var(--spacing-tabbar)+1rem)]"
+      style={viewerVars(n.aspect, '100dvh', chromeRem)}
+      className={cn(
+        'max-lg:pb-[calc(var(--spacing-tabbar)+1rem)]',
+        !wide && 'lg:grid lg:h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)]',
+        wide && panel && annotationsOn && 'lg:pr-[26rem]', // the annotation panel must not cover the slide
+      )}
     >
-      <div className="min-w-0 lg:overflow-y-auto">
+      <div className={cn('min-w-0', !wide && 'lg:overflow-y-auto')}>
         <BackBar />
-        <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pb-8 md:px-8">
+        <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pb-8 md:max-w-[max(32rem,var(--fit-w)_+_9.625rem)] md:px-8 md:pb-4">
           <header className="flex items-center gap-3">
             <UserAvatar name={n.author.displayName} className="size-11" />
             <div className="min-w-0 flex-1">
@@ -163,10 +176,13 @@ export default function NoteDetail() {
           </header>
 
           <div className="flex items-end gap-4">
-            <div className="min-w-0 flex-1 rounded-2xl border bg-card p-4 shadow-(--shadow-card) md:p-6">
+            <div className="min-w-0 flex-1 rounded-2xl border bg-card p-4 shadow-(--shadow-card) md:p-3">
               {n.module && <p className="mb-3 text-caption font-semibold text-muted-foreground">{n.module.code}</p>}
               {n.music && <MusicChip music={n.music} className="mb-3" />}
-              <div ref={deck} className="h-[min(36rem,64dvh)]">
+              <div
+                ref={deck}
+                className="h-[min(36rem,64dvh)] md:mx-auto md:aspect-(--ratio) md:h-auto md:w-[min(100%,var(--fit-w))]"
+              >
                 <SlideCarousel
                   slides={n.slides}
                   aspect={n.aspect}
@@ -182,7 +198,12 @@ export default function NoteDetail() {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-col border-t bg-background lg:border-t-0 lg:border-l">
+      <div
+        className={cn(
+          'flex min-h-0 flex-col border-t bg-background',
+          wide ? 'md:mx-auto md:w-full md:max-w-3xl md:border-t-0 md:pb-8' : 'lg:border-t-0 lg:border-l',
+        )}
+      >
         <div className="flex flex-col gap-3 px-5 pt-6 pb-4">
           <h1 id="note-title" className="text-title font-bold text-balance">
             {n.title}

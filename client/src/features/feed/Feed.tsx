@@ -163,8 +163,11 @@ function FeedList({ tab, guest }: { tab: Tab; guest: boolean }) {
       >
         {loadedOnce && items.length === 0 && <EmptyState tab={tab} guest={guest} />}
         {!loadedOnce && loading && (
-          <div className="flex h-full items-end justify-center gap-5 px-3 pt-topbar pb-6" aria-hidden="true">
-            <div className="h-full flex-1 animate-pulse rounded-2xl bg-surface md:aspect-[9/16] md:max-w-[34rem] md:flex-none" />
+          <div
+            className="flex h-full items-end justify-center gap-5 px-3 pt-topbar pb-6 md:items-center"
+            aria-hidden="true"
+          >
+            <div className="h-full flex-1 animate-pulse rounded-2xl bg-surface md:aspect-video md:h-auto md:max-h-full md:max-w-5xl" />
           </div>
         )}
         {items.map((i) => (
