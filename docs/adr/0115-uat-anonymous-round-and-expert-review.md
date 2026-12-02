@@ -3,7 +3,7 @@
 - **Context:** ADR 0111 planned moderated, timed sessions with five named-by-code participants. The supervisor requires
   a relevancy score and a satisfaction score for the heuristic feed against a chronological baseline in Chapter 5, which
   five people cannot support well.
-- **Decision (user, 3 Dec):** one anonymous UAT round with at least 20 students and 1 lecturer, each a 5 to 10 minute
+- **Decision (user, 3 Dec):** one anonymous UAT round with at least 20 students and 1 lecturer, each a 5 to 10 minute (to be piloted: the pack plans about 10 minutes plus the form)
   hands-on test on the owner's laptop with the owner present, followed by one short Google Form: consent, demographics
   and role, self-reported task completion, ranked against chronological relevancy and satisfaction, SUS, NFR4 and one
   comment. Up to 3 disclosed experts, thanked with consent, review the app with lecturer accounts in their own time and
@@ -14,7 +14,7 @@
   newest notes were all one module, which fixed the baseline count); the demo database is reset between respondents; an administrator card is done by
   a student acting as administrator.
 - **Replay before collection (3 Dec, ranking code only, no users):** over the 20 possible liked pairs of the two
-  offered topics, matching notes among the first five unliked were: ranked mean 1.25, newest first 1.45; ranked higher
+  offered topics, matching notes among the first five unliked were: ranked mean 1.30, newest first 1.50; ranked higher
   in 3 pairs, equal in 10, lower in 7. Neither the weights nor the seed order was tuned to change this. With 14 notes,
   recency and lecturer authorship outweigh the interest from two likes.
 - **Departures from the course UAT format (fyp-standards):** respondents are anonymous (no names, positions or start

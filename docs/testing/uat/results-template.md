@@ -37,7 +37,8 @@ with UAT-S3.
 
 | Measure | Ranked (Feed) | Chronological (Following) | Difference | Respondents higher / equal / lower for ranked |
 | --- | --- | --- | --- | --- |
-| Relevancy score (% of first five on topic) | | | | |
+| Relevancy score (% of first five unliked on topic) | | | | |
+| Share of the three findable topic notes shown (%) | | | | |
 | Relevance rating, mean (1 to 5) | | | | |
 | Satisfaction score, mean (1 to 5) | | | | |
 | Preferred list (count) | | | no preference: | |
