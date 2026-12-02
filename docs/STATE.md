@@ -8,10 +8,10 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 2 Dec:
 - **Phase:** 1, Code complete, nearly done. Submission Wed 16 Dec, 11:59 pm.
 - **Scope:** frozen 2 Dec; one owner-approved change on 2 Dec: desktop-first landscape notes (#185, ADR 0113) and a
   varied rich seed (#186, merged).
-- **Workflow (owner, option C, 2 Dec):** `/cai:ticket` is the single entry point for code tickets; `ship-feature`
-  becomes NotaLah's adapter for it (to be applied in the first PR of the next orchestrator, see HANDOVER.md). Report
-  through the project's `writer` agent and `fyp-standards`; Markdown drafts in `../FYP_Submissions/drafts/`, one
-  `.docx` pass at the end.
+- **Workflow (owner, option C, 2 Dec):** code through `/cai:ticket` (cai-home `cai:*` agents, Matt
+  Pocock's `tdd` as a tool), with the `ship-feature` skill as the NotaLah adapter; `cai:escalator` when a test fails twice. Report through the project's
+  `writer` agent and `fyp-standards` skill, `cai:judge` for rubric grading and `cai:verifier` for citations; Markdown
+  drafts in `../FYP_Submissions/drafts/`, one `.docx` pass at the end.
 - **Models:** orchestrator Opus medium; Opus high for audits and the `.docx` pass; Sonnet builds; Haiku looks up
   (under 100k context). Ticket sessions stop at 75% of the 5-hour window (cai governor).
 - **Session rules (owner):** never message old or cold sessions for context (a Haiku agent reads the transcript);
@@ -32,7 +32,7 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 2 Dec:
 | #185 desktop viewer, 16:9 default, ADR 0113 | session landscape-viewer, branch `claude/185-landscape-viewer-466171`, commit 7f9fd5f (local only) | checks, tests, build, E2E 9/9 pass; 16:9 note 654x368 -> 1045x588 at 1440x900 | after the 5-hour reset: push, `cai:reviewer`, PR `Closes #185` (push was refused by the cai hook at 79% usage) |
 | #181 CI ffmpeg | PR #190 (session ci-ffmpeg) | open, unreviewed, CI pending; the BtbN binary is not actually pinned | pin the build (or checksum), review, CI green, merge |
 | #86 UAT pack | session uat-pack, branch `claude/86-uat-pack-949347`, commit b36cdf4 (pushed) | plan, consent, role scripts, results template; `vp run check` passes | review, PR referencing #86, merge; owner dry-runs the scripts |
-| Option C + setup fixes | not started | owner approved 2 Dec | first PR of the next orchestrator (HANDOVER.md) |
+| Option C + setup fixes | PR #193 | owner confirmed one code ticket at a time and keeping the old `implementer`/`reviewer` agents for now | merge when `verify` is green |
 | Ch 4 diagrams second review | 22 of 32 use cases not independently reviewed | merged in #182 | review before the `.docx` pass |
 
 ## Session ledger (2 Dec)

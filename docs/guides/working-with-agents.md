@@ -28,9 +28,9 @@ mattpocock workflow step by step. Keep this file; new sessions are pointed here 
 | `scribe` | haiku | rewording, status and log edits, issue, PR and commit text |
 | `researcher` | haiku | web and library-doc lookups |
 | `tester` | haiku | `vp run check`, tests, build, E2E; reports results |
-| `implementer` | sonnet (opus for auth, ranking, real-time) | server and logic issues |
+| `cai:implementer` | sonnet (opus for auth, ranking, real-time) | server and logic tickets |
 | `frontend` | sonnet | UI issues on the design system |
-| `reviewer` | sonnet | every PR |
+| `cai:reviewer` | sonnet | every PR |
 | `security-reviewer` | opus | PRs touching auth, cookies, sharing, uploads, proxy, CI secrets |
 | `writer` | sonnet (opus for the final .docx) | report drafts in `FYP_Submissions\drafts\` |
 
@@ -91,9 +91,9 @@ setup once, then the per-feature loop for each piece of work.
 
 1. The orchestrator picks the ready issues (`gh issue list`; HANDOVER lists the order) and starts one ticket session
    per issue.
-2. Each ticket session runs the `ship-feature` skill: worktree + private test DB, the right builder
-   (`implementer` / `frontend`), then in the session itself `no-comments`, `reviewer` (+ `security-reviewer` when
-   needed) and `code-review`, `tester` (with the flake check), and a PR from `pr` with `Closes #N`. It stops at the PR.
+2. Each ticket session starts with `/cai:ticket <n>`; the `ship-feature` skill adds the NotaLah parts: private test
+   DB, the right builder (`cai:implementer` / `frontend`), `cai:reviewer` (+ `security-reviewer` when needed),
+   `no-comments`, `tester` (with the flake check), and a PR with `Closes #N`. It stops at the PR.
 3. The orchestrator verifies the PR and merges it; merging closes the issue. The ticket session then cleans up.
 4. A hard bug: `/diagnosing-bugs`. Test-first work: say "use /tdd" or type it.
 5. End of a milestone: ask for "a thermo-nuclear review of the milestone" (reviewer + that skill), then `/retro`;

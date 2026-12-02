@@ -17,3 +17,4 @@ playwright-report/
 test-results/
 server/reports/
 server/.stryker-tmp/
+HANDOFF.md

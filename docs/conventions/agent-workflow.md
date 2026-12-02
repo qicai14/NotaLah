@@ -1,7 +1,7 @@
 # Agent workflow (solo developer, Claude Pro)
 
-The main session orchestrates: it plans with the user, writes specs, reviews and decides. Subagents in `.claude/agents/`
-do the work; give each the model and effort its task needs, and save usage by running fewer at once. Other tools (Codex, Copilot, Antigravity) follow the same
+The main session orchestrates: it plans with the user, writes specs, reviews and decides. Subagents (`.claude/agents/`
+and the `cai` plugin's `cai:*`) do the work; give each the model and effort its task needs, and save usage by running fewer at once. Other tools (Codex, Copilot, Antigravity) follow the same
 `AGENTS.md` files and these conventions, usually for reviews or one-off checks.
 
 | Agent | Model | For |
@@ -10,17 +10,21 @@ do the work; give each the model and effort its task needs, and save usage by ru
 | `scribe` | haiku | rewording, status and log edits, issue, PR and commit text |
 | `researcher` | haiku | web and library-doc lookups (agent-browser, Context7) |
 | `tester` | haiku | check, tests, build, E2E; reports verbatim |
-| `implementer` | sonnet (opus for auth, ranking, real-time) | server and logic issues |
+| `cai:implementer` | sonnet (opus for auth, ranking, real-time) | server and logic tickets |
 | `frontend` | sonnet | UI issues on the design system |
-| `reviewer` | sonnet | every PR |
+| `cai:reviewer` | sonnet | every PR |
 | `security-reviewer` | opus | PRs touching auth, cookies, sharing, uploads, the proxy or CI secrets |
 | `writer` | sonnet (opus for the final .docx pass) | report drafts in `../FYP_Submissions/drafts/` |
+| `cai:escalator` | opus | the same test failed twice, or a ticket labelled hard; diagnoses, never edits |
+| `cai:judge` | opus | Phase 3: grading report drafts against the marking rubric |
+| `cai:verifier` | haiku | re-fetching the report's citations and reporting a hit rate |
 
 Work flow (plugin `mattpocock-skills`; these slash commands are user-invoked only, so ask the user to type them):
 - New work: `/grill-with-docs` or `/grilling`, then `/to-spec` and `/to-tickets` into GitHub issues.
-- Building an issue: the `ship-feature` skill (a ticket session; the orchestrator merges). A hard bug: `/diagnosing-bugs`. Unattended runs: `autopilot`, only when
+- Building an issue: `/cai:ticket <n>` (user-invoked) in a ticket session, with the `ship-feature` skill as the
+  NotaLah adapter; the orchestrator merges. A hard bug: `/diagnosing-bugs`. Unattended runs: `autopilot`, only when
   the user asks.
-- End of a milestone: `reviewer` with the `thermo-nuclear-code-quality-review` skill on the range, then `/retro`.
+- End of a milestone: the project's `reviewer` with the `thermo-nuclear-code-quality-review` skill on the range, then `/retro`.
 - Periodically: `/improve-codebase-architecture`; accepted candidates become issues.
 - Ending a session: the `handover` skill (the user types `/handoff` for the kickoff).
 
