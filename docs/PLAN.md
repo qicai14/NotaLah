@@ -59,13 +59,10 @@ gantt
 - **Out:** new features. Housekeeping such as stale branches, worktrees and #110 is a short orchestrator task.
 
 ## Phase 2: UAT and meeting #3 (5-9 Dec)
-- **Gate:** 5 participants have completed UAT (4 APU peers, 1 lecturer), anonymised as P1-P5 by role and demographic, with consent recorded. Results, SUS and the NFR4/NFR5 tables are in `testing/uat/` (#84, #86, #122). An ADR records the change from 3 to 5 participants.
-- **Steps:**
-  - the user recruits participants and books the sessions
-  - an agent prepares the script, consent form and results template
-  - the user runs the sessions
-  - an agent tabulates the results
-- **Meeting #3** (week of 7 Dec): show the demo and interim UAT results, and log the meeting on PG Bank.
+- **Gate:** 20+ anonymous UAT responses (students and 1 lecturer; 5-10 min hands-on on the owner's localhost, then
+  one short Google Form with SUS and ranked vs chronological relevancy and satisfaction); up to 3 named experts test a
+  deployed copy (deployed 3-4 Dec, ADR) and fill a short expert form; results in `testing/uat/` (#86).
+- **Meeting #3** (week of 7 Dec): demo and interim UAT results; logged on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)
 All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project's `writer` agent with `fyp-standards`.

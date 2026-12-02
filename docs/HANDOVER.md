@@ -44,3 +44,20 @@ Read [STATE.md](STATE.md) first (live ledger, open work table), then [PLAN.md](P
 Scope frozen; FR20-FR33 and NFR6-NFR10 numbers confirmed; FR31-33 numbered; R41 cut to future work; supervisor verbal OK on
 additions (no written record); FR8 = 62% (20); NFR1 3 s met, 300 ms is NFR9 limitation; CI e2e/mutation advisory until
 Phase 4; UAT P1-P3 students, P4 lecturer, P5 student as admin, anonymised; desktop-first landscape notes; option C.
+
+## Added 3 Dec: testing, deployment and questionnaire decisions (owner)
+Full text: `../run-logs/realign_2026-12-02/handoff-2026-12-03.md` (sections "FINAL owner decision" and "Questionnaire design").
+- Testing = automated (unit, integration, E2E; done) + performance (done) + one anonymous UAT round: 20+ students and
+  1 lecturer, 5-10 min each on the owner's localhost with the owner present, then one short Google Form (consent,
+  demographics/role, task completion, ranked vs chronological relevancy and satisfaction, SUS, NFR4, one comment).
+  Model the form on Jennifer Chok's UAT form and standard SUS. Moderated timed sessions and expert-review method dropped.
+- 3 disclosed experts (optional if not confirmed by ~6 Dec), thanked with consent: test a deployed copy in their own
+  time with lecturer accounts; separate short form (SUS + 3-4 teaching-use questions + comments).
+- Deployment for the experts only: free tier, timebox 3-4 Dec, base `render.yaml` and the #120 note, new ADR (changes
+  D82), security-reviewer pass, AI caps on; fallback: experts test on localhost.
+- Rework the UAT pack (#86, branch `claude/86-uat-pack-949347`) to this plan.
+- Report references to use in Phase 3: structure template in `FYP_Resources/FYP_Pack/3.0_TEMPLATES_FOR_FINAL_DOCUMENTATION/`,
+  lecture transcripts `FYP_Pack/Personal/Lectures/` (Ch 6 critical evaluation vs 3 similar systems), supervisor notes
+  `FYP_Pack/Personal/Supervisor/` (IR meet-1: relevancy and satisfaction scores mandatory in Ch 5); the second-marker
+  debrief is only an .mp4 and needs a transcript first.
+- Commit hook fix: `vp install` in the failing checkout regenerates the `vp` shim (the shared hooksPath was not the cause).

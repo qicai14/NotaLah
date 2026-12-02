@@ -22,7 +22,7 @@ orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 2 Dec:
 |---|---|---|---|
 | 0 Realign | 2 Dec | STATE, SPEC, tech-stack, roadmap merged | done (#178) |
 | 1 Code complete | 3-4 Dec | checks and E2E green on main; #185 and #181 merged; tag `v1.0-uat` | 12 of 14 issues closed |
-| 2 UAT + meeting #3 | 5-9 Dec | 5 participants done (P1-P3 students, P4 lecturer, P5 student as admin); results in `testing/uat/`; meeting #3 logged | participants recruited; pack in review |
+| 2 UAT + meeting #3 | 5-9 Dec | 20+ anonymous UAT forms (students + 1 lecturer, localhost); up to 3 named experts on a deployed copy; results in `testing/uat/`; meeting #3 logged | plan agreed 3 Dec (HANDOVER.md); pack to rework |
 | 3 Report | 3-13 Dec | Chapters 1-6 drafted, report-lane issues closed, `.docx` pass done | Ch 4 diagrams merged (#182) |
 | 4 Package | 14-16 Dec | CI e2e/mutation made required; deliverables named and checked; submitted | pending |
 
