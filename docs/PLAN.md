@@ -1,63 +1,110 @@
-# FYP Part II plan (milestones only; work items are GitHub issues)
+# FYP Part II roadmap: 2 Dec to submission
 
-Semester Week 1 began 21 Sep 2026. Dates follow the official timeline (`../FYP_TIMELINE.pdf`, semester 2). Submission:
-**Wed 16 Dec 2026, before 11:59 pm** (Word document, source code zip, at least 6 meeting log sheets). Presentation:
-physical, week of 4 Jan 2027 onwards. Current state and next issues: `HANDOVER.md`. History: `sprints/` (reviews,
-`backlog_R0-R41.md`), `DECISIONS.md` and `adr/`.
+Submission: **Wed 16 Dec 2026, before 11:59 pm**: the Word document, a zip of the source code, and at least 6 meeting log sheets. Presentation: in person, from the week of 4 Jan 2027. Live state and the session ledger: [STATE.md](STATE.md).
+Requirements and scope changes: [SPEC.md](SPEC.md). Work items are GitHub issues; this file holds phases, gates and
+dates. History: `sprints/`, `DECISIONS.md`, `adr/`.
 
-## Where we are (6 Nov 2026, week 7)
-- Every IR FR (FR1-FR18) is built and tested. FR19 (lecturer approval) is the first addition beyond the IR (ADR 0092).
-  Sprint 6 (Stabilise) closed 29 Oct (`sprints/sprint6_review_retrospective.md`).
-- Sprint 7 R28 (overdelivery, ADR 0085): done #111 (outline schema, AI-TC1-5), #112 (outline route, AI-TC6-20,
-  ADR 0093), #113 (paste to draft, AI-TC21-29), #114 (Rewrite, Shorten, Quiz me, AI-TC30-40). Done 6 Nov: #121 (#130),
-  #116 (AI-assisted label as a signed token, AI-TC46-55, ADR 0094). Done #115 (file import, AI-TC41-45, ADR 0100).
-  Still to do: #122.
-- Sprint 8 UI: done #123 (Apple-neutral theme, UI-TC1-3, ADR 0095, merged 6 Nov). Done #128 (axe landmark and ARIA markup fixes, UI-TC4-9, 6 Nov).
-- Done 6 Nov: #105 (`scripts/check-chapter4.mjs` in `vp run check` fails when CHAPTER4.md is stale; CHAPTER4.md regenerated).
-- Before feature complete: R26 E2E (#81, after #128), evidence pipeline (#83), UAT
-  redesign (#84). Limitations (#85) before UAT. UAT seed (#82) done 6 Nov. Video is frozen (ADR 0091).
+## Endpoint
+On 16 Dec:
+- **Code:** a frozen, green `main` that runs locally from a clean clone.
+- **UAT:** 5 anonymised participants with recorded results.
+- **Report:** Chapters 1-6 complete in the `.docx`, with every scope change against the IR justified, Chapter 5 evidence (25 screenshots, 3 code snippets, unit test and UAT tables) and Chapter 6.
+- **Submission files:** named according to the `fyp-standards` skill.
 
 ```mermaid
 gantt
-  title FYP Part II (from 6 Nov)
+  title Roadmap to submission
   dateFormat YYYY-MM-DD
   axisFormat %d %b
   todayMarker on
-  section Supervisor
-  Meeting 2 (booked 5-6 Nov)    :milestone, 2026-11-05, 0d
-  Session 4 wrap-up              :milestone, 2026-11-23, 0d
-  Meeting 3                      :milestone, 2026-12-07, 0d
-  section Build
-  Sprint 7 AI assistant R28      :a1, 2026-11-02, 2026-11-13
-  UI refresh, R26 E2E, UAT prep  :a2, 2026-11-09, 2026-11-20
-  AI import R41 if time remains  :a3, 2026-11-14, 2026-11-20
-  section Finalisation
-  UAT (3+ participants, local)   :u, 2026-11-23, 2026-12-05
-  Ch 4-6, cuts, poster, video    :f, 2026-11-02, 2026-12-12
-  Buffer to submission           :b, 2026-12-12, 2026-12-16
-  Submission                     :milestone, 2026-12-16, 0d
+  section Code
+  P0 Realign                      :p0, 2026-12-02, 1d
+  P1 Code complete + freeze       :p1, 2026-12-03, 2d
+  section UAT
+  P2 UAT sessions (5)             :p2, 2026-12-05, 4d
+  Meeting 3                       :milestone, 2026-12-08, 0d
+  section Report
+  P3a Ch 1-3 fixes                :r1, 2026-12-03, 4d
+  P3b Ch 4 diagrams + text        :r2, 2026-12-03, 5d
+  P3c Ch 5-6 drafts               :r3, 2026-12-07, 5d
+  P3d .docx pass (Opus high)      :r4, 2026-12-11, 3d
+  section Submit
+  P4 Package + buffer             :p4, 2026-12-14, 2d
+  Submission                      :milestone, 2026-12-16, 0d
 ```
 
-## Milestones
-| Milestone | Target | Done when |
-|---|---|---|
-| Meeting #2 | booked 5 or 6 Nov; outcome not yet recorded | R14 Plan A or B, the AI additions (ADR 0085) and FR19+ numbering (ADR 0092) put to the supervisor (`OPEN_QUESTIONS.md`) |
-| R26 E2E (#81) | 20 Nov | Playwright specs E2E-TC1 to TC8 written; state: suite green locally (8/8), CI job non-blocking, Lighthouse run still open |
-| Feature complete | 20 Nov | R28 merged (R41 only if time remains); R26 E2E green in CI (#81); UAT seed done (#82), evidence pipeline ready (#83) |
-| Evidence pipeline (#83) | with feature complete | `TEST_JUNIT=1 vp run --no-cache -r test` writes JUnit; `node scripts/fill-evidence.mjs test-results/junit.xml shared/test-results/junit.xml client/test-results/junit.xml server/test-results/junit.xml` fills 4.5 Actual and Pass and `node scripts/traceability.mjs` writes `testing/traceability.md`; both run last, after the other PRs add their rows |
-| UAT | opens 23 Nov; must finish before 6 Dec (ADR 0098) | at least three participants confirmed by 20 Nov (#86: 2 peers, one as student and one as admin, plus 1 lecturer), results and NFR5 weight review in `testing/uat/` (#84) |
-| Report complete | 12 Dec (proposed; was 20 Dec) | Chapters 1-6 in the .docx, cuts applied, meeting #1 feedback folded in, 25 screenshots, 3 code snippets, poster, 3-min video |
-| Submission | 16 Dec, 11:59 pm | deliverables named per the `fyp-standards` skill; cover page fields checked; 6 meeting log sheets |
-| Presentation | week of 4 Jan | demo runs locally (D82) |
+## Phase 0: Realign (2 Dec)
+- **Gate:** STATE.md, SPEC.md, tech-stack.md and this roadmap are merged, and the user's open decisions are answered.
+- **Steps:**
+  - mine past decisions (`../run-logs/realign_2026-12-02/decisions_digest.md`)
+  - get a test baseline on `main`
+  - run the spec audit against the IR
+  - file a Phase 1 issue for each gap
 
-## Admin (user)
-- Meeting #1 is logged on PG Bank. Meeting #2 (booked 5 or 6 Nov; outcome not yet recorded): record its outcome and log it on PG Bank.
-- Book meeting #3 (week of 7 Dec).
+## Phase 1: Code complete (3-4 Dec)
+- **Gate:** the following all pass on `main`:
+  - `vp run check`
+  - the shared, client and server tests
+  - the build
+  - E2E
+  
+  The UAT seed then loads and the demo logins work from a clean database on Windows, and the app is tagged `v1.0-uat`.
+- **Steps, one `/cai:ticket` session each and at most 2 in parallel on files that don't overlap:**
+  - The local demo path: fix `db:up` and `UAT_RESET_DATABASE` in PowerShell, and fix the empty feed; seed about 10 posts.
+  - PR #145 demo logins (`role123` format): rebase, review, merge.
+  - #173 dependency advisories.
+  - Any IR requirement the spec audit finds broken or unbuilt.
+  - NFR1 search p95: either fix it or revise the target with a justification (the user decides).
+- **Out:** new features. Housekeeping such as stale branches, worktrees and #110 is a short orchestrator task.
 
-## Supervisor feedback to fold in (meeting #1, 9 Oct; `FYP_SV_Meet-1_09_Oct_2026.txt`)
-- Deeper appraisal of technological implications (Ch 2).
-- More detailed analysis of survey results, not just interpretation (Ch 3).
-- Indent every paragraph; make referencing consistent (APA).
-- Every diagram and feature gets an explanatory paragraph beneath it.
-- FR changes are fine if justified (L36): each FR19+ addition carries its justification (ADR 0092).
-- None of these five report points has a follow-up yet: a report-lane task for the writer.
+## Phase 2: UAT and meeting #3 (5-9 Dec)
+- **Gate:** 5 participants have completed UAT (4 APU peers, 1 lecturer), anonymised as P1-P5 by role and demographic, with consent recorded. Results, SUS and the NFR4/NFR5 tables are in `testing/uat/` (#84, #86, #122). An ADR records the change from 3 to 5 participants.
+- **Steps:**
+  - the user recruits participants and books the sessions
+  - an agent prepares the script, consent form and results template
+  - the user runs the sessions
+  - an agent tabulates the results
+- **Meeting #3** (week of 7 Dec): show the demo and UAT results, and log the meeting on PG Bank.
+
+## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)
+All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project's `writer` agent with `fyp-standards`.
+- **3a, Ch 1-3:**
+  - #106: meeting #1 feedback (Ch 2 technology appraisal, Ch 3 survey analysis, APA)
+  - #107: FR19+ numbers and justifications
+  - #147: sprint length contradiction
+  - #148: reference corrections
+  - #149: weak rows
+  - #150: second-marker fixes
+- **3b, Ch 4:**
+  - meeting #2: one activity diagram per use case, each matched to a sequence diagram (about 20+ each, as Mermaid)
+  - #146: fix Figs 91-95 and Table 12 to match the built auth and messaging
+  - a paragraph under every diagram
+  - regenerate `CHAPTER4.md`
+  - the user renders the PNGs
+- **3c, Ch 5-6:**
+  - 25 screenshots (from `docs/screenshots/`)
+  - 3 code snippets (`docs/code-snippets/`)
+  - unit test tables from the evidence pipeline (#83)
+  - UAT results (after Phase 2)
+  - Ch 6 from `chapter6/limitations.md`
+- **3d, `.docx` pass (11-13 Dec):** one Opus-high `writer` session moves the drafts into the `.docx`. The `.docx` in `FYP_Submissions` is the only copy that gets edited.
+
+## Phase 4: Package (14-16 Dec)
+- Polish and test pass first: make the e2e and mutation CI jobs required (advisory until then, owner 2 Dec), then a
+  final full run on a clean clone.
+- **Gate:** the deliverables are named and checked against `fyp-standards`:
+  - cover page fields
+  - the source zip without `node_modules` or `.env`
+  - at least 6 meeting log sheets
+  - the poster and video only if still required
+  
+  Submit before 16 Dec, 11:59 pm; the 15th-16th is buffer.
+
+## Owner actions
+| Action | By |
+|---|---|
+| Answer the Phase 0 decisions | 2 Dec |
+| Recruit 4 peers, book the lecturer | 4 Dec |
+| Book meeting #3; log meetings #2 and #3 on PG Bank | 8 Dec |
+| Render the Mermaid PNGs | 10 Dec |
+| Final read of the `.docx`; submit | 15-16 Dec |
