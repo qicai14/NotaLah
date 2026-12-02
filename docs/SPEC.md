@@ -3,7 +3,7 @@
 Spec of record: the Interim Report (IR), Tables 14 and 15 (FR1-FR18, NFR1-NFR5), in
 `../FYP_Resources/IR/Mine/MR_LIM_QI_CAI_TP072229_APU3F2605SE_SE_IR.docx`. This file adds every later change and its
 status. Status was checked on 2 Dec 2026 against the code on `main` (branch `docs/realign-state-roadmap`) and the
-results column of `docs/chapter4/4.5_test_cases.md` (674 Pass, 1 Fail, 3 N/A). Scope is frozen (2 Dec, user).
+results column of `docs/chapter4/4.5_test_cases.md` (678 Pass, 1 Fail, 3 N/A). Scope is frozen (2 Dec, user).
 
 ## Purpose and scope
 
@@ -74,7 +74,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | FR29 | AI rewrite, shorten and quiz-me on a text box | ADR 0085, 0107 (R28) | built | `ai/routes.ts` (`POST /api/ai/rewrite`, actions `rewrite`, `shorten`, `quiz`); AI-TC30 to AI-TC40 | |
 | FR30 | Notes made with AI carry a signed "AI-assisted" label | ADR 0094 (R28, #116) | built | migration `20261106000001_ai_assisted.sql`, `ai/token.ts`; AI-TC46 to AI-TC55 | The label is not a ranking input (AI-TC54). |
 | FR31 | Admins maintain the module, programme and academic-term catalogues | D7 modify, D37, D47, D48 (R4, R5) | built | `moderation/` (`/api/admin/modules`, `/api/admin/terms`), route `/admin/modules`; ADM-TC21, ADM-TC22, ADM-TC23 | Not in Table 33; supports FR4 and FR15. |
-| FR32 | "Why this note?" shows each ranking score times its weight | D24 modify (R6) | built | `client/src/features/feed/WhyThisNote.tsx`; score components from `/api/feed`; CLI-TC104 | Not in Table 33. Answers IR §3.3.3.3 (show the ranking through its effects). |
+| FR32 | "Why this note?" shows each ranking score times its weight | D24 modify (R6) | built | `client/src/features/feed/WhyThisNote.tsx`; score components from `/api/feed`; panel on the feed card: CLI-TC104 | Not in Table 33. Answers IR §3.3.3.3 (show the ranking through its effects). |
 | FR33 | Users report notes and annotations; admins resolve reports and restrict, suspend, reinstate or delete accounts | IR §1.5 scope text, D26 | built | `engagement/` (report), `moderation/` (`/api/admin/reports`, `/api/admin/users/:userId/:action`), routes `/admin/reports`, `/admin/users`; ADM-TC2, ADM-TC3, ADM-TC4, E2E-TC6 | IR §1.5 names admin moderation but Table 14 has no FR for it. Not in Table 33. |
 | R41 | Import a .pptx into the AI outline pipeline | D83, ADR 0085 | cut | AI-TC43 asserts .pptx is refused (`importFile.ts`) | ADR 0085 kept it "only if time remains". Cut by the owner on 2 Dec; listed as future work. |
 | R35 | AI photo or handwritten page import | ADR 0085 | cut | none | Moved to Chapter 6 future work (29 Oct): no survey finding backs it. |
