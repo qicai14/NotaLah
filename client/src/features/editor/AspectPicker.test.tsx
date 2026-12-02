@@ -6,7 +6,7 @@ import { emptyDeck, useEditor } from './store';
 
 const s = () => useEditor.getState();
 
-beforeEach(() => s().load(emptyDeck()));
+beforeEach(() => s().load({ ...emptyDeck(), aspect: '4:5' }));
 afterEach(cleanup);
 
 describe('slide size picker', () => {
