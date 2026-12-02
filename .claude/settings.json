@@ -9,7 +9,13 @@
     "PreToolUse": [
       {
         "matcher": "Bash|Read|Edit|Write|Grep|NotebookEdit",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-env.mjs\"" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-env.mjs\"",
+            "onFailure": "block"
+          }
+        ]
       }
     ]
   },
