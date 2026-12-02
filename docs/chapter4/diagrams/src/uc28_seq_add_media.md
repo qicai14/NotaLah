@@ -30,17 +30,21 @@ sequenceDiagram
       AR-->>C: 400, 401, 403, 413, 429, 503 or 507
       C-->>U: Show why it failed
     else passes the ffprobe check
+      AR->>AR: Store the original file
       AR->>DB: INSERT "ASSET_T" processing and "VIDEO_JOB_T"
       AR->>W: wakeVideoWorker()
       AR-->>C: 202 {asset}
       C-->>U: Place the video as processing
-      loop until ready or failed, with limited retries
+      par worker processes the job
         W->>DB: Claim the job in "VIDEO_JOB_T"
         W->>W: Run ffmpeg, make MP4 and poster
+        W->>DB: Set "ASSET_T" ready or failed
+      and client polls
+        loop every 4 s while processing
+          C->>AR: GET /api/assets/{id}
+          AR-->>C: 200 {asset status}
+        end
       end
-      W->>DB: Set "ASSET_T" ready or failed
-      C->>AR: Poll GET /api/assets/{id}
-      AR-->>C: 200 {asset status}
       C-->>U: Show the video as ready or failed
     end
   else stock photo

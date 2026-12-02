@@ -22,13 +22,29 @@ sequenceDiagram
   U->>C: Type a message and send
   C->>MW: POST {body, noteId}<br/>cookie notalah_token, X-Requested-With: notalah
   MW->>API: Header, session and active account checked
+  API->>API: Validate body and ids
   API->>DB: SELECT note from "POST_T" if visible to the sender
-  alt invalid input, note not visible or recipient unavailable
-    API-->>C: 400, 403 or 404
+  alt invalid input or note not visible
+    API-->>C: 400
     C-->>U: Show the error and keep the text
-  else input accepted
+  else existing chat (POST /api/conversations/{id}/messages)
+    API->>DB: BEGIN, check membership, blocks and other account
+    alt not a member, cannot send or bad reply target
+      API-->>C: 404, 403 or 400
+      C-->>U: Show the error and keep the text
+    else allowed
+      API->>DB: INSERT "MESSAGE_T" with the note, COMMIT
+      API->>IO: Emit message:new, note card checked per member
+      IO-->>RC: message:new
+      API-->>C: 201 with the message
+      C-->>U: Show the sent message in the chat
+    end
+  else first message (POST /api/messages)
     API->>DB: BEGIN, read recipient, friendship ("FOLLOW_T")<br/>and "CONVERSATION_T" for the pair
-    alt conversation exists or users are friends
+    alt recipient unavailable or blocked
+      API-->>C: 404
+      C-->>U: Show the error and keep the text
+    else conversation exists or users are friends
       API->>DB: Find or create "CONVERSATION_T" and "CONV_MEMBER_T"
       API->>DB: INSERT "MESSAGE_T" while no block applies, COMMIT
       API->>IO: Emit message:new, note card checked per member

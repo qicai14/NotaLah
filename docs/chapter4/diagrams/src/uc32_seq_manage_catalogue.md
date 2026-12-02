@@ -19,11 +19,11 @@ sequenceDiagram
     else input valid
       API->>R: createModule or updateModule
       R->>DB: INSERT or UPDATE "MODULE_T"
-      alt code unique, or module found
-        API-->>C: 201 or 200 with the module
+      alt code unique (add) or module found (rename)
+        API-->>C: Add 201, rename 200, with the module
         C-->>A: Update the module list
-      else duplicate code or unknown module
-        API-->>C: 409 or 404
+      else duplicate code (add) or unknown module (rename)
+        API-->>C: Add 409, rename 404
         C-->>A: Show the field or error message
       end
     end
@@ -45,9 +45,9 @@ sequenceDiagram
         API->>R: createTerm or updateTerm
         R->>DB: INSERT or UPDATE "TERM_T"
         alt name unique and term found
-          API-->>A: 201 or 200 with the term
+          API-->>A: Add 201, replace 200, with the term
         else duplicate name or unknown term
-          API-->>A: 409 or 404
+          API-->>A: Duplicate name 409, replace of an unknown term 404
         end
       end
     end

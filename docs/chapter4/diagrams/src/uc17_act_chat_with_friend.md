@@ -19,9 +19,7 @@ flowchart TB
   subgraph S["Server"]
     d2{"Member, may still send<br/>and input valid?"}
     a7["Insert the message and commit"]
-    d3{"Other user<br/>connected?"}
-    a8["Deliver message:new over the socket"]
-    a9["Message waits and is counted unread<br/>at the next load"]
+    a8["Emit message:new to the conversation"]
     a10["Refuse with 400, 403 or 404"]
   end
   e1(((End)))
@@ -31,8 +29,6 @@ flowchart TB
   d1 -- no --> a2
   a2 --> d2
   d2 -- no --> a10 --> a6 --> e1
-  d2 -- yes --> a7 --> d3
-  d3 -- yes --> a8 --> a5
-  d3 -- no --> a9 --> a5
+  d2 -- yes --> a7 --> a8 --> a5
   a5 --> e1
 ```

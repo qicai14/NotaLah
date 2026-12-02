@@ -26,20 +26,23 @@ sequenceDiagram
   U->>C: Type a message, optionally as a reply, and send
   C-)IO: typing (while writing, relayed, never stored)
   C->>API: POST /api/conversations/{id}/messages<br/>cookie and X-Requested-With: notalah
-  API->>R: sendToConversation(id, userId, input)
-  R->>DB: BEGIN, check membership, blocks and other account
-  alt not a member, cannot send or invalid input
-    API-->>C: 400, 403 or 404
+  API->>API: Validate body, ids and any attached note
+  alt invalid input
+    API-->>C: 400
     C-->>U: Show the error and keep the text
-  else allowed
-    R->>DB: INSERT "MESSAGE_T", COMMIT
-    API->>IO: Emit message:new to the conversation
-    alt friend connected
-      IO-->>RC: message:new
-    else friend offline
-      Note over RC,DB: Loaded later with an unread count
+  else input valid
+    API->>R: sendToConversation(id, userId, input)
+    R->>DB: BEGIN, check membership, blocks and other account
+    alt not a member, cannot send or bad reply target
+      API-->>C: 404, 403 or 400
+      C-->>U: Show the error and keep the text
+    else allowed
+      R->>DB: INSERT "MESSAGE_T", COMMIT
+      API->>IO: Emit message:new to the conversation
+      IO-->>RC: message:new (if connected)
+      Note over RC,DB: An offline friend loads it later with an unread count
+      API-->>C: 201 with the message
+      C-->>U: Add the message to the chat
     end
-    API-->>C: 201 with the message
-    C-->>U: Add the message to the chat
   end
 ```

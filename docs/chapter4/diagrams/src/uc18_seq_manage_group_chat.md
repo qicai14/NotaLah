@@ -32,7 +32,7 @@ sequenceDiagram
       API->>IO: Join any new member, emit conversation:updated
       API-->>C: 200 or 201 with the group
     else refused
-      API-->>C: 400, 403, 404 or 409
+      API-->>C: Rename 400, 403 or 404, add 400, 404 or 409
     end
   else remove a member or leave
     C->>API: DELETE /api/conversations/{id}/members/{userId}

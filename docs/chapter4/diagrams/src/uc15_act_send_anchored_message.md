@@ -18,7 +18,7 @@ flowchart TB
     a7["Show the error and keep the text"]
   end
   subgraph S["Server"]
-    d2{"Input valid and note<br/>visible to the sender?"}
+    d2{"Input valid, note visible and<br/>sender may reach the recipient?"}
     d3{"Conversation exists<br/>or users are friends?"}
     a8["Insert message with note reference,<br/>blocks checked inside the insert"]
     a9["After commit, emit message:new<br/>with a note card checked per reader"]
