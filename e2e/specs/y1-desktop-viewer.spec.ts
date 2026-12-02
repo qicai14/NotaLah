@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { checkAxe } from '../helpers/axe';
 import { login } from '../helpers/login';
 import { shoot } from '../helpers/screenshot';
@@ -44,8 +44,8 @@ async function publish(page: Page, aspect: '16:9' | '4:5') {
   return (await res.json()).note.id as number;
 }
 
-async function slideBox(page: Page) {
-  const slide = page.locator('[aria-roledescription="slide"]').first();
+async function slideBox(scope: Page | Locator) {
+  const slide = scope.locator('[aria-roledescription="slide"]').first();
   await expect(slide).toBeVisible();
   const box = await slide.boundingBox();
   if (!box) throw new Error('slide has no box');
@@ -83,6 +83,12 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   const wideCard = await mine.locator('[aria-roledescription="slide"]').first().boundingBox();
   console.log('E2E-TC9 16:9 feed card', JSON.stringify(wideCard));
   expect(wideCard?.width).toBeGreaterThanOrEqual(850);
+  await mine.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect(async () => {
+    const box = await slideBox(mine);
+    expect(box.width / box.height).toBeCloseTo(16 / 9, 1);
+    expect(box.y + box.height).toBeLessThanOrEqual(VIEWPORT.height);
+  }).toPass();
 
   const tall = await publish(page, '4:5');
   await page.goto(`/notes/${tall}`);
@@ -90,6 +96,39 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   console.log('E2E-TC9 4:5 note page', JSON.stringify(port));
   expect(port.width / port.height).toBeCloseTo(4 / 5, 1);
   expect(port.height).toBeGreaterThanOrEqual(600);
-  expect(port.x).toBeGreaterThan(300);
   expect(port.y + port.height).toBeLessThanOrEqual(VIEWPORT.height);
+  // Centred: the block holding the header and slide card has equal margins inside the main column.
+  const margins = await page
+    .locator('[aria-roledescription="slide"]')
+    .first()
+    .evaluate((el) => {
+      const block = el.closest('[aria-roledescription="carousel"]')!.parentElement!.parentElement!.parentElement!
+        .parentElement!;
+      const inner = block.getBoundingClientRect();
+      const column = block.parentElement!.getBoundingClientRect();
+      return { left: inner.left - column.left, right: column.right - inner.right };
+    });
+  expect(margins.left).toBeGreaterThan(20);
+  expect(Math.abs(margins.left - margins.right)).toBeLessThanOrEqual(2);
+
+  await page.goto('/');
+  const tallCard = page.getByRole('article').filter({ hasText: 'Viewer 4:5' }).first();
+  await tallCard.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect(async () => {
+    const box = await slideBox(tallCard);
+    expect(box.width / box.height).toBeCloseTo(4 / 5, 1);
+    expect(box.y + box.height).toBeLessThanOrEqual(VIEWPORT.height);
+  }).toPass();
+
+  // Phones keep the fixed-height slide box, not the note's aspect.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`/notes/${wide}`);
+  const phone = (await page.locator('[aria-roledescription="carousel"]').first().boundingBox())!;
+  expect(phone.width).toBeLessThanOrEqual(375);
+  expect(phone.height).toBeCloseTo(812 * 0.64, -1);
+  await page.goto('/');
+  const carousel = page.getByRole('article').first().locator('[aria-roledescription="carousel"]');
+  await expect(carousel).toBeVisible();
+  const phoneCard = (await carousel.boundingBox())!;
+  expect(phoneCard.height).toBeGreaterThan(phoneCard.width);
 });

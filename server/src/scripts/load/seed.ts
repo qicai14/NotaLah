@@ -43,11 +43,12 @@ try {
 
   const word = `($1::TEXT[])[1 + floor(random() * cardinality($1::TEXT[]))::INT]`;
   await client.query(
-    `INSERT INTO "POST_T" (pst_usr_id, pst_mod_id, pst_title, pst_status, pst_visibility, pst_published_at, pst_created_at)
+    `INSERT INTO "POST_T" (pst_usr_id, pst_mod_id, pst_title, pst_status, pst_visibility, pst_published_at, pst_created_at, pst_aspect)
      SELECT 1 + floor(power(random(), 1.7) * $2)::INT, (SELECT mod_id FROM "MODULE_T" ORDER BY mod_id OFFSET g % $5 LIMIT 1),
             initcap(${word} || ' ' || ${word} || CASE WHEN g % 3 = 0 THEN ' ' || ${word} ELSE '' END),
             'published', CASE WHEN g % 10 = 0 THEN 'contacts' ELSE 'public' END,
-            NOW() - INTERVAL '3 minutes' - random() * $3 * INTERVAL '1 day', NOW() - $3 * INTERVAL '1 day' - INTERVAL '1 hour'
+            NOW() - INTERVAL '3 minutes' - random() * $3 * INTERVAL '1 day', NOW() - $3 * INTERVAL '1 day' - INTERVAL '1 hour',
+            '4:5' -- the text boxes below are sized for a portrait board
      FROM generate_series(1, $4) g`,
     [WORDS, USERS, DAYS, NOTES, modules],
   );
