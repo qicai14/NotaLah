@@ -1,41 +1,63 @@
-# Handover: 6 Nov 2026 (Sprint 7 R28 and Sprint 8 UI in progress)
+# Handover: 3 Dec 2026, 00:00 (orchestrator 2 Dec -> next orchestrator)
 
-Read with `PLAN.md` (milestones), `OPEN_QUESTIONS.md` and `adr/` (0091 on).
+Read [STATE.md](STATE.md) first (live ledger, open work table), then [PLAN.md](PLAN.md) (roadmap and gates) and
+[SPEC.md](SPEC.md) (requirements vs code). Why the handoff now: this orchestrator's context reached about 76% of its
+400k window, and the 5-hour usage window was at 80% (reset 02:20 MYT, 3 Dec).
 
-## State of `main` (a347713)
-- Merged 1 Nov: #117 (#111 outline schema in `shared/`), #118 (#112 outline route, ADR 0093), #119 (#113 paste to
-  draft), #126 (#114 Rewrite, Shorten, Quiz me), #124 (FR19+ numbering, R28 traced as an addition), #125 (Inter and
-  Doto fonts), #120 (hosting note), #108, #109.
-- Merged 6 Nov: #127 (Apple-neutral theme, ADR 0095, UI-TC1-3), closing #123; #130 (closes #121).
-- TC IDs: AI-TC1-40 used; AI-TC41-45 for #115, AI-TC46-55 for #116, AI-TC56-57 for #121 (#130; 58-60 unused). UI-TC1-3 used; UI-TC4-9 for #128.
-- ADRs: 0094 reserved for #116, 0096 reserved, unused, 0097 for #128. 0098-0099 in this PR. Next free: 0100.
+## State of `main` (42e4351)
+- Merged 2 Dec: #178 (realign docs), #179 (#173 advisories), #145 (demo logins), #180 (#175 `vp run demo:reset`),
+  #183 (#176 E2E-TC4), #184 (#177 CLI-TC104), #182 (#146 Ch 4: 32 use cases, 64 Mermaid diagrams), #188 (#186 varied
+  rich seed: 15 notes, 11 at 16:9), #189 (#187 editor tool tests). #110 closed. 37 merged remote branches deleted.
+- `vp run check` green on main; owner ran `vp run demo:reset` on 2 Dec after #188.
+- ADRs: 0111 (UAT five participants, superseded 3 Dec), 0112 (300 ms search stretch not met; IR NFR1 3 s met); 0113 reserved by #185; 0114 reserved by #190 (ffmpeg pin); 0115 reserved for the 3 Dec UAT plan (supersedes 0111); 0116 reserved for the expert deployment (changes D82). Next free: 0117.
 
-## Stopping points 6 Nov
-- #121 merged 6 Nov as #130 (a347713): 8,000-char outline limit, one 30 s deadline, AI-TC56-57; #110 updated.
-- #128: draft PR #131 (fix/128-axe-landmarks, b93b06e), not merged. Its body has a "To do on resume" list; the
-  blocker is that the editor's panel `<aside>` sits inside the new `<main>` (EditorPage.tsx:622). axe counts wait for
-  the owner's choice: inject axe-core 4.10.3 from jsDelivr, or add it as a dev dependency.
-- Overnight run 6-7 Nov: ticket sessions for #128, #116, #115, #82, #105, #81, #83; log in ../run-logs/autopilot_2026-11-06/decisions.md.
+## First moves for the next orchestrator (in order)
+1. Check `get_usage`; start ticket work only under 75% of the 5-hour window.
+2. Finish Phase 1 (STATE.md "Open work"): #185 (push 7f9fd5f, review, PR, merge), #190 (#181: pin the BtbN build, review, merge),
+   UAT pack (b36cdf4: review, PR referencing #86, merge). Message the existing sessions landscape-viewer, ci-ffmpeg and uat-pack
+   (they are linked to the old orchestrator; if unreachable, start fresh sessions from their branches). Then tag `v1.0-uat`.
+3. One PR "workflow: option C" (owner approved 2 Dec), from the setup audit:
+   - `/cai:ticket` is the single entry point; slim `.claude/skills/ship-feature/SKILL.md` into the NotaLah adapter that ticket's
+     build, test and PR steps call: worktree + `notalah_test_<short>` DB, records (TC rows, ADR, PLAN, Ch 4.3 data dictionary),
+     security-reviewer and no-comments, 5x flake check, browser pass, branch naming `<type>/<issue#>-<slug>` as a documented
+     override, `Touches:` line in the issue template.
+   - Leftovers become issues (replace "File no issues yourself"); five-field report at the end; escalate to `cai:escalator`
+     when the same test fails twice; close browsers and free ports 4000/5173; branch clean-up with `git branch -d` and GitHub
+     delete-on-merge instead of `-D` / `push --delete` (the cai git guard blocks those).
+   - `.claude/skills/autopilot/SKILL.md`: wrap up at 75%, clean-up step in Stop. `docs/STATE.md` and
+     `docs/conventions/agent-workflow.md` wording; add cai:escalator, judge (Phase 3 rubric grading), verifier (citations).
+   - `HANDOFF.md` in `.gitignore`; remove merged worktrees under `.claude/worktrees/`; enable `humanizer` at project scope
+     now, `ponytail` after #185 merges.
+   - Do not update the cai plugin or loosen hooks before 16 Dec (approval gates would stall runs).
+4. Phase 3 report lane, alongside UAT: writer sessions for #106, #107, #147-#149 (Ch 1-3), a second review of the 22 unreviewed
+   Ch 4 use cases, Ch 5-6 drafts; `cai:judge` against the rubric. `.docx` pass 11-13 Dec (Opus high, per chapter).
 
-## Next work, in order
-1. #116 AI-assisted label as a signed token (opus; as both touch `server/src/features/ai`; must
-   include the audience/separate-key fix so an AI token can't be used as the login cookie).
-2. #115 import .txt, .md, .docx, .pdf (after #121; never upload the file), then #122 B3 time-saved protocol (after #115).
-3. #81 R26 E2E after #128. #82 UAT seed due 20 Nov. Also #83, #84, #85 (before UAT), #105.
-4. Report lane (writer sessions in `../FYP_Submissions`): #107 FR19+ numbers, #106 meeting #1 feedback (before meeting #3).
-5. After feature complete: `/improve-codebase-architecture`. R41 only if time remains.
+## Known issues
+- Ticket sessions stop at 75% usage (cai governor) and the cai hook refuses pushes then; plan work after resets.
+- Auto mode denies agents running `demo:reset` against a real DB: the owner runs it.
+- Git Bash worktrees made by subagents cannot commit (shared `core.hooksPath` points at the main checkout's shim);
+  desktop ticket sessions commit fine.
+- CI: the apt ffmpeg install times out (fixed by #190 once merged). `crap` job can be cancelled by PR edits; re-run.
+- A `frontend` subagent once never reported back; if a session idles over 20 minutes mid-task, nudge it.
 
-## Owner decisions pending
-- Meeting #2 (5 or 6 Nov): outcome not yet recorded. Log it on PG Bank and in `OPEN_QUESTIONS.md`.
-- impeccable skill (restored in `FYP/.claude/skills`, helper agents in `FYP/.claude/agents`): keep or archive?
-- Delete the 18 no-PR remote branches; all are merged into main. Command in
-  `../run-logs/autopilot_2026-11-06/decisions.md`.
-- Mascot: after #127, back to the "UI refresh advisor" session for the Gemini prompt (ADR 0099).
-- #86: at least 3 UAT participants confirmed by 20 Nov (ADR 0098).
+## Owner decisions on 2 Dec (also in STATE.md and memory)
+Scope frozen; FR20-FR33 and NFR6-NFR10 numbers confirmed; FR31-33 numbered; R41 cut to future work; supervisor verbal OK on
+additions (no written record); FR8 = 62% (20); NFR1 3 s met, 300 ms is NFR9 limitation; CI e2e/mutation advisory until
+Phase 4; UAT P1-P3 students, P4 lecturer, P5 student as admin, anonymised; desktop-first landscape notes; option C.
 
-## Known limits and follow-ups
-- Search p95 about 740 ms at 10x (ADR 0090). D75 cap race and view-collaborator 404 (#85). Video frozen (ADR 0091).
-- Messaging socket and some client tests time out under machine load; run one heavy job at a time.
-- EditorPage chunk about 517 kB; rewrite drops formatting; `ai_tokens:<userId>` rows never purged; reply lookup by
-  Slide index can say "box is gone" after reordering; Login/Composer inputs have no visible border.
-- Live deploy is unmarked and optional (D82): local-first demo, free hosting only.
+## Added 3 Dec: testing, deployment and questionnaire decisions (owner)
+Full text: `../run-logs/realign_2026-12-02/handoff-2026-12-03.md` (sections "FINAL owner decision" and "Questionnaire design").
+- Testing = automated (unit, integration, E2E; done) + performance (done) + one anonymous UAT round: 20+ students and
+  1 lecturer, 5-10 min each on the owner's localhost with the owner present, then one short Google Form (consent,
+  demographics/role, task completion, ranked vs chronological relevancy and satisfaction, SUS, NFR4, one comment).
+  Model the form on Jennifer Chok's UAT form and standard SUS. Moderated timed sessions and expert-review method dropped.
+- 3 disclosed experts (optional if not confirmed by ~6 Dec), thanked with consent: test a deployed copy in their own
+  time with lecturer accounts; separate short form (SUS + 3-4 teaching-use questions + comments).
+- Deployment for the experts only: free tier, timebox 3-4 Dec, base `render.yaml` and the #120 note, new ADR 0116 (changes
+  D82), security-reviewer pass, AI caps on; fallback: experts test on localhost.
+- Rework the UAT pack (#86, branch `claude/86-uat-pack-949347`) to this plan.
+- Report references to use in Phase 3: structure template in `FYP_Resources/FYP_Pack/3.0_TEMPLATES_FOR_FINAL_DOCUMENTATION/`,
+  lecture transcripts `FYP_Pack/Personal/Lectures/` (Ch 6 critical evaluation vs 3 similar systems), supervisor notes
+  `FYP_Pack/Personal/Supervisor/` (IR meet-1: relevancy and satisfaction scores mandatory in Ch 5); the second-marker
+  debrief is only an .mp4 and needs a transcript first.
+- Commit hook fix: `vp install` in the failing checkout regenerates the `vp` shim (the shared hooksPath was not the cause).
