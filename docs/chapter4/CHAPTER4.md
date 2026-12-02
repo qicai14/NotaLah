@@ -6,7 +6,7 @@
 
 	This chapter translates the requirements established in Chapter 3 into the design of the Peer-to-Peer Academic Resource Platform (PARP). It was produced in a dedicated design sprint, Sprint 0, before any production code was written, so that each implementation sprint begins from an agreed specification and a fixed set of test cases. The chapter follows the use case, class, activity and sequence modelling path, which suits the incremental delivery of the Scrum framework selected in Section 3.1.3 because each use case can be scheduled into a sprint and traced to its tests.
 
-	Section 4.2 presents the system design. The use case diagram and twenty-two use case specifications define the functional scope for the student, lecturer and administrator actors, and record where low-priority requirements were cut or reworked. The class diagram defines the static structure, including the ranking service and its configuration, and five activity diagrams and five sequence diagrams describe the workflows that deliver the four project objectives: publishing a note, generating the ranked feed, lecturer verification, search, and post-anchored messaging. Section 4.3 presents the database design as an entity relationship diagram and a schema table of nineteen tables, implemented as a versioned migration. Section 4.4 presents fifty-seven low-fidelity wireframes of the interface (49 desktop and 8 mobile screens), and Section 4.5 prepares the unit test cases for eight modules and the user acceptance testing instruments that are completed in Chapter 5. Every diagram and screen is followed by an explanatory paragraph that relates it to the requirements and to the design decisions it embodies.
+	Section 4.2 presents the system design. The use case diagram of thirty-two use cases defines the functional scope for the guest, student, lecturer and administrator actors, and use case specifications detail UC01 to UC23. The class diagram defines the static structure, including the ranking service and its configuration, and one activity diagram with a matching sequence diagram describes the workflow of every use case. Section 4.3 presents the database design as an entity relationship diagram and a schema table of nineteen tables, implemented as a versioned migration. Section 4.4 presents fifty-seven low-fidelity wireframes of the interface (49 desktop and 8 mobile screens), and Section 4.5 prepares the unit test cases for eight modules and the user acceptance testing instruments that are completed in Chapter 5. Every diagram and screen is followed by an explanatory paragraph that relates it to the requirements and to the design decisions it embodies.
 
 # 4.2 Design
 
@@ -16,17 +16,17 @@
 
 *Figure 4.1: PARP use case diagram*
 
-	Figure 4.1 presents the functional scope of the Peer-to-Peer Academic Resource Platform (PARP) as twenty-two use cases distributed across four actors. The Guest actor represents an unauthenticated visitor and is limited to registering an account (UC01) and logging in (UC02), since every other function depends on an identified user. The Student actor holds the core peer-to-peer functions: creating, drafting and publishing slide notes (UC05 to UC08), browsing the ranked feed (UC09), engaging with notes through likes, comments, reports and bookmarks (UC10 to UC13), searching (UC14), and the messaging functions (UC15 to UC18). The Lecturer actor is drawn as a specialisation of the Student actor, which reflects the deliverables in Section 1.6.4, where lecturers perform every student function and additionally hold the Super Like action (UC19) that marks a note as verified. Representing this through generalisation, rather than duplicating sixteen associations, keeps the diagram readable and states the design rule directly: lecturer rights are a superset of student rights.
+	Figure 4.1 presents the functional scope of the Peer-to-Peer Academic Resource Platform (PARP) as thirty-two use cases distributed across four actors. The Guest actor represents an unauthenticated visitor, who can register an account (UC01), log in (UC02), and read public content through the feed (UC09) and search (UC14) (FR23). Every action that writes data depends on an identified user. The Student actor holds the core peer-to-peer functions: creating, drafting and publishing slide notes (UC05 to UC08), browsing the ranked feed (UC09), engaging with notes through likes, comments, reports and bookmarks (UC10 to UC13), searching (UC14), and the messaging functions (UC15 to UC18). The Lecturer actor is drawn as a specialisation of the Student actor, which reflects the deliverables in Section 1.6.4, where lecturers perform every student function and additionally hold the Super Like action (UC19) that marks a note as verified. Representing this through generalisation, rather than duplicating every student association, keeps the diagram readable and states the design rule directly: lecturer rights are a superset of student rights.
 
 	The Administrator actor is placed on the opposite side of the system boundary because its use cases concern moderation rather than content. Administrators review reported content (UC20), suspend, restrict or delete accounts (UC21), and approve lecturer registrations (UC22). The last of these was added during design and is not listed in the Investigation Report; without it, any user could select the lecturer role at registration and verify their own notes, which would undermine the lecturer validation component that carries the joint-highest weight in the ranking formula (Section 2.3.4.4). Administrators also share the Search Content (UC14) and Log Out (UC03) use cases, the former supporting moderation searches by username or hashtag as specified in Section 1.6.4.
 
 	Four relationships refine the base use cases. Assign Module and Hashtags is an included use case of Create Slide Note because hashtags are mandatory at creation; the relevance component of the ranking formula divides by the number of hashtags on a post, so a note without hashtags cannot be scored. Save Draft, Reply to Comment, Filter by Lecturer or Date Range, and Send Message Request are modelled as extensions because each occurs only under a condition: the author chooses not to publish yet, the user responds to an existing comment, the user narrows a result set, or the recipient of a post-anchored message is not yet a friend (a user who follows the sender and is followed back). The last extension implements FR6, which requires approval before a non-friend can deliver a message.
 
-	Three low-priority requirements from Table 14 are not represented as use cases. Background audio on slide notes (FR17) and peer annotation (FR18) were removed from the Part II scope, and filtering by academic term (FR15) was reworked into a published-date filter. The justification for each change is recorded in the Sprint 0 review, consistent with the agreement with the supervisor that low-priority requirements are cut or reworked only with written justification.
+	Use cases UC24 to UC32 cover requirements built after the Interim Report or missing from the first version of the diagram: following users (UC24, FR20), blocking (UC25, FR25), sharing and collaboration (UC26, FR22), notifications (UC27, FR24), adding media to a slide (UC28, FR26 and FR27), background audio (UC29, FR17), drafting and improving text with the AI assistant (UC30 and UC31, FR28 to FR30) and maintaining the academic catalogue (UC32, FR31). UC28 to UC31 extend Create Slide Note because each is optional while authoring. Annotation (UC23, FR18) and filtering by academic term within search (UC14, FR15) are built, and every use case has an activity diagram and a sequence diagram in Sections 4.2.4 and 4.2.5.
 
 ## 4.2.2 Use Case Specifications
 
-	Tables 4.1 to 4.22 specify each use case in the order shown in Figure 4.1. Each table states the actors, the conditions that must hold before and after execution, the standard process, alternative processes that still reach the postcondition, and exception flows that terminate or redirect the use case. The functional requirement implemented by each use case is listed so that the specifications can be traced back to Table 14 of the Investigation Report.
+	The following tables specify use cases UC01 to UC23 in the order shown in Figure 4.1. Each table states the actors, the conditions that must hold before and after execution, the standard process, alternative processes that still reach the postcondition, and exception flows that terminate or redirect the use case. The functional requirement implemented by each use case is listed so that the specifications can be traced back to Table 14 of the Investigation Report.
 
 *Table 4.1: UC01 Register Account use case specification*
 
@@ -51,7 +51,7 @@
 | Actors | Guest (becoming Student, Lecturer or Administrator) |
 | Requirements | Security of all FRs; IR deliverable "sign in securely" |
 | Preconditions | The user holds an active account. |
-| Postconditions | The user is authenticated with a JSON Web Token and redirected to the feed, or to the administration console for administrators. |
+| Postconditions | The user is authenticated with a JSON Web Token held in an HTTP-only cookie and redirected to the feed, or to the administration console for administrators. |
 | Standard Process | 1. Guest selects "Log In". <br> 2. System displays the login form. <br> 3. Guest enters email and password and submits. <br> 4. System validates that both fields are present. <br> 5. System retrieves the account and compares the password against the stored hash. <br> 6. System issues a signed token containing the user ID and role. <br> 7. System redirects the user to the ranked feed (UC09). |
 | Alternative Process | **Step 7a: User is an administrator** <br> 7a.1 System redirects to the administration console instead of the feed. |
 | Exception Flow | **Step 4a: Empty field** <br> 4a.1 System displays "Email and password are required" and returns to step 3. <br> **Step 5a: Incorrect email or password** <br> 5a.1 System displays a single generic message that does not reveal which field was wrong, and returns to step 3. <br> **Step 5b: Account suspended** <br> 5b.1 System displays "This account is suspended" and does not issue a token. |
@@ -364,71 +364,395 @@
 
 # 4.2.4 Activity Diagrams
 
-	Five activity diagrams describe the workflows that carry the project objectives: publishing a note, browsing the ranked feed, lecturer verification, searching, and post-anchored messaging. Each diagram separates the actor and the system into swimlanes, so that the boundary between user decisions and system processing is explicit.
+	Each of the thirty-two use cases has one activity diagram. Swimlanes separate the actor, the React client and the server, so that the boundary between user decisions and system processing is explicit. UC01 to UC23 follow Figure 4.1 and UC24 to UC32 cover the requirements added after the Interim Report.
 
-![Activity diagram for publishing a slide note](diagrams/png/act_publish_note.png)
+![Activity diagram for UC01 Register Account](diagrams/png/uc01_act_register_account.png)
 
-*Figure 4.3: Activity diagram for publishing a slide note*
+*Figure 4.3: Activity diagram for UC01 Register Account*
 
-	Figure 4.3 describes how a student or lecturer creates and publishes a slide note (UC05 to UC07). The author edits slides in a loop until the content is complete and then assigns a module and hashtags. The first decision separates saving a draft from publishing; a draft is stored without completeness checks so that unfinished work is never lost. When the author publishes, the system presents the three visibility options at equal prominence, which implements FR10's requirement that no option is visually favoured, since the survey found no option above 40.6 percent preference. Completeness is validated only at this point, and a failure returns the author to the editor with the missing items listed. On success the system normalises the hashtags, stores the note, and builds the full-text search document that later serves FR12. The final decision displays the lecturer badge when the author is an approved lecturer, which is the authorship component of lecturer validation.
+	Figure 4.3 shows how a guest registers an account, including the rate limit, field validation and duplicate email outcomes. A lecturer applicant is stored with the student role and a pending lecturer status, so no lecturer right exists until an administrator approves the account.
 
-![Activity diagram for browsing the ranked feed](diagrams/png/act_ranked_feed.png)
+![Activity diagram for UC02 Log In](diagrams/png/uc02_act_log_in.png)
 
-*Figure 4.4: Activity diagram for browsing the ranked feed*
+*Figure 4.4: Activity diagram for UC02 Log In*
 
-	Figure 4.4 shows how the ranked feed is produced and consumed (UC09), and is the workflow that delivers Objective 1. After retrieving the notes the viewer is permitted to see, the system builds the viewer's interest vector and then calculates the four score components. These are drawn as parallel activities between a fork and a join because they are independent of one another; engagement depends only on like and comment counts, recency only on age, validation only on authorship and Super Likes, and relevance only on hashtags and the interest vector. The weighted sum then orders the page. The lower half of the diagram shows the browsing loop, in which every note that remains on screen is recorded as a view interaction. This feedback loop is what makes the ranking adaptive: each view, like and comment shifts the interest vector used for the next request.
+	Figure 4.4 shows the log in flow from the client side field check to the redirect after success. Unknown, deleted and wrong password cases share one message, so the form does not reveal which accounts exist.
 
-![Activity diagram for lecturer verification](diagrams/png/act_lecturer_verification.png)
+![Activity diagram for UC03 Log Out](diagrams/png/uc03_act_log_out.png)
 
-*Figure 4.5: Activity diagram for lecturer verification*
+*Figure 4.5: Activity diagram for UC03 Log Out*
 
-	Figure 4.5 covers both stages of lecturer verification: the approval of a lecturer account (UC22) and the Super Like of a note (UC19). The first stage was introduced during design to protect the trust signal; a user who registers as a lecturer receives student-level rights until an administrator confirms the staff identity. The second stage applies three guards in sequence before a verification is stored. The server checks the role and status regardless of what the interface displays, rejects a lecturer's attempt to verify their own note because authorship already contributes V = 0.5, and treats a repeated Super Like as idempotent. Only after all three checks does the note receive the verified frame and the maximum validation value, which addresses FR1 and FR2 and feeds FR3 through the ranking formula.
+	Figure 4.5 shows the two ways a session ends, a manual log out and the idle sign-out of an unattended tab. The idle limit is applied by the client, which stops renewing the session after 50 minutes without input and lets the one hour token expire.
 
-![Activity diagram for searching content](diagrams/png/act_search.png)
+![Activity diagram for UC04 Manage Profile](diagrams/png/uc04_act_manage_profile.png)
 
-*Figure 4.6: Activity diagram for searching content*
+*Figure 4.6: Activity diagram for UC04 Manage Profile*
 
-	Figure 4.6 describes the search workflow (UC14) that serves Objective 2. The system first classifies the query so that each type uses its most selective access path: a hashtag query matches the normalised hashtag index, a module code matches the unique module code, and any other text uses the full-text index across titles, slide content and hashtags as well as module, programme and user names. This classification covers the three search keys of FR4 and the free-text requirement of FR12. Visibility restrictions are applied before the optional lecturer and date filters, which implement the reworked FR15. The latency timer that starts before the query and is logged after it is the measurement point for NFR1, so that the three-second target is evidenced from recorded timings rather than observation.
+	Figure 4.6 shows viewing a profile and editing the display name, programme and biography of the signed-in user. Editing is offered only on the own profile, and the server refuses an update from a restricted account.
 
-![Activity diagram for post-anchored messaging](diagrams/png/act_post_anchored_message.png)
+![Activity diagram for UC05 Create Slide Note](diagrams/png/uc05_act_create_note.png)
 
-*Figure 4.7: Activity diagram for post-anchored messaging*
+*Figure 4.7: Activity diagram for UC05 Create Slide Note*
 
-	Figure 4.7 shows how a user messages the author of a note (UC15 and UC16), which delivers Objective 4. The message always carries the note it was sent from, so the conversation opens with its academic context attached. The first decision applies FR6: messages between friends (two users who follow each other) are delivered immediately, while a message to a non-friend is held as a request. Duplicate requests are prevented, and the recipient's decision determines the outcome. Accepting creates the conversation and moves the held message into it, but does not make the two users friends; declining closes the request without notifying the sender. This design reflects the survey finding that 75 percent of respondents wanted approval before receiving messages from non-friends, while keeping the note-anchored first message that 78.1 percent rated useful.
+	Figure 4.7 shows how a user composes a new slide note, assigns a module and adds hashtags, and how the first autosave creates the note as a draft. The editor checks each hashtag as it is typed and the server validates the whole body again before one database transaction writes the note, its slides and its hashtags. A draft may still lack a module or hashtags, because completeness is only enforced at publishing.
+
+![Activity diagram for UC06 Save Draft](diagrams/png/uc06_act_save_draft.png)
+
+*Figure 4.8: Activity diagram for UC06 Save Draft*
+
+	Figure 4.8 shows how a draft is saved, either automatically after changes or with the Save draft button, and how it is reopened from the Drafts list. The server refuses a write while another editor holds the edit lock or when the note changed since it was loaded. This stops autosave from silently overwriting a co-author's work.
+
+![Activity diagram for UC07 Publish Note](diagrams/png/uc07_act_publish_note.png)
+
+*Figure 4.9: Activity diagram for UC07 Publish Note*
+
+	Figure 4.9 shows how an author publishes a draft as Public or Friends only, or keeps it as a private draft. The server checks for a title, slide content, a module, a hashtag and a visibility before it stores the note. When a co-author holds the edit lock, the owner can still publish the last saved version, because that request rewrites none of the content the co-author is editing.
+
+![Activity diagram for UC08 Edit or Delete Own Note](diagrams/png/uc08_act_edit_delete_note.png)
+
+*Figure 4.10: Activity diagram for UC08 Edit or Delete Own Note*
+
+	Figure 4.10 shows how a published note is updated and how a draft is deleted from the Drafts list. Deletion only changes the note status, so the row stays in the database while the note disappears for readers. A change to the title, aspect or slides of a published note also stops earlier Super Likes from counting, because the lecturer endorsed the older content.
+
+![Activity diagram for UC09 Browse Ranked Feed](diagrams/png/uc09_act_ranked_feed.png)
+
+*Figure 4.11: Activity diagram for UC09 Browse Ranked Feed*
+
+	Figure 4.11 shows browsing the ranked Feed and the Following tab, for guests and signed-in users, with view tracking and the "Why this note?" panel. The ranking is computed for a fixed asOf time and reused for later pages, so the order stays stable while the reader scrolls.
+
+![Activity diagram for UC10 Like Note](diagrams/png/uc10_act_like_note.png)
+
+*Figure 4.12: Activity diagram for UC10 Like Note*
+
+	Figure 4.12 shows liking and unliking a note, including the log in prompt for guests and the checks made for a new like. A like interaction is recorded only for a new like on someone else's note, so authors cannot raise their own interest signals.
+
+![Activity diagram for UC11 Comment on Note](diagrams/png/uc11_act_comment_note.png)
+
+*Figure 4.13: Activity diagram for UC11 Comment on Note*
+
+	Figure 4.13 shows reading and posting comments, including one-level replies, an optional slide number and mentions. The server notifies a mention only when the text names an allowed person who can see the note, so mentions cannot reach strangers or leak a private note.
+
+![Activity diagram for UC12 Report Note](diagrams/png/uc12_act_report_note.png)
+
+*Figure 4.14: Activity diagram for UC12 Report Note*
+
+	Figure 4.14 shows reporting a note, from the reason list to the confirmation or the refusal. Plagiarism and copyright are offered only to approved lecturers and the server checks this again, so a changed client cannot widen the list.
+
+![Activity diagram for UC13 Bookmark Note](diagrams/png/uc13_act_bookmark_note.png)
+
+*Figure 4.15: Activity diagram for UC13 Bookmark Note*
+
+	Figure 4.15 shows saving and unsaving a note and opening the private Saved list. The list is filtered by current visibility each time, so a note that was deleted or hidden after saving drops out without any extra clean up.
+
+![Activity diagram for UC14 Search Content](diagrams/png/uc14_act_search_content.png)
+
+*Figure 4.16: Activity diagram for UC14 Search Content*
+
+	Figure 4.16 shows searching notes, people, hashtags and modules, with note filters for lecturer content, academic term or date range, and module. Guests can search too, and note results follow the same visibility rules as the rest of the platform, so private notes never appear to others.
+
+![Activity diagram for UC15 Send Post-Anchored Message](diagrams/png/uc15_act_send_anchored_message.png)
+
+*Figure 4.17: Activity diagram for UC15 Send Post-Anchored Message*
+
+	Figure 4.17 shows how a user messages the author of a note, either inside a conversation or as a pending request when the two are not friends. The note travels with the message as a card, and the server only accepts a note that the sender can see.
+
+![Activity diagram for UC16 Respond to Message Request](diagrams/png/uc16_act_respond_message_request.png)
+
+*Figure 4.18: Activity diagram for UC16 Respond to Message Request*
+
+	Figure 4.18 shows the two answers a recipient can give to a message request. Accepting opens a direct conversation holding the first message without making the two users friends, while declining creates nothing and does not tell the sender.
+
+![Activity diagram for UC17 Chat with Friend](diagrams/png/uc17_act_chat_with_friend.png)
+
+*Figure 4.19: Activity diagram for UC17 Chat with Friend*
+
+	Figure 4.19 shows a user reading a direct conversation and sending a message in it. A message to an offline friend is not lost, because it is stored first and counted as unread when the friend next loads the inbox.
+
+![Activity diagram for UC18 Manage Group Chat](diagrams/png/uc18_act_manage_group_chat.png)
+
+*Figure 4.20: Activity diagram for UC18 Manage Group Chat*
+
+	Figure 4.20 shows creating a named group chat and the later changes to it, including leaving. Ownership rules are enforced on the server, so only the owner can rename the group or remove others, and ownership passes on when the owner leaves.
+
+![Activity diagram for UC19 Super Like (Verify) Note](diagrams/png/uc19_act_verify_note.png)
+
+*Figure 4.21: Activity diagram for UC19 Super Like (Verify) Note*
+
+	Figure 4.21 shows how an approved lecturer verifies a note, withdraws the verification, or re-confirms it. A verification older than the last content edit stops counting until it is confirmed again, so the badge never vouches for content the lecturer has not seen. In the interface the lecturer re-confirms by removing the Super Like and giving it again, while a repeated request to the server refreshes the old record.
+
+![Activity diagram for UC20 Review Reported Content](diagrams/png/uc20_act_review_reports.png)
+
+*Figure 4.22: Activity diagram for UC20 Review Reported Content*
+
+	Figure 4.22 shows how an administrator works through the report queue and resolves reports on notes or on single annotations. The two are resolved separately, so hiding one annotation does not remove the whole note.
+
+![Activity diagram for UC21 Manage User Accounts](diagrams/png/uc21_act_manage_accounts.png)
+
+*Figure 4.23: Activity diagram for UC21 Manage User Accounts*
+
+	Figure 4.23 shows how an administrator finds an account and restricts, suspends, reinstates or deletes it with a reason. Deleting anonymises the account instead of removing the row, which keeps the records that refer to it intact.
+
+![Activity diagram for UC22 Approve Lecturer Account](diagrams/png/uc22_act_approve_lecturer.png)
+
+*Figure 4.24: Activity diagram for UC22 Approve Lecturer Account*
+
+	Figure 4.24 shows how an administrator approves or rejects a pending lecturer registration. Lecturer rights are granted only after this decision, which stops users from choosing the lecturer role and verifying notes by themselves.
+
+![Activity diagram for UC23 Annotate Note](diagrams/png/uc23_act_annotate_note.png)
+
+*Figure 4.25: Activity diagram for UC23 Annotate Note*
+
+	Figure 4.25 shows how a user attaches a public annotation to selected text on a slide. The server confirms that the note is visible, annotations are on and the chosen element is a text box on that slide before it stores anything. The quote and its offset are saved with the annotation, so the highlight can be found again after small edits to the text.
+
+![Activity diagram for UC24 Follow User](diagrams/png/uc24_act_follow_user.png)
+
+*Figure 4.26: Activity diagram for UC24 Follow User*
+
+	Figure 4.26 shows following and unfollowing a user from the profile page. Two users who follow each other become friends, which is what allows them to message directly and join each other's group chats.
+
+![Activity diagram for UC25 Block User](diagrams/png/uc25_act_block_user.png)
+
+*Figure 4.27: Activity diagram for UC25 Block User*
+
+	Figure 4.27 shows blocking and unblocking another user. A block also removes the follows and pending collaboration requests between the two, while unblocking only lifts the block and does not restore them.
+
+![Activity diagram for UC26 Share Note and Collaborate](diagrams/png/uc26_act_share_collaborate.png)
+
+*Figure 4.28: Activity diagram for UC26 Share Note and Collaborate*
+
+	Figure 4.28 shows the three ways a person gains access to a note, which are a direct invitation, a view or edit link and a request that the owner approves. Only a hash of each link token is stored, so the stored value cannot be used to open the shared note. Editing is limited to one person at a time by a soft lock, and a save is refused if the note changed since it was loaded.
+
+![Activity diagram for UC27 View Notifications](diagrams/png/uc27_act_view_notifications.png)
+
+*Figure 4.29: Activity diagram for UC27 View Notifications*
+
+	Figure 4.29 shows reading the notification list, receiving new items live and marking them as read. Notifications from blocked or suspended accounts are filtered out when the list is read, not only when they are created.
+
+![Activity diagram for UC28 Add Media to Slide](diagrams/png/uc28_act_add_media.png)
+
+*Figure 4.30: Activity diagram for UC28 Add Media to Slide*
+
+	Figure 4.30 shows how an image, a short video or an Unsplash photo is added to a slide. A video is accepted quickly and processed later by a background worker, so the user can keep editing while ffmpeg runs. A file that fails the video checks is marked failed at once, while other errors are retried a limited number of times.
+
+![Activity diagram for UC29 Add Background Audio](diagrams/png/uc29_act_add_audio.png)
+
+*Figure 4.31: Activity diagram for UC29 Add Background Audio*
+
+	Figure 4.31 shows how a user searches Jamendo, previews a track and attaches it to a note as background audio. The server proxies the search with per-user limits and a monthly cap, and it checks the track again when the note is saved. If Jamendo is unavailable at that moment, the note is still saved so that no editing work is lost.
+
+![Activity diagram for UC30 Draft Deck with AI](diagrams/png/uc30_act_ai_draft_deck.png)
+
+*Figure 4.32: Activity diagram for UC30 Draft Deck with AI*
+
+	Figure 4.32 shows how pasted text, or text imported from a file in the browser, becomes an editable AI draft of slides. Request limits and usage caps are checked before the external provider is called, and an invalid outline is retried only once. The server returns a signed token with the draft, and a later save that carries it gives the note the AI-assisted label.
+
+![Activity diagram for UC31 Improve Text with AI](diagrams/png/uc31_act_ai_improve_text.png)
+
+*Figure 4.33: Activity diagram for UC31 Improve Text with AI*
+
+	Figure 4.33 shows how a user asks the AI assistant to rewrite or shorten a text box, or to make a quiz slide from it. The server applies the same request limits and usage caps as deck drafting and does not retry an invalid reply. The client discards the result if the box changed while waiting, so newer typing is not overwritten.
+
+![Activity diagram for UC32 Manage Academic Catalogue](diagrams/png/uc32_act_manage_catalogue.png)
+
+*Figure 4.34: Activity diagram for UC32 Manage Academic Catalogue*
+
+	Figure 4.34 shows how an administrator maintains the module catalogue and the academic terms used by search. Modules have a page in the application, while terms are managed through the admin API only, and a module code cannot be changed after it is created.
 
 # 4.2.5 Sequence Diagrams
 
-	The sequence diagrams show the same five workflows at the level of the implemented architecture: the React client, the Express API with its Passport JWT middleware, the service classes, the Socket.io server for real-time messaging, and the PostgreSQL database. Messages are numbered so that each step can be referenced from the test cases in Section 4.5.
+	Each activity diagram has a matching sequence diagram for the same use case, drawn at the level of the implemented modules: the React client, the Express middleware and routes, the repository or service modules, the Socket.io server and the PostgreSQL database. A login token travels in an HTTP-only cookie, every request that changes data carries a custom header against cross-site request forgery, and the socket only delivers events after the database write has committed.
 
-![Sequence diagram for publishing a slide note](diagrams/png/seq_publish_note.png)
+![Sequence diagram for UC01 Register Account](diagrams/png/uc01_seq_register_account.png)
 
-*Figure 4.8: Sequence diagram for publishing a slide note*
+*Figure 4.35: Sequence diagram for UC01 Register Account*
 
-	Figure 4.8 shows the publish request passing through two layers of checks before any data is written. The authentication middleware rejects missing or invalid tokens and inactive accounts, and the controller rejects incomplete content with a 400 response listing each error, matching the exception flows of UC07. The service then writes the post, its slides, any new hashtags, the post-hashtag links and the search document inside a single transaction. A transaction is used because a note that is partially stored, for example with slides but without hashtags, would be visible in the feed with a relevance score of zero and would be absent from hashtag search; atomicity guarantees that a published note is either complete or absent.
+	Figure 4.35 shows the registration request passing through the CSRF check and rate limiters to the auth routes and the database. The server returns 201 without setting a cookie, so a new user must log in before any session exists.
 
-![Sequence diagram for generating the ranked feed](diagrams/png/seq_ranked_feed.png)
+![Sequence diagram for UC02 Log In](diagrams/png/uc02_seq_log_in.png)
 
-*Figure 4.9: Sequence diagram for generating the ranked feed*
+*Figure 4.36: Sequence diagram for UC02 Log In*
 
-	Figure 4.9 shows that RankingService reads all weights and constants from the configuration module at the start of every request, then retrieves candidate posts with their aggregated counts and the viewer's recent interactions in two queries. The scoring loop runs in the application rather than in SQL so that each component is a separately testable function and the arithmetic is identical to the formula in Section 2.3.4. Each component is constant-time per post, which satisfies the responsiveness argument used to justify the deterministic approach in Section 2.3.4.9. The final exchange shows the view interaction being recorded, closing the loop that updates the interest vector for later requests.
+	Figure 4.36 shows the Passport local strategy checking the password and the auth routes setting the session cookie. The token travels only in an HTTP-only cookie, so page script can never read it, and the same cookie authenticates the socket.
 
-![Sequence diagram for lecturer verification](diagrams/png/seq_lecturer_verification.png)
+![Sequence diagram for UC03 Log Out](diagrams/png/uc03_seq_log_out.png)
 
-*Figure 4.10: Sequence diagram for lecturer verification*
+*Figure 4.37: Sequence diagram for UC03 Log Out*
 
-	Figure 4.10 shows that verification is authorised on the server through a role-checking middleware placed after authentication, so a student who calls the endpoint directly receives a 403 response even though the interface never shows the button. The controller then distinguishes three outcomes with separate status codes: a missing or unpublished post, an attempt to verify one's own note, and a successful verification. The insert uses the unique constraint on the post and lecturer pair, so a repeated request cannot create a second verification. The note at the end records that no ranking data is updated at this point; the next feed request reads the new verification and scores the post with V = 1.0, which keeps the ranking free of stored scores that could become stale.
+	Figure 4.37 shows the messages for a manual log out and for the idle sign-out between the client, the auth routes and the Socket.io server. The log out route needs no valid token, so a user with an expired session can still clear the cookie.
 
-![Sequence diagram for searching content](diagrams/png/seq_search.png)
+![Sequence diagram for UC04 Manage Profile](diagrams/png/uc04_seq_manage_profile.png)
 
-*Figure 4.11: Sequence diagram for searching content*
+*Figure 4.38: Sequence diagram for UC04 Manage Profile*
 
-	Figure 4.11 shows search from the user's keystrokes to the rendered tabs. The client waits 300 milliseconds after the last keystroke before sending a request, which avoids a query per character without delaying a completed query noticeably. SearchService classifies the query and issues one of three parameterised queries; the full-text branch uses websearch_to_tsquery against the GIN-indexed search document and ranks results with ts_rank. All branches apply visibility and optional filters and limit the result size, and a second query returns matching people. The elapsed time is returned in the response and logged, giving the measured evidence required to evaluate FR5 and NFR1 in Chapter 6.
+	Figure 4.38 shows the profile read and the update request through the users routes and repository. The update route takes no user id from the client, so a user can change only the account named by the session cookie.
 
-![Sequence diagram for post-anchored messaging](diagrams/png/seq_post_anchored_message.png)
+![Sequence diagram for UC05 Create Slide Note](diagrams/png/uc05_seq_create_note.png)
 
-*Figure 4.12: Sequence diagram for post-anchored messaging*
+*Figure 4.39: Sequence diagram for UC05 Create Slide Note*
 
-	Figure 4.12 shows messaging over Socket.io, where the connection is authenticated with the same JSON Web Token during the handshake, so every event already carries a verified sender. MessagingService checks friendship first, which is a mutual follow: a row in FOLLOW_T in each direction. For friends, the message is stored with its post reference and pushed to a room named after the recipient, so delivery reaches every device on which the recipient is connected. For non-friends, the message is stored as a pending request, and a partial unique index in the database rejects a second pending request between the same pair, so the duplicate check cannot be bypassed by concurrent requests. Acceptance is processed in one transaction that updates the request, creates the conversation and moves the held message, so a request is never marked accepted without the conversation that should accompany it. Acceptance does not create follow rows, because friendship is decided only by the users' own follows.
+	Figure 4.39 shows the messages that create a slide note, from loading the module list to the first autosave that posts the draft. The notes routes validate and sanitise the body before the repository writes every row in a single transaction. This means a failed insert never leaves a note with only some of its slides.
+
+![Sequence diagram for UC06 Save Draft](diagrams/png/uc06_seq_save_draft.png)
+
+*Figure 4.40: Sequence diagram for UC06 Save Draft*
+
+	Figure 4.40 shows the requests behind draft saving, where a new note is created with POST and later saves replace it with PUT. The repository locks the note row and compares the loaded update time before writing. The Drafts list returns only the signed-in author's own drafts, so unfinished notes stay out of other users' lists.
+
+![Sequence diagram for UC07 Publish Note](diagrams/png/uc07_seq_publish_note.png)
+
+*Figure 4.41: Sequence diagram for UC07 Publish Note*
+
+	Figure 4.41 shows the two publishing paths, a normal save with status published and a publish-only request used while a co-author holds the lock. Both apply the same completeness rules on the server and refuse to publish over a newer save. A normal save can also carry a signed AI token, which the server verifies before it marks the note as AI-assisted.
+
+![Sequence diagram for UC08 Edit or Delete Own Note](diagrams/png/uc08_seq_edit_delete_note.png)
+
+*Figure 4.42: Sequence diagram for UC08 Edit or Delete Own Note*
+
+	Figure 4.42 shows the requests for updating a published note and for deleting a draft. The update runs inside a transaction that locks the note row and rejects a stale or locked write. Super Like notifications are sent only after that transaction commits.
+
+![Sequence diagram for UC09 Browse Ranked Feed](diagrams/png/uc09_seq_ranked_feed.png)
+
+*Figure 4.43: Sequence diagram for UC09 Browse Ranked Feed*
+
+	Figure 4.43 shows the feed request, the heuristic scoring in the ranking service and the separate request that records a view. The response carries the score parts and weights, so "Why this note?" explains the order without another request and without copying the weights into the client.
+
+![Sequence diagram for UC10 Like Note](diagrams/png/uc10_seq_like_note.png)
+
+*Figure 4.44: Sequence diagram for UC10 Like Note*
+
+	Figure 4.44 shows the like and unlike requests through the engagement routes and repository. Removing a like needs only a valid session and no visibility check, so a user can always undo an earlier like.
+
+![Sequence diagram for UC11 Comment on Note](diagrams/png/uc11_seq_comment_note.png)
+
+*Figure 4.45: Sequence diagram for UC11 Comment on Note*
+
+	Figure 4.45 shows the comment requests, the stored comment and the live mention notification over Socket.io. Notifications are sent after the comment is committed and a notification failure is only logged, so the comment is never lost because of it.
+
+![Sequence diagram for UC12 Report Note](diagrams/png/uc12_seq_report_note.png)
+
+*Figure 4.46: Sequence diagram for UC12 Report Note*
+
+	Figure 4.46 shows the report request passing the session checks, the visibility lookup and the insert into the report table. The visibility lookup ignores blocks, so a block between two users cannot stop a report from reaching moderators.
+
+![Sequence diagram for UC13 Bookmark Note](diagrams/png/uc13_seq_bookmark_note.png)
+
+*Figure 4.47: Sequence diagram for UC13 Bookmark Note*
+
+	Figure 4.47 shows the bookmark requests and the Saved list query through the engagement routes. Saving uses an insert that ignores duplicates, so repeating the request does not create a second bookmark.
+
+![Sequence diagram for UC14 Search Content](diagrams/png/uc14_seq_search_content.png)
+
+*Figure 4.48: Sequence diagram for UC14 Search Content*
+
+	Figure 4.48 shows the search request through the routes, the ranking in the search service and the database queries. Later pages send the cursor, and note results also keep the asOf time of the first page, so notes are neither skipped nor repeated.
+
+![Sequence diagram for UC15 Send Post-Anchored Message](diagrams/png/uc15_seq_send_anchored_message.png)
+
+*Figure 4.49: Sequence diagram for UC15 Send Post-Anchored Message*
+
+	Figure 4.49 shows the calls behind a note-anchored message, from the REST request to the live events. The message is written over REST and Socket.io delivers it only after the database commit, with the note card checked again for each reader.
+
+![Sequence diagram for UC16 Respond to Message Request](diagrams/png/uc16_seq_respond_message_request.png)
+
+*Figure 4.50: Sequence diagram for UC16 Respond to Message Request*
+
+	Figure 4.50 shows the requests behind accepting or declining a message request. Accepting runs in one transaction that locks the pending request, so the conversation, the held message and the new status are saved together before the sender is told over Socket.io.
+
+![Sequence diagram for UC17 Chat with Friend](diagrams/png/uc17_seq_chat_with_friend.png)
+
+*Figure 4.51: Sequence diagram for UC17 Chat with Friend*
+
+	Figure 4.51 shows the history, read receipt and send requests of a chat. Every message is written through REST, and the socket only carries the delivery after the commit, apart from the short typing signal that is never stored.
+
+![Sequence diagram for UC18 Manage Group Chat](diagrams/png/uc18_seq_manage_group_chat.png)
+
+*Figure 4.52: Sequence diagram for UC18 Manage Group Chat*
+
+	Figure 4.52 shows the REST calls that create and change a group chat. Membership changes lock the group row inside a transaction, so concurrent changes cannot break the size limit, and the socket rooms are updated only after the commit.
+
+![Sequence diagram for UC19 Super Like (Verify) Note](diagrams/png/uc19_seq_verify_note.png)
+
+*Figure 4.53: Sequence diagram for UC19 Super Like (Verify) Note*
+
+	Figure 4.53 shows the verification requests and the checks the server makes before storing a Super Like. The lecturer role and approval are read from the database on every request, and a repeated request refreshes an outdated verification instead of adding a second row.
+
+![Sequence diagram for UC20 Review Reported Content](diagrams/png/uc20_seq_review_reports.png)
+
+*Figure 4.54: Sequence diagram for UC20 Review Reported Content*
+
+	Figure 4.54 shows the requests that list, open and resolve reports. All open reports of the chosen target are resolved in the same transaction that hides the content, and the author is notified only after the content has actually been hidden.
+
+![Sequence diagram for UC21 Manage User Accounts](diagrams/png/uc21_seq_manage_accounts.png)
+
+*Figure 4.55: Sequence diagram for UC21 Manage User Accounts*
+
+	Figure 4.55 shows the search and account action requests handled by the moderation module. The status change and its audit record are saved in one transaction, and a suspended or deleted user also loses any open socket connection.
+
+![Sequence diagram for UC22 Approve Lecturer Account](diagrams/png/uc22_seq_approve_lecturer.png)
+
+*Figure 4.56: Sequence diagram for UC22 Approve Lecturer Account*
+
+	Figure 4.56 shows the requests that list and decide lecturer applications. The update only succeeds while the application is still pending, and it is saved together with an audit record before the applicant is notified.
+
+![Sequence diagram for UC23 Annotate Note](diagrams/png/uc23_seq_annotate_note.png)
+
+*Figure 4.57: Sequence diagram for UC23 Annotate Note*
+
+	Figure 4.57 shows the messages that store an annotation and tell the note's author about it. The notification is written and pushed through Socket.io only after the annotation has been saved. A failed notification is logged and does not undo the annotation.
+
+![Sequence diagram for UC24 Follow User](diagrams/png/uc24_seq_follow_user.png)
+
+*Figure 4.58: Sequence diagram for UC24 Follow User*
+
+	Figure 4.58 shows the follow and unfollow requests and the follow state returned to the client. The target row is locked before the block check, so a follow cannot slip in while a block is being saved.
+
+![Sequence diagram for UC25 Block User](diagrams/png/uc25_seq_block_user.png)
+
+*Figure 4.59: Sequence diagram for UC25 Block User*
+
+	Figure 4.59 shows the block and unblock requests. All side effects of a block are saved in one transaction that locks both user rows, so no partly applied block can be seen.
+
+![Sequence diagram for UC26 Share Note and Collaborate](diagrams/png/uc26_seq_share_collaborate.png)
+
+*Figure 4.60: Sequence diagram for UC26 Share Note and Collaborate*
+
+	Figure 4.60 shows the requests for inviting, linking and requesting access, followed by editing a shared note. Joining through an edit link is a separate POST, so merely opening a link never adds a collaborator. The edit lock expires on its own unless the editor renews it, which prevents an abandoned tab from blocking others for long.
+
+![Sequence diagram for UC27 View Notifications](diagrams/png/uc27_seq_view_notifications.png)
+
+*Figure 4.61: Sequence diagram for UC27 View Notifications*
+
+	Figure 4.61 shows the notification requests and the two socket events. The unread count is pushed by the server after each change, so the badge stays the same in every open tab.
+
+![Sequence diagram for UC28 Add Media to Slide](diagrams/png/uc28_seq_add_media.png)
+
+*Figure 4.62: Sequence diagram for UC28 Add Media to Slide*
+
+	Figure 4.62 shows the three media paths, which are an image upload, a video upload with its background worker and an Unsplash search. The video request returns 202 before any encoding, and the editor polls until the worker marks the asset ready or failed. The Unsplash access key stays on the server because searches go through the NotaLah proxy.
+
+![Sequence diagram for UC29 Add Background Audio](diagrams/png/uc29_seq_add_audio.png)
+
+*Figure 4.63: Sequence diagram for UC29 Add Background Audio*
+
+	Figure 4.63 shows the search request through the music service and the later note save that stores the chosen track. The track details come from Jamendo on the server rather than from the client, so the credit and licence shown to readers cannot be made up by the browser. A track found by a recent search is reused from server memory, which saves calls against the monthly allowance.
+
+![Sequence diagram for UC30 Draft Deck with AI](diagrams/png/uc30_seq_ai_draft_deck.png)
+
+*Figure 4.64: Sequence diagram for UC30 Draft Deck with AI*
+
+	Figure 4.64 shows the outline request, the capped call to the external AI provider and the save that applies the AI-assisted label. A spent cap or a provider failure ends the attempts at once, and usage is reserved before any text is sent to the provider. The imported file itself never leaves the browser, since only its extracted text is sent.
+
+![Sequence diagram for UC31 Improve Text with AI](diagrams/png/uc31_seq_ai_improve_text.png)
+
+*Figure 4.65: Sequence diagram for UC31 Improve Text with AI*
+
+	Figure 4.65 shows the single request behind the three AI text actions and the usage counters around the provider call. The reply is validated on the server before it reaches the editor, and one undo reverses the applied change. The signed token returned with the reply is what later marks the saved note as AI-assisted.
+
+![Sequence diagram for UC32 Manage Academic Catalogue](diagrams/png/uc32_seq_manage_catalogue.png)
+
+*Figure 4.66: Sequence diagram for UC32 Manage Academic Catalogue*
+
+	Figure 4.66 shows the admin requests for modules and academic terms. Both are checked on the server, including that a term ends after it starts and that module codes and term names stay unique.
 
 # 4.3 Database Design
 
@@ -436,15 +760,15 @@
 
 ![PARP entity relationship diagram](diagrams/png/erd.png)
 
-*Figure 4.13: PARP entity relationship diagram (crow's foot notation)*
+*Figure 4.67: PARP entity relationship diagram (crow's foot notation)*
 
-	Figure 4.13 presents the relational data model of PARP as thirty-two entities in crow's foot notation. The model is organised around two central entities. USER_T holds every account, with a single role attribute distinguishing students, lecturers and administrators rather than three separate tables, because the three roles share all identity attributes and a lecturer differs from a student only in permissions. POST_T holds each slide note and references its author and its module; the slides themselves are stored in SLIDE_T as an ordered one-to-many child, since a note contains a variable number of slides that must keep their sequence. A post may exist without a module only while it is a draft, and a check constraint enforces that a published post always has a module, a visibility value and a publication time, which keeps the feed and search queries free of incomplete rows.
+	Figure 4.67 presents the relational data model of PARP as thirty-two entities in crow's foot notation. The model is organised around two central entities. USER_T holds every account, with a single role attribute distinguishing students, lecturers and administrators rather than three separate tables, because the three roles share all identity attributes and a lecturer differs from a student only in permissions. POST_T holds each slide note and references its author and its module; the slides themselves are stored in SLIDE_T as an ordered one-to-many child, since a note contains a variable number of slides that must keep their sequence. A post may exist without a module only while it is a draft, and a check constraint enforces that a published post always has a module, a visibility value and a publication time, which keeps the feed and search queries free of incomplete rows.
 
 	The entities around POST_T map directly to the four components of the ranking formula in Section 2.3.4. LIKE_T and COMMENT_T provide the like and comment counts for the engagement component E. The publication time on POST_T provides the age for the recency component R. VERIFICATION_T records each lecturer Super Like and, together with the author's role, determines the lecturer validation component V. HASHTAG_T, linked to posts through the associative entity POST_HASHTAG_T, and INTERACTION_T together provide the relevance component M: INTERACTION_T is an append-only log of the views, likes and comments each user performs, from which the viewer's decayed interest weight for each hashtag is calculated. Storing raw interactions instead of a pre-computed interest vector keeps the 14-day decay exact and allows the weights to be re-tuned after user acceptance testing (NFR5) without migrating stored data.
 
-	The remaining entities serve engagement, moderation and messaging. COMMENT_T references itself through cmt_parent_id to support one level of replies (FR16), and COMMENT_LIKE_T supplies the like counts that order student comments beneath pinned lecturer comments. BOOKMARK_T implements the saved-notes list (FR14), and REPORT_T together with ACCOUNT_ACTION_T record the moderation workflow, including which administrator resolved each report or changed each account status. FOLLOW_T records who follows whom, one row per direction; when two users follow each other they are friends, who may see each other's contacts-only notes (FR10) and message each other directly. Messaging is separated into MESSAGE_REQUEST_T, which holds a first message from a non-friend until the recipient approves it (FR6), and CONVERSATION_T, CONV_MEMBER_T and MESSAGE_T, which hold direct and group conversations (FR13); approving a request opens that conversation without making the two users friends. A direct conversation stores its pair of members as a text key (cnv_pair), unique and present only for direct chats, so two first messages sent at the same moment cannot open two chats (D50). Each member row keeps the identifier of the last message read (cmb_last_read_msg_id) rather than a time, and MESSAGE_T can reference an earlier message it replies to and carries a deletion time that blanks the body for readers without removing the row. Both MESSAGE_REQUEST_T and MESSAGE_T carry an optional reference to POST_T, which is how a message is anchored to a specific note (FR7, Objective 4). For legibility, Figure 4.13 draws one relationship line per pair of entities, except FOLLOW_T, which is drawn twice because it references USER_T as both follower and followee; the second foreign keys to USER_T in MESSAGE_REQUEST_T, REPORT_T, CONVERSATION_T, ACCOUNT_ACTION_T and NOTIFICATION_T are listed in Table 4.24.
+	The remaining entities serve engagement, moderation and messaging. COMMENT_T references itself through cmt_parent_id to support one level of replies (FR16), and COMMENT_LIKE_T supplies the like counts that order student comments beneath pinned lecturer comments. BOOKMARK_T implements the saved-notes list (FR14), and REPORT_T together with ACCOUNT_ACTION_T record the moderation workflow, including which administrator resolved each report or changed each account status. FOLLOW_T records who follows whom, one row per direction; when two users follow each other they are friends, who may see each other's contacts-only notes (FR10) and message each other directly. Messaging is separated into MESSAGE_REQUEST_T, which holds a first message from a non-friend until the recipient approves it (FR6), and CONVERSATION_T, CONV_MEMBER_T and MESSAGE_T, which hold direct and group conversations (FR13); approving a request opens that conversation without making the two users friends. A direct conversation stores its pair of members as a text key (cnv_pair), unique and present only for direct chats, so two first messages sent at the same moment cannot open two chats (D50). Each member row keeps the identifier of the last message read (cmb_last_read_msg_id) rather than a time, and MESSAGE_T can reference an earlier message it replies to and carries a deletion time that blanks the body for readers without removing the row. Both MESSAGE_REQUEST_T and MESSAGE_T carry an optional reference to POST_T, which is how a message is anchored to a specific note (FR7, Objective 4). For legibility, Figure 4.67 draws one relationship line per pair of entities, except FOLLOW_T, which is drawn twice because it references USER_T as both follower and followee; the second foreign keys to USER_T in MESSAGE_REQUEST_T, REPORT_T, CONVERSATION_T, ACCOUNT_ACTION_T and NOTIFICATION_T are listed in Table 4.24.
 
-	Two entities were added after the first design to meet the scale and reliability targets, and a third replaced an earlier one. FOLLOW_T replaced the original CONTACT_T, which stored a symmetric pair created by an accepted message request. A directed follow with a composite primary key and a check that a user cannot follow themselves is a single relationship from which friendship is derived at query time as a pair of follows in opposite directions, so there is no second table that could drift out of step; the migration that introduced it copied each existing contact into both directions. FEED_SNAPSHOT_T stores, for one viewer and one request time, the ranked list of post identifiers and their scores as arrays. The first page of the For You feed ranks the candidates once and writes this row, and later pages read a slice of it, so that a viewer paging through the feed sees a stable order and the ranking work is not repeated for every page; rows are short-lived and are deleted when they expire. RATE_LIMIT_T is an operational table with no foreign key to any other entity: it holds one counter per rate-limit key (a user identifier or an address) and time window, so that the request limits are enforced consistently across several server instances. It is therefore drawn in Figure 4.13 as a standalone entity.
+	Two entities were added after the first design to meet the scale and reliability targets, and a third replaced an earlier one. FOLLOW_T replaced the original CONTACT_T, which stored a symmetric pair created by an accepted message request. A directed follow with a composite primary key and a check that a user cannot follow themselves is a single relationship from which friendship is derived at query time as a pair of follows in opposite directions, so there is no second table that could drift out of step; the migration that introduced it copied each existing contact into both directions. FEED_SNAPSHOT_T stores, for one viewer and one request time, the ranked list of post identifiers and their scores as arrays. The first page of the For You feed ranks the candidates once and writes this row, and later pages read a slice of it, so that a viewer paging through the feed sees a stable order and the ranking work is not repeated for every page; rows are short-lived and are deleted when they expire. RATE_LIMIT_T is an operational table with no foreign key to any other entity: it holds one counter per rate-limit key (a user identifier or an address) and time window, so that the request limits are enforced consistently across several server instances. It is therefore drawn in Figure 4.67 as a standalone entity.
 
 	Three entities support shared notes (R30), which were added after the first design. COLLABORATOR_T grants a user view or edit access to one note, with a composite primary key so that a user holds one role per note; the owner is never a row, because ownership is already recorded in pst_usr_id. An invited editor is credited on the note, and the note reaches their followers, only once clb_edited_at records their first save, so an owner cannot attach someone's name to a note they never worked on. SHARE_LINK_T stores the view and edit links an owner hands out. Only the SHA-256 hash of each random token is kept, so a copy of the database cannot be used to open shared notes, and a partial unique index allows at most one active link per note and role, which makes regenerating a link revoke the old one. COLLAB_REQUEST_T records a reader's request to collaborate until the owner approves or declines it, with a partial unique index that permits one pending request per note and user. POST_T gained three columns for the same feature: pst_content_edited_at records the last change to the title or slides of a published note, and a lecturer Super Like older than it no longer counts towards V until the lecturer confirms it again, while pst_lock_usr_id and pst_lock_expires_at hold a short soft lock so that only one collaborator edits at a time.
 
@@ -700,49 +1024,49 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Welcome page](../../../FYP_Submissions/wireframes/png/01_welcome.png)
 
-*Figure 4.14: Welcome page*
+*Figure 4.68: Welcome page*
 
 	The Welcome page is the first screen for a signed-out visitor. It states what NotaLah is in one heading and one sentence and offers three actions of equal reach: Browse as guest, Log in and Register. Browse as guest opens the public feed without an account (R31), while the other two open the dialogs for UC01 and UC02. The box on the right stands for a phone preview of the feed.
 
 ![Register dialog](../../../FYP_Submissions/wireframes/png/02_register.png)
 
-*Figure 4.15: Register dialog*
+*Figure 4.69: Register dialog*
 
 	Registration (UC01) opens as a dialog over the Welcome page, so the visitor keeps the context of the product. A Student or Lecturer switch sits at the top; the Lecturer state is shown because it adds a staff ID field, and lecturer features stay locked until an administrator approves the application (UC22). Programme is picked from a list rather than typed, which keeps profile values consistent for search.
 
 ![Log in dialog (error state)](../../../FYP_Submissions/wireframes/png/03_login.png)
 
-*Figure 4.16: Log in dialog (error state)*
+*Figure 4.70: Log in dialog (error state)*
 
 	The login dialog (UC02) is shown in its error state. One message under the password field says that the email or password is incorrect without saying which, so the form does not reveal which accounts exist. The password field has a Show control, accepts pasted input for password managers and is the same size as the email field. A link at the bottom switches to Register.
 
 ![Guest feed](../../../FYP_Submissions/wireframes/png/04_guest-feed.png)
 
-*Figure 4.17: Guest feed*
+*Figure 4.71: Guest feed*
 
 	The guest feed is the Feed as a signed-out visitor sees it (R31, UC09). Only public notes appear, the Following tab is absent and the navigation offers Feed and Explore with a Log in and Register box. The card, slide dots and action rail match the signed-in feed, so the layout does not change after login; tapping Like, Comment, Save or Follow asks the visitor to log in.
 
 ![Guest note view with comments](../../../FYP_Submissions/wireframes/png/05_guest-note.png)
 
-*Figure 4.18: Guest note view with comments*
+*Figure 4.72: Guest note view with comments*
 
 	A guest can open a public note and read it with its comments (R31, UC11). The slide is on the left with the action rail beside it, and the right panel lists the title, module, hashtags, the verified badge and the comment thread with its pinned lecturer comment. The comment box is replaced by "Log in to comment" with a Log in button, so reading is open but writing needs an account.
 
 ![Log in / Register sheet (mobile)](../../../FYP_Submissions/wireframes/png/06_guest-auth-sheet-mobile.png)
 
-*Figure 4.19: Log in / Register sheet (mobile)*
+*Figure 4.73: Log in / Register sheet (mobile)*
 
 	On the phone, a guest who taps Like is shown a bottom sheet instead of being sent to another page (R31, UC01, UC02, UC10). The sheet names the action that needs an account and offers Log in, Register and Not now. After logging in the visitor returns to the same note, so the action can be completed without searching for it again.
 
 ![Guest search results](../../../FYP_Submissions/wireframes/png/07_guest-search.png)
 
-*Figure 4.20: Guest search results*
+*Figure 4.74: Guest search results*
 
 	Guests can search public content (R31, UC14, FR4). The results use the same tabs as the signed-in search (Top, Notes, People, Hashtags, Modules) and a short filter row, and the result count states that only public notes are included. People appear with Follow buttons and notes as tiles with like counts; any action on them opens the log in sheet.
 
 ![Guest view of a public profile](../../../FYP_Submissions/wireframes/png/08_guest-profile.png)
 
-*Figure 4.21: Guest view of a public profile*
+*Figure 4.75: Guest view of a public profile*
 
 	A guest viewing a public profile sees the name, programme, counts and bio, and a grid of public notes only (R31, UC04). Follow and Message are visible so the visitor knows they exist, but both open the log in prompt. Friends-only notes are not listed, which keeps the visibility rules of FR10 the same for guests and signed-in non-friends.
 
@@ -752,61 +1076,61 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Ranked feed (desktop)](../../../FYP_Submissions/wireframes/png/09_feed.png)
 
-*Figure 4.22: Ranked feed (desktop)*
+*Figure 4.76: Ranked feed (desktop)*
 
 	The ranked Feed is the home screen after login (UC09, FR11). One note fills the centred card, with a dot indicator at the bottom of the slide, the "Verified by Dr Lee" badge (FR2) and a "Why this note?" button at the top. The caption gives author, title, hashtags, module and the background track (FR17), and the rail on the right holds Follow, Like, Comment, Save, Share and More.
 
 ![Feed, collapsed nav, lecturer view](../../../FYP_Submissions/wireframes/png/10_feed-collapsed.png)
 
-*Figure 4.23: Feed, collapsed nav, lecturer view*
+*Figure 4.77: Feed, collapsed nav, lecturer view*
 
 	This screen shows the navigation collapsed to an icon rail and a widescreen 16:9 note letterboxed inside the vertical card, with arrows and the slide dots below it (UC09, FR1). It is the lecturer view, so the rail adds a Super Like control above Like (UC19). The collapsed rail keeps every destination one click away while giving the card more room.
 
 ![Feed with comments panel](../../../FYP_Submissions/wireframes/png/11_feed-comments.png)
 
-*Figure 4.24: Feed with comments panel*
+*Figure 4.78: Feed with comments panel*
 
 	Comments open as a panel beside the note rather than on a new page, so the slide stays visible while reading (UC11, FR16). The lecturer's comment is pinned at the top, replies are one level deep with "View more replies", and typing @ in the comment box opens a picker of thread participants and friends. Each comment shows its age, a Reply link and a like count.
 
 !["Why this note?" ranking panel](../../../FYP_Submissions/wireframes/png/12_feed-ranking.png)
 
-*Figure 4.25: "Why this note?" ranking panel*
+*Figure 4.79: "Why this note?" ranking panel*
 
 	"Why this note?" opens a panel that explains the ranking for the note on screen (FR3, NFR5, UC09). It lists the four parts of the score (engagement, recency, lecturer validation and hashtag match), each with its value, weight and product, and the total at the bottom. This makes the deterministic heuristic visible to users and gives the tuning after UAT a screen to check against.
 
 ![Ranked feed (mobile)](../../../FYP_Submissions/wireframes/png/13_feed-mobile.png)
 
-*Figure 4.26: Ranked feed (mobile)*
+*Figure 4.80: Ranked feed (mobile)*
 
 	The phone feed follows the TikTok mobile layout (UC09, FR11, NFR2). Feed and Following tabs sit at the top with menu and search, the verified badge and "Why?" sit above the slide, and the slide dots are at its bottom edge. The action rail floats on the right and the caption sits under the slide, with the tab bar for Home, Discover, Create, Inbox and Profile at the bottom.
 
 ![Comments sheet (mobile)](../../../FYP_Submissions/wireframes/png/14_comments-mobile.png)
 
-*Figure 4.27: Comments sheet (mobile)*
+*Figure 4.81: Comments sheet (mobile)*
 
 	On the phone, comments open as a bottom sheet over the note (UC11, FR16, NFR2). The sheet shows the comment count, the pinned lecturer comment, a reply thread and a comment field with an @ control at the bottom. Dismissing the sheet returns to the same note and slide, so reading comments does not lose the reader's place in the feed.
 
 ![Note detail with annotations](../../../FYP_Submissions/wireframes/png/15_note-detail.png)
 
-*Figure 4.28: Note detail with annotations*
+*Figure 4.82: Note detail with annotations*
 
 	The note detail view is for reading a note closely with annotations (FR18, UC11). Selecting text on the slide shows an Annotate and Copy menu; each annotation is anchored to the selected text and numbered on the slide. The right panel lists the annotations for the current slide with the quoted text, author, body and Reply and Report links, and the slide dots show the position in the note.
 
 ![Saved notes](../../../FYP_Submissions/wireframes/png/40_saved.png)
 
-*Figure 4.29: Saved notes*
+*Figure 4.83: Saved notes*
 
 	Saved lists the notes the user has bookmarked, visible only to that user (UC13, FR14). Chips at the top group the saved notes by module with a count for each, and a sort menu orders them by when they were saved. Each tile shows the title, the author and how long ago it was saved, so a revision list can be built per module.
 
 ![Report note dialog](../../../FYP_Submissions/wireframes/png/41_report-dialog.png)
 
-*Figure 4.30: Report note dialog*
+*Figure 4.84: Report note dialog*
 
-	Reporting a note opens a dialog with a list of reasons and an optional details field with a character limit (UC12). Two reasons, plagiarism and copyright violation, are marked Lecturers only because they need subject knowledge to judge. The reporter stays anonymous to the author, and the report goes to the administrator queue shown in Figure 4.65.
+	Reporting a note opens a dialog with a list of reasons and an optional details field with a character limit (UC12). Two reasons, plagiarism and copyright violation, are marked Lecturers only because they need subject knowledge to judge. The reporter stays anonymous to the author, and the report goes to the administrator queue shown in Figure 4.119.
 
 ![Super Like (verify) dialog](../../../FYP_Submissions/wireframes/png/42_superlike-dialog.png)
 
-*Figure 4.31: Super Like (verify) dialog*
+*Figure 4.85: Super Like (verify) dialog*
 
 	A lecturer's Super Like is the validation signal used by the ranking (UC19, FR1, FR2, FR3). The confirmation dialog explains the effect, shows the note being verified and accepts an optional remark for the author that appears with the badge. A short help line notes how verification affects the note, and Super Like confirms the action.
 
@@ -816,43 +1140,43 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Co-authored note card](../../../FYP_Submissions/wireframes/png/16_coauthor-note.png)
 
-*Figure 4.32: Co-authored note card*
+*Figure 4.86: Co-authored note card*
 
 	A co-authored note credits its owner and co-authors on the card (R30, UC09). The caption names the owner, Melvin Chen, and adds "with Lim Qi Cai and Brosnan Wong", and the rail stacks the three avatars in place of the single follow avatar. The note appears in the Following feed of each co-author's followers, which is the tab shown here.
 
 ![Request to collaborate](../../../FYP_Submissions/wireframes/png/17_request-collab.png)
 
-*Figure 4.33: Request to collaborate*
+*Figure 4.87: Request to collaborate*
 
-	Any viewer can ask to become a co-author from a note's More menu (R30). The menu offers Request to collaborate, Copy link and Report, and the request dialog shows the note being requested, a short explanation and an optional message to the owner with a character count. Sending the request creates a notification for the owner, who decides on it as shown in Figure 4.38.
+	Any viewer can ask to become a co-author from a note's More menu (R30). The menu offers Request to collaborate, Copy link and Report, and the request dialog shows the note being requested, a short explanation and an optional message to the owner with a character count. Sending the request creates a notification for the owner, who decides on it as shown in Figure 4.92.
 
 !["Edited since verification" state](../../../FYP_Submissions/wireframes/png/18_edited-since-verification.png)
 
-*Figure 4.34: "Edited since verification" state*
+*Figure 4.88: "Edited since verification" state*
 
 	When a verified note's content is edited, the badge changes to "Edited since verification" (R30, FR1, FR2, UC19). The lecturer who verified it sees a panel with the original Super Like date and the edit date, and can either Remove Super Like or Re-confirm. The rail's Super Like control reads Re-confirm until a decision is made, so an edit cannot silently keep a verification.
 
 ![Share dialog (owner)](../../../FYP_Submissions/wireframes/png/27_share-dialog.png)
 
-*Figure 4.35: Share dialog (owner)*
+*Figure 4.89: Share dialog (owner)*
 
 	The owner shares a note from the editor's Share button (R30, UC08). People are invited by name or username as viewers or editors, and the list of people with access shows each person's role and how they joined. The view link and edit link can each be turned on or off, copied, and for the edit link regenerated or revoked, so access can be withdrawn later.
 
 ![Editor soft lock (co-author view)](../../../FYP_Submissions/wireframes/png/28_editor-locked.png)
 
-*Figure 4.36: Editor soft lock (co-author view)*
+*Figure 4.90: Editor soft lock (co-author view)*
 
 	When a co-author opens a note that someone else is editing, the editor is read-only (R30, UC08). A banner names the person editing and offers Notify me, the tools and slide size menu are dimmed, and a panel lists who is on the note now. Publish is dimmed with the tip "Only the owner can publish", because publishing and visibility stay with the owner.
 
 ![Editor soft lock (owner publishes)](../../../FYP_Submissions/wireframes/png/29_editor-locked-owner.png)
 
-*Figure 4.37: Editor soft lock (owner publishes)*
+*Figure 4.91: Editor soft lock (owner publishes)*
 
 	The owner sees the same soft lock when a co-author is editing, but Publish stays available (R30, UC07, FR10). Opening it shows a menu to publish the last saved version and choose who can see it, Public or Friends only, with a note that the co-author's unsaved changes are not included. This lets the owner publish without waiting for the editing session to end.
 
 ![Owner approves or declines a request](../../../FYP_Submissions/wireframes/png/44_collab-request-notification.png)
 
-*Figure 4.38: Owner approves or declines a request*
+*Figure 4.92: Owner approves or declines a request*
 
 	The Requests filter shows collaboration requests on the owner's notes (R30, R8). Each request names the requester and the note, quotes the optional message, and offers a role choice (Can edit or Can view) with Decline and Approve. Decisions already made stay below under Earlier with an Approved or Declined tag, so the owner keeps a record.
 
@@ -862,55 +1186,55 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Editor: templates on an empty note](../../../FYP_Submissions/wireframes/png/19_editor-templates.png)
 
-*Figure 4.39: Editor: templates on an empty note*
+*Figure 4.93: Editor: templates on an empty note*
 
 	The slide editor follows the Canva layout (UC05, FR8). The top bar holds Home, the note title, save status, undo and redo, the slide size menu, Preview, Share, Save draft and Publish. The left rail switches panels, and this screen shows Templates on an empty note: slide layouts for the current slide and deck themes for all slides, with the thumbnail strip and zoom below the workspace.
 
 ![Editor: text selected, curated fonts](../../../FYP_Submissions/wireframes/png/20_editor-text.png)
 
-*Figure 4.40: Editor: text selected, curated fonts*
+*Figure 4.94: Editor: text selected, curated fonts*
 
 	This screen shows a text box selected on the slide, with resize handles, a rotate handle and a centre guide (UC05, FR8). A toolbar above the workspace holds font, size, colour, bold, italic, underline, strike, alignment, list, spacing, effects, position, lock, copy and delete. The font menu offers a short curated list, and the Text panel adds headings, body text and text presets.
 
 ![Editor: photos and image tools](../../../FYP_Submissions/wireframes/png/21_editor-photos.png)
 
-*Figure 4.41: Editor: photos and image tools*
+*Figure 4.95: Editor: photos and image tools*
 
 	The Photos panel searches stock images and inserts them with an automatic credit line on the image (UC05, FR8). The selected image shows its handles and an image toolbar with Replace, Crop, Flip, Transparency, Effects, Position, Lock, Copy and Delete. The Transparency control is open as a slider with a value field, and the panel footer states where the photos come from.
 
 ![Editor: background music](../../../FYP_Submissions/wireframes/png/22_editor-music.png)
 
-*Figure 4.42: Editor: background music*
+*Figure 4.96: Editor: background music*
 
 	The Music panel lets the author attach one background track to the whole note (UC05, FR17). Search results list title, artist and a 30-second preview with Use or Added, and the track on the note has a volume slider and a delete control. A small player on the slide shows the current track; the catalogue source is shown next to the results heading.
 
 ![Editor: elements, shapes and slide size](../../../FYP_Submissions/wireframes/png/23_editor-elements.png)
 
-*Figure 4.43: Editor: elements, shapes and slide size*
+*Figure 4.97: Editor: elements, shapes and slide size*
 
 	The Elements panel adds shapes, lines, a code block and a table to a slide (UC05, FR8). A selected shape gets a toolbar for fill, border, border width, corner radius, text, opacity, position, lock, copy and delete. The slide size menu is open from the top bar and offers 4:5 portrait, 9:16 full screen and 16:9 widescreen with Cancel and Resize.
 
 ![Editor: uploads and page notes](../../../FYP_Submissions/wireframes/png/24_editor-uploads.png)
 
-*Figure 4.44: Editor: uploads and page notes*
+*Figure 4.98: Editor: uploads and page notes*
 
 	The Uploads panel holds the author's own images, with an Upload button and a drop area that states the accepted types and the 5 MB limit (UC05, FR8). An oversized file is shown as an inline error naming the file, so the author knows why it was not added. Page notes are open under the slide; they are private to the author and do not appear when the note is published.
 
 ![Slide editor (mobile)](../../../FYP_Submissions/wireframes/png/25_editor-mobile.png)
 
-*Figure 4.45: Slide editor (mobile)*
+*Figure 4.99: Slide editor (mobile)*
 
 	The phone editor puts the slide first and moves the tools into a bottom tray (UC05, FR8, NFR2). The top bar keeps back, title, undo, share and Publish; the slide thumbnails sit under the slide with an add button. With a text box selected, a compact formatting row appears above the tool rail of Layouts, Elements, Text, Uploads, Photos, Music and Background.
 
 ![Publish dialog](../../../FYP_Submissions/wireframes/png/26_publish-dialog.png)
 
-*Figure 4.46: Publish dialog*
+*Figure 4.100: Publish dialog*
 
 	Publishing opens a dialog over the editor (UC07, FR10). Visibility is chosen first from three cards of equal weight (Public, Friends only and Private draft), followed by the module, up to five hashtags, the slide size and the background music. A thumbnail of the first slide with the slide count sits on the left, and Publish confirms the choice.
 
 ![Drafts](../../../FYP_Submissions/wireframes/png/30_drafts.png)
 
-*Figure 4.47: Drafts*
+*Figure 4.101: Drafts*
 
 	Drafts lists the user's unpublished notes as a grid with a New note tile first (UC06). Each draft shows its title, last edit and slide count, and its menu offers Continue editing, Publish, Share, Duplicate and Delete draft (UC07, UC08). Publish opens a small panel to choose Public or Friends only, so a finished draft can be posted without reopening the editor.
 
@@ -920,37 +1244,37 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![My profile](../../../FYP_Submissions/wireframes/png/31_my-profile.png)
 
-*Figure 4.48: My profile*
+*Figure 4.102: My profile*
 
 	The user's own profile shows the name, username, programme, counts and bio, with Edit profile, Drafts, Share and Settings (UC04). The tabs switch between the user's notes, saved notes and liked notes. Tiles carry small labels for Pinned, Verified, Friends only and Co-authored, so the visibility and status of each note can be read from the grid.
 
 ![Another user's profile (friends)](../../../FYP_Submissions/wireframes/png/32_user-profile.png)
 
-*Figure 4.49: Another user's profile (friends)*
+*Figure 4.103: Another user's profile (friends)*
 
 	Another user's profile is shown in the Friends state, which applies when both users follow each other (UC04, UC17). The button reads Friends with a menu, next to Message, Share and More. Because the viewer is a friend, the grid includes a note labelled Friends only that other users cannot see, which shows the FR10 visibility rule on a profile.
 
 ![Block a user (More menu and confirm)](../../../FYP_Submissions/wireframes/png/33_block-user.png)
 
-*Figure 4.50: Block a user (More menu and confirm)*
+*Figure 4.104: Block a user (More menu and confirm)*
 
 	Blocking starts from a profile's More menu, which also offers Share profile and Report account (Sprint 4 blocking, UC04). Choosing Block opens a confirmation that lists its effects: neither user can follow, message or send a message request to the other, the blocked user cannot see, like or comment on the blocker's notes, and follows are removed both ways.
 
 ![Blocked profile state](../../../FYP_Submissions/wireframes/png/34_blocked-profile.png)
 
-*Figure 4.51: Blocked profile state*
+*Figure 4.105: Blocked profile state*
 
 	After blocking, the profile shows the name and programme but hides the counts, bio and notes (Sprint 4 blocking, UC04). A short message explains what the block does and an Unblock button is shown at the top and in the message. Follow and Message are removed, matching the server rule that a blocked pair cannot interact.
 
 ![Edit profile dialog](../../../FYP_Submissions/wireframes/png/35_edit-profile.png)
 
-*Figure 4.52: Edit profile dialog*
+*Figure 4.106: Edit profile dialog*
 
 	Edit profile is a single dialog over the user's profile (UC04). It holds the profile photo with an edit control and its size limit, the display name, the username with a rule about allowed characters, the programme picked from a list and a bio with a character count. Cancel and Save sit at the bottom, and the profile behind shows where the changes will appear.
 
 ![Profile (mobile)](../../../FYP_Submissions/wireframes/png/36_profile-mobile.png)
 
-*Figure 4.53: Profile (mobile)*
+*Figure 4.107: Profile (mobile)*
 
 	The phone profile stacks the photo, username and counts in the centre, with Edit profile, Drafts and Share below (UC04, NFR2). Notes, Saved and Liked tabs switch the grid, which shows three notes per row with the same Pinned and Verified labels as the desktop. The tab bar stays at the bottom with Profile selected.
 
@@ -960,19 +1284,19 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Search results (Top)](../../../FYP_Submissions/wireframes/png/37_search.png)
 
-*Figure 4.54: Search results (Top)*
+*Figure 4.108: Search results (Top)*
 
 	Search results open on the Top tab, which mixes people, hashtags, modules and notes for the query (UC14, FR4, FR5, FR12). The filter row under the tabs shows the active filters as chips with the result count and the time taken, which supports the response time requirement. People show their relationship to the user, such as Friends, Following or Follow back.
 
 ![Search filters](../../../FYP_Submissions/wireframes/png/38_search-filters.png)
 
-*Figure 4.55: Search filters*
+*Figure 4.109: Search filters*
 
 	The filter panel sits beside the results on the Notes tab (UC14, FR15). It offers a Lecturer content only switch, a specific lecturer, an academic term, a custom date range and a module, with Reset and Show results. The academic term field is shown only when an administrator has added terms, and a help line says to use a term or a date range, not both.
 
 ![Search (mobile)](../../../FYP_Submissions/wireframes/png/39_search-mobile.png)
 
-*Figure 4.56: Search (mobile)*
+*Figure 4.110: Search (mobile)*
 
 	Phone search keeps the query field and Search button at the top and the result tabs below it (UC14, NFR2). Active filters are shown as a row of chips, with the number of filters in the first chip, and the results are a two-column grid of note tiles with title, author and like count. The tab bar stays visible with Discover selected.
 
@@ -982,49 +1306,49 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Notifications drawer](../../../FYP_Submissions/wireframes/png/43_notifications.png)
 
-*Figure 4.57: Notifications drawer*
+*Figure 4.111: Notifications drawer*
 
 	Notifications open as a drawer beside the collapsed navigation, with filter chips for All, Mentions, Follows, Super Likes, Requests and System (UC16, UC19, UC20, UC22, R8). Items are grouped by Today and This week and include Super Likes, mentions, collaboration requests, follows, an "edited since verification" alert with Re-confirm, lecturer approval and a hidden note notice. Message requests have their own entry at the top.
 
 ![Inbox (mobile)](../../../FYP_Submissions/wireframes/png/45_inbox-mobile.png)
 
-*Figure 4.58: Inbox (mobile)*
+*Figure 4.112: Inbox (mobile)*
 
 	The phone inbox combines notification groups and chats in one list (UC15, UC16, UC17, R30). The top rows are New followers, Activity, Collaboration requests, Message requests and System notifications, each with an unread count. Conversations follow under Messages with the last message and its time, and the Inbox tab shows the total unread badge.
 
 ![Post-anchored chat](../../../FYP_Submissions/wireframes/png/46_messages.png)
 
-*Figure 4.59: Post-anchored chat*
+*Figure 4.113: Post-anchored chat*
 
 	Messaging on the desktop uses a conversation list and a chat pane (UC15, UC17, FR7, FR9). The list starts with Message requests and then shows chats with their last message. This chat began from a shared note card, which carries the note title and author, and the header shows the friend status and activity. A Seen label marks the last message the other person has read.
 
 ![Chat: reply, delete, Seen, typing, image](../../../FYP_Submissions/wireframes/png/47_chat-details.png)
 
-*Figure 4.60: Chat: reply, delete, Seen, typing, image*
+*Figure 4.114: Chat: reply, delete, Seen, typing, image*
 
 	This screen shows the Sprint 4 chat details in one conversation (UC15, FR6, FR7). Selecting a message opens a menu with Reply, Copy text and Report, and Delete is added for one's own messages. The pane shows a quoted reply, a "Message deleted" placeholder, an image message, the Seen time, a typing indicator, and a reply bar above the input that can be cancelled.
 
 ![Message request (recipient)](../../../FYP_Submissions/wireframes/png/48_message-request.png)
 
-*Figure 4.61: Message request (recipient)*
+*Figure 4.115: Message request (recipient)*
 
 	A first message from someone who is not a friend waits as a request (UC16, FR6). The requests column lists pending senders, and the open request shows the sender's relationship to the user, the shared note card and the message. The user can Report, Delete or Accept; accepting opens the chat without a follow.
 
 ![New group dialog](../../../FYP_Submissions/wireframes/png/49_new-group.png)
 
-*Figure 4.62: New group dialog*
+*Figure 4.116: New group dialog*
 
 	A group is created from a dialog over the messages screen (UC18, FR13). The user enters a group name and picks at least two friends from a list with checkboxes; picked friends also appear as chips in the search field. The create button shows the member count, and a help line states the group size limit.
 
 ![Group chat with details](../../../FYP_Submissions/wireframes/png/50_group-chat.png)
 
-*Figure 4.63: Group chat with details*
+*Figure 4.117: Group chat with details*
 
 	A group conversation shows each sender's name and avatar above their messages, and shared notes appear as cards in the thread (UC18, FR13). The details panel on the right lets members rename the group, see the member list with roles, add their own friends and leave the group. The creator can also remove members from each member's menu.
 
 ![Chat (mobile)](../../../FYP_Submissions/wireframes/png/51_chat-mobile.png)
 
-*Figure 4.64: Chat (mobile)*
+*Figure 4.118: Chat (mobile)*
 
 	The phone chat shows the shared note card, messages, a quoted reply, a deleted message, the Seen label and the typing indicator (UC15, UC17, NFR2). The input bar is pinned to the bottom with Attach and Send, and when replying, a bar above it names the message being answered with a close control. The header shows the friend status and activity.
 
@@ -1034,39 +1358,39 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ![Admin: report queue](../../../FYP_Submissions/wireframes/png/52_admin-reports.png)
 
-*Figure 4.65: Admin: report queue*
+*Figure 4.119: Admin: report queue*
 
 	The report queue lists reported notes with their report count, reasons and the age of the oldest report (UC20). The selected note opens in a detail pane with each report and its reporter, the author's earlier upheld reports and a required resolution remark. The administrator can Dismiss, Hide note, or Hide and act on the account, which leads to the user screen.
 
 ![Admin: users and suspension](../../../FYP_Submissions/wireframes/png/53_admin-users.png)
 
-*Figure 4.66: Admin: users and suspension*
+*Figure 4.120: Admin: users and suspension*
 
 	The users table lists name, email, role, status, upheld reports and join date, with search and filters for students, lecturers and suspended accounts (UC21). The dialog shown suspends a user: the administrator picks Restrict posting, Suspend or Delete account and must give a reason before confirming. The upheld report count helps decide which action is proportionate.
 
 ![Admin: lecturer applications](../../../FYP_Submissions/wireframes/png/54_admin-lecturers.png)
 
-*Figure 4.67: Admin: lecturer applications*
+*Figure 4.121: Admin: lecturer applications*
 
 	Lecturer applications are reviewed one card at a time with the applicant's name, email, staff ID and school (UC22). Approve unlocks lecturer features such as Super Like. Reject opens a field for the reason, which is required and sent to the applicant, with Cancel and Reject application before the decision is saved.
 
 ![Admin: module catalogue](../../../FYP_Submissions/wireframes/png/55_admin-modules.png)
 
-*Figure 4.68: Admin: module catalogue*
+*Figure 4.122: Admin: module catalogue*
 
 	The module catalogue lets the administrator add a module by code and name and rename existing ones inline (UC21, R4, R5). The table shows each module's code, name and number of notes, with a Rename action per row. Renaming keeps every note linked to the module, so filing and module search are not broken by a title change.
 
 ![Admin: academic terms](../../../FYP_Submissions/wireframes/png/56_admin-terms.png)
 
-*Figure 4.69: Admin: academic terms*
+*Figure 4.123: Admin: academic terms*
 
 	The Terms page manages the academic terms used by the search term filter (FR15, Sprint 4). The form adds a term with a name, a start date and an end date, and the table lists existing terms with their dates, the number of notes in each term and Edit and Delete actions. A line at the top states that the end date must come after the start date.
 
 ![Admin: terms, empty state](../../../FYP_Submissions/wireframes/png/57_admin-terms-empty.png)
 
-*Figure 4.70: Admin: terms, empty state*
+*Figure 4.124: Admin: terms, empty state*
 
-	This is the Terms page before any term exists (FR15, Sprint 4). The add form is shown at the top so the first term can be entered straight away, and the empty state explains that the Academic term filter appears in search only once a term exists. Until then users filter by a custom date range, which matches the conditional field in Figure 4.55.
+	This is the Terms page before any term exists (FR15, Sprint 4). The add form is shown at the top so the first term can be entered straight away, and the empty state explains that the Academic term filter appears in search only once a term exists. Until then users filter by a custom date range, which matches the conditional field in Figure 4.109.
 
 # 4.5 Test Case Preparation
 
