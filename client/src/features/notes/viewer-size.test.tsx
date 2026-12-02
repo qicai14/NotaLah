@@ -111,19 +111,19 @@ describe('desktop viewer sizing (#185)', () => {
     expect(article.style.getPropertyValue('--fit-w')).toContain('100cqh - 19rem');
   });
 
-  it('CLI-TC110: a 16:9 note page has no side column, so details sit below a full-width slide', async () => {
+  it('CLI-TC119: a 16:9 note page has no side column, so details sit below a full-width slide', async () => {
     const article = await page('16:9');
     expect(article.className).not.toContain('lg:grid');
     expect(screen.getByTestId('carousel').parentElement!.className).toContain('md:aspect-(--ratio)');
   });
 
-  it('CLI-TC111: a 4:5 note page keeps details and comments in the right column', async () => {
+  it('CLI-TC120: a 4:5 note page keeps details and comments in the right column', async () => {
     const article = await page('4:5');
     expect(article.className).toContain('lg:grid-cols-');
     expect(Number(article.style.getPropertyValue('--ratio'))).toBeCloseTo(4 / 5);
   });
 
-  it('CLI-TC112: opening annotations on a 16:9 note moves the slide clear of the panel', async () => {
+  it('CLI-TC121: opening annotations on a 16:9 note moves the slide clear of the panel', async () => {
     const article = await page('16:9');
     const open = screen.getByRole('button', { name: 'open annotations' }) as HTMLButtonElement;
     await vi.waitFor(() => expect(open.disabled).toBe(false));

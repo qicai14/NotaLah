@@ -284,6 +284,24 @@ export async function getNoteMeta(id: number, viewerId: number): Promise<NoteMet
 /** The slide as stored in sld_doc: the page notes live in their own column. */
 const slideDoc = ({ background, elements }: NoteInput['slides'][number]) => ({ background, elements });
 
+/**
+ * A note's search document, for `UPDATE "POST_T" p`: title, the text, code, table and image alt text of every element,
+ * and hashtags (D20, R21 spec 2.6). Page notes are never indexed.
+ */
+export const SEARCH_DOC = `to_tsvector('english',
+           p.pst_title || ' '
+           || COALESCE((SELECT string_agg(CASE e ->> 'type'
+                                            WHEN 'text' THEN regexp_replace(e ->> 'html', '<[^>]*>', ' ', 'g')
+                                            WHEN 'code' THEN e ->> 'code'
+                                            WHEN 'table' THEN (SELECT string_agg(c, ' ') FROM jsonb_array_elements(e -> 'cells') r,
+                                                                    jsonb_array_elements_text(r) c)
+                                            ELSE e ->> 'alt' END, ' ' ORDER BY s.sld_position, ord)
+                        FROM "SLIDE_T" s, jsonb_array_elements(s.sld_doc -> 'elements') WITH ORDINALITY AS t(e, ord)
+                        WHERE s.sld_pst_id = p.pst_id AND e ->> 'type' IN ('text', 'code', 'table', 'image')), '') || ' '
+           || COALESCE((SELECT string_agg(h.hsh_name, ' ')
+                        FROM "POST_HASHTAG_T" ph JOIN "HASHTAG_T" h ON h.hsh_id = ph.phs_hsh_id
+                        WHERE ph.phs_pst_id = p.pst_id), ''))`;
+
 async function writeChildren(client: PoolClient, postId: number, n: NoteInput): Promise<void> {
   const tags = [...n.hashtags].sort(); // fixed order avoids deadlocks between concurrent upserts
   await client.query(`DELETE FROM "SLIDE_T" WHERE sld_pst_id = $1`, [postId]);
@@ -318,23 +336,9 @@ async function writeChildren(client: PoolClient, postId: number, n: NoteInput): 
       [postId, tags],
     );
   }
-  // Search document is rebuilt in SQL from title, the text, code, table and image alt text of every element, and hashtags
-  // (D20, R21 spec 2.6). Page notes are never indexed.
   await client.query(
     `UPDATE "POST_T" p
-     SET pst_search_doc = to_tsvector('english',
-           p.pst_title || ' '
-           || COALESCE((SELECT string_agg(CASE e ->> 'type'
-                                            WHEN 'text' THEN regexp_replace(e ->> 'html', '<[^>]*>', ' ', 'g')
-                                            WHEN 'code' THEN e ->> 'code'
-                                            WHEN 'table' THEN (SELECT string_agg(c, ' ') FROM jsonb_array_elements(e -> 'cells') r,
-                                                                    jsonb_array_elements_text(r) c)
-                                            ELSE e ->> 'alt' END, ' ' ORDER BY s.sld_position, ord)
-                        FROM "SLIDE_T" s, jsonb_array_elements(s.sld_doc -> 'elements') WITH ORDINALITY AS t(e, ord)
-                        WHERE s.sld_pst_id = p.pst_id AND e ->> 'type' IN ('text', 'code', 'table', 'image')), '') || ' '
-           || COALESCE((SELECT string_agg(h.hsh_name, ' ')
-                        FROM "POST_HASHTAG_T" ph JOIN "HASHTAG_T" h ON h.hsh_id = ph.phs_hsh_id
-                        WHERE ph.phs_pst_id = p.pst_id), '')),
+     SET pst_search_doc = ${SEARCH_DOC},
          pst_updated_at = NOW()
      WHERE p.pst_id = $1`,
     [postId],
