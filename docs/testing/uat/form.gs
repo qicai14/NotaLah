@@ -218,16 +218,11 @@ function buildExpertForm() {
 
   // C. SUS
   f.addPageBreakItem().setTitle('C. System Usability Scale')
-    .setHelpText('Tasks to try first (lecturer card, about 10 minutes; use made-up details):
-' +
-      'L1 Register a lecturer account and log in once it is approved.
-' +
-      'L2 Super Like a student note with a short remark.
-' +
-      'L3 Comment on a note and see your comment pinned.
-' +
-      'L4 Search a module and turn on Lecturer content only.
-' +
+    .setHelpText('Tasks to try first (lecturer card, about 10 minutes; use made-up details):\n' +
+      'L1 Register a lecturer account and log in once it is approved.\n' +
+      'L2 Super Like a student note with a short remark.\n' +
+      'L3 Comment on a note and see your comment pinned.\n' +
+      'L4 Search a module and turn on Lecturer content only.\n' +
       'L5 Report a note (an exercise: the note is not copied).');
   sus_(f);
 
