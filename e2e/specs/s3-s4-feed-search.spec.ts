@@ -52,7 +52,9 @@ async function search(page: Page, q: string) {
     { timeout: 15_000 },
   );
   await page.getByRole('searchbox').fill(q);
-  expect((await answered).status(), `search for ${q}`).toBe(200);
+  const res = await answered;
+  expect(res.status(), `search for ${q}`).toBe(200);
+  return (await res.json()) as { items: { module: { code: string } | null }[] };
 }
 
 test('E2E-TC4 S4: find notes by module code and by hashtag', async ({ page }) => {
@@ -60,7 +62,9 @@ test('E2E-TC4 S4: find notes by module code and by hashtag', async ({ page }) =>
   await page.goto('/search');
 
   await timed('S4-module', async () => {
-    await search(page, MODULE_CODE);
+    const found = await search(page, MODULE_CODE);
+    // Every match is in the module, not just any note.
+    expect(found.items.map((n) => n.module?.code).filter((c) => c !== MODULE_CODE)).toEqual([]);
     // The seed has more UAT101 notes than one search page holds (20), so the page shows between a full page and all of them.
     const seeded = [...SHOWCASE, ...corpus('dev').notes].filter((n) => n.module === MODULE_CODE && !n.hidden).length;
     await expect(page.getByRole('status').filter({ hasText: /\d+ results shown/ })).toBeVisible();

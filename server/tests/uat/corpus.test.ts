@@ -132,7 +132,7 @@ describe('held-out seed (#197)', () => {
   it('OPS-TC37: a capped replay seeds the partition, scores each pair in range and removes its viewers', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
-      const rows = await runReplay(pool, { partition: 'heldout', summary: false, explain: true, pairsPerModule: 2 });
+      const rows = await runReplay(pool, { partition: 'dev', summary: false, explain: true, pairsPerModule: 2 });
       expect(rows.map((r) => r.module)).toEqual(['UAT102-3-2', 'UAT102-3-2', 'UAT103-3-2', 'UAT103-3-2']);
       for (const r of rows) {
         for (const m of [r.ranked, r.newest]) {

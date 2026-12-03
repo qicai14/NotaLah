@@ -44,13 +44,32 @@ async function publish(page: Page, aspect: '16:9' | '4:5') {
   return (await res.json()).note.id as number;
 }
 
-/** Steps through the feed until the card with this text has loaded: with a full seed a new note can rank past the first page. */
-async function reachCard(page: Page, text: string) {
-  const card = page.getByRole('article').filter({ hasText: text }).first();
-  for (let i = 0; i < 60 && !(await card.isVisible().catch(() => false)); i++) {
-    await page.getByRole('button', { name: 'Next note' }).click();
-    await page.waitForTimeout(150);
+/**
+ * Opens the feed and steps to the note's card: its rank comes from the feed pages the client reads (same viewer, same
+ * asOf), so the test clicks Next exactly that many times. A new note with no engagement ranks deep in the seeded feed.
+ */
+async function reachCard(page: Page, id: number, text: string) {
+  const first = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/feed');
+  await page.goto('/');
+  const { asOf } = (await (await first).json()) as { asOf: string };
+  let rank = -1;
+  for (let n: number | null = 1, seen = 0; rank < 0 && n !== null;) {
+    const res = await page.request.get(`/api/feed?page=${n}&asOf=${encodeURIComponent(asOf)}`);
+    const body = (await res.json()) as { items: { id: number }[]; nextPage: number | null };
+    const at = body.items.findIndex((i) => i.id === id);
+    if (at >= 0) rank = seen + at;
+    seen += body.items.length;
+    n = body.nextPage;
   }
+  expect(rank, `note ${id} is in the feed`).toBeGreaterThanOrEqual(0);
+  console.log(`E2E-TC9 feed rank of new note ${text}`, rank + 1);
+  const articles = page.getByRole('article');
+  for (let i = 0; i < rank; i++) {
+    // The next card must be loaded before the step, or the scroll stops at the end of the list.
+    await expect(articles.nth(i + 1)).toBeAttached();
+    await page.getByRole('button', { name: 'Next note' }).click();
+  }
+  const card = articles.filter({ hasText: text }).first();
   await expect(card).toBeVisible();
   return card;
 }
@@ -64,9 +83,11 @@ async function slideBox(scope: Page | Locator) {
 }
 
 test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait note is centred', async ({ page }) => {
-  // Stepping the 72-note seed feed to each new note takes about 15 s per note on CI, past the 30 s default.
+  // Two walks to a new note's card (rank 28 locally) take about 20 s here, too close to the 30 s default for CI.
   test.slow();
   await page.setViewportSize(VIEWPORT);
+  // Instant scrolling, so each Next step lands before the next click.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await login(page, 'student1');
 
   const wide = await publish(page, '16:9');
@@ -80,7 +101,6 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   await shoot(page, 'D1', 'note-16x9');
   await checkAxe(page, 'D1-note-16x9');
 
-  // The newest note ranks near the top but not necessarily first, so the card is found by its title link.
   await page.goto('/');
   const card = page.getByRole('article').first();
   await expect(card).toBeVisible();
@@ -91,7 +111,7 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   await shoot(page, 'D1', 'feed');
   await checkAxe(page, 'D1-feed');
 
-  const mine = await reachCard(page, 'Viewer 16:9');
+  const mine = await reachCard(page, wide, 'Viewer 16:9');
   await mine.scrollIntoViewIfNeeded();
   const wideCard = await mine.locator('[aria-roledescription="slide"]').first().boundingBox();
   console.log('E2E-TC9 16:9 feed card', JSON.stringify(wideCard));
@@ -124,8 +144,7 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   expect(margins.left).toBeGreaterThan(20);
   expect(Math.abs(margins.left - margins.right)).toBeLessThanOrEqual(2);
 
-  await page.goto('/');
-  const tallCard = await reachCard(page, 'Viewer 4:5');
+  const tallCard = await reachCard(page, tall, 'Viewer 4:5');
   await tallCard.evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await expect(async () => {
     const box = await slideBox(tallCard);

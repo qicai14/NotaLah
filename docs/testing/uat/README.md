@@ -24,7 +24,7 @@ and refuses production or a `DATABASE_URL` on another machine. Accounts and note
 
 ## UAT seed (#82)
 
-Adds UAT accounts, 3 modules and 14 published notes and 1 hidden note (with valid slide decks) to the database `DATABASE_URL` points at.
+Adds 35 UAT accounts (an admin, the lecturer, three students and 30 peer accounts that author nothing), 3 modules and 71 published notes and 1 hidden note (with valid slide decks), plus the peers' likes, comments and four Super Likes, to the database `DATABASE_URL` points at.
 It never truncates or deletes: existing users, modules and notes are kept, and running it twice adds nothing new. It
 does not reset the password of an account that already exists.
 
@@ -57,7 +57,7 @@ Never use `load:seed` for UAT: it wipes the database and refuses anything not na
 | Student 3 (Wei Jie Lim) | weijie@gmail.com | student123 | |
 
 To log in, start the app (`vp run dev`), open the login page and sign in with one of the emails above and its password. Seeded modules are `UAT101-3-2` (Database Systems), `UAT102-3-2` (Operating Systems and Networks) and
-`UAT103-3-2` (Agile Software Development); notes carry the hashtag `uat`; 14 published public notes show on the feed.
+`UAT103-3-2` (Agile Software Development); the 14 published showcase notes carry the hashtag `uat`; all 71 published public notes show on the feed.
 
 The notes belong to the lecturer and the students, so they appear on those profiles and in search (try `uat`).
 

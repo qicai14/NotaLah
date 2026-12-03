@@ -60,9 +60,13 @@
 
 - **Limits:** a replay of simulated respondents, not people; one interest history shape (two likes in one module);
   the module is the relevance label, which the respondents also use. It says nothing about satisfaction, which UAT
-  measures. The demo seed's 15 showcase notes are the newest, so newest-first on dev reflects them.
+  measures. The demo seed's 15 showcase notes are the newest, so newest-first on dev reflects them. The held-out
+  partition has no showcase notes, so the dev figure (2.27 against 1.91) is the one closer to the seed UAT
+  respondents see. Cold start: a new note with no engagement ranked 28th in the E2E run of E2E-TC9 (both of its new
+  notes, on the reset demo seed plus the notes earlier specs publish), so a fresh post is about 28 steps down the
+  Feed; future work alongside #199.
 - **Alternatives:** keep the ranking and report the loss (ADR 0115's fallback); tune weights to the whole seed (rejected:
   no honest estimate left); a learned ranker (out of scope: the ranking stays a deterministic heuristic).
 - **Reversibility:** High: constants in `features/ranking/config.ts` and the seed are data.
-- **Tests:** OPS-TC32 to OPS-TC36 (corpus, partitions, metric, guard, held-out seed); OPS-TC21 to 23 updated; ranking
+- **Tests:** OPS-TC32 to OPS-TC37 (corpus, partitions, metric, guard, held-out seed, replay run); OPS-TC21 to 23 updated; ranking
   tests unchanged.
