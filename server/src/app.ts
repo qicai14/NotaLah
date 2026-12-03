@@ -19,6 +19,7 @@ import { feedRouter } from './features/feed/routes';
 import { musicRouter } from './features/music/routes';
 import { messagingRouter } from './features/messaging/routes';
 import { healthRouter } from './lib/health';
+import { staticClient } from './lib/staticClient';
 import { modulesRouter, programmesRouter, termsRouter } from './features/modules/routes';
 import { notesRouter } from './features/notes/routes';
 import { notificationsRouter } from './features/notifications/routes';
@@ -92,6 +93,9 @@ app.use('/api/users', usersRouter);
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
+
+// Single-origin deploy (ADR 0116): the built client, with the headers Pages would have sent.
+if (env.SINGLE_ORIGIN && env.CLIENT_DIST_DIR) app.use(staticClient(env.CLIENT_DIST_DIR));
 
 // Express 5 forwards rejected async handlers here.
 const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {

@@ -28,4 +28,5 @@ Late decisions: [0111](0111-uat-participants-raised-to-five.md) UAT participants
 in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stretch target (NFR9) not met,
 [0113](0113-desktop-centric-landscape-default.md) desktop-centric notes, 16:9 by default,
 [0114](0114-checksum-pinned-static-ffmpeg-in-ci.md) checksum-pinned ffmpeg in CI,
-[0115](0115-uat-anonymous-round-and-expert-review.md) anonymous UAT round and expert review (supersedes 0111).
+[0115](0115-uat-anonymous-round-and-expert-review.md) anonymous UAT round and expert review (supersedes 0111),
+[0116](0116-expert-deployment-free-tier.md) free timeboxed expert deployment (changes D82).

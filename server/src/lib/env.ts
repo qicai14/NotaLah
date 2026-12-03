@@ -29,7 +29,17 @@ const schema = z
     AUTH_ATTEMPTS_PER_MINUTE: z.coerce.number().int().positive().default(60),
     // Optional error tracking (D41); empty means off.
     SENTRY_DSN: z.preprocess((v) => (v === '' ? undefined : v), z.url().optional()),
-    CLIENT_ORIGIN: z.string().min(1).default('http://localhost:5173'),
+    // Unset: RENDER_EXTERNAL_URL in single-origin mode (ADR 0116), else the Vite dev origin.
+    CLIENT_ORIGIN: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).optional()),
+    // Single-origin mode (ADR 0116): this one service also serves the built client from CLIENT_DIST_DIR, so there is no
+    // Pages proxy and no PROXY_SECRET. Only valid with exactly one trusted hop (Render's own proxy).
+    SINGLE_ORIGIN: z
+      .enum(['true', 'false'])
+      .optional()
+      .transform((v) => v === 'true'),
+    CLIENT_DIST_DIR: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).optional()),
+    // Set by Render: the service's public https URL.
+    RENDER_EXTERNAL_URL: z.string().optional(),
     // Where the local-disk storage driver keeps uploads (D54); the default is gitignored.
     STORAGE_DIR: z
       .string()
@@ -92,7 +102,14 @@ const schema = z
   })
   .transform((v) => {
     const production = v.NODE_ENV === 'production' || v.RENDER === 'true';
-    return { ...v, production, COOKIE_SECURE: v.COOKIE_SECURE === undefined ? production : v.COOKIE_SECURE === 'true' };
+    // Single-origin mode has no localhost fallback: an empty origin fails startup below.
+    const CLIENT_ORIGIN = v.CLIENT_ORIGIN ?? (v.SINGLE_ORIGIN ? v.RENDER_EXTERNAL_URL || '' : 'http://localhost:5173');
+    return {
+      ...v,
+      CLIENT_ORIGIN,
+      production,
+      COOKIE_SECURE: v.COOKIE_SECURE === undefined ? production : v.COOKIE_SECURE === 'true',
+    };
   })
   .superRefine((v, ctx) => {
     const fail = (name: string, message: string) => ctx.addIssue({ code: 'custom', path: [name], message });
@@ -105,10 +122,17 @@ const schema = z
       if (!v.COOKIE_SECURE) fail('COOKIE_SECURE', 'COOKIE_SECURE must be true in production');
       if (v.TRUST_PROXY === 'loopback' || v.TRUST_PROXY === 0)
         fail('TRUST_PROXY', 'TRUST_PROXY must be the proxy hop count (2 behind the Pages proxy) in production');
-      if (!v.PROXY_SECRET) fail('PROXY_SECRET', 'PROXY_SECRET must be set in production (at least 16 characters)');
+      if (!v.PROXY_SECRET && !v.SINGLE_ORIGIN)
+        fail('PROXY_SECRET', 'PROXY_SECRET must be set in production (at least 16 characters)');
       // The key and the students' text travel to this URL.
       if (v.AI_BASE_URL && !v.AI_BASE_URL.startsWith('https://'))
         fail('AI_BASE_URL', 'AI_BASE_URL must be an https:// URL in production');
+    }
+    if (v.SINGLE_ORIGIN) {
+      if (!v.CLIENT_DIST_DIR) fail('CLIENT_DIST_DIR', 'CLIENT_DIST_DIR is required when SINGLE_ORIGIN=true');
+      if (!v.CLIENT_ORIGIN)
+        fail('CLIENT_ORIGIN', 'CLIENT_ORIGIN or RENDER_EXTERNAL_URL is required when SINGLE_ORIGIN=true');
+      if (v.TRUST_PROXY !== 1) fail('TRUST_PROXY', 'TRUST_PROXY must be 1 when SINGLE_ORIGIN=true');
     }
     if (v.STORAGE_DRIVER !== 'r2') return;
     for (const name of R2_VARS) {
