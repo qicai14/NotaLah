@@ -14,8 +14,15 @@ test('E2E-TC3 S3: like, comment on and save a note from the feed', async ({ page
   await checkAxe(page, 'S3-feed');
 
   await timed('S3', async () => {
-    const like = page.getByRole('button', { name: /^like/i }).first();
-    const save = page.getByRole('button', { name: /^save/i }).first();
+    // The seed's authors like one another's notes, so take the first card this account has not liked yet.
+    const unliked = page
+      .getByRole('article')
+      .filter({ has: page.getByRole('button', { name: /^like/i, pressed: false }) })
+      .first();
+    // Pin the card by its title id: once liked, the filter above would move on to the next card.
+    const card = page.locator(`article[aria-labelledby="${await unliked.getAttribute('aria-labelledby')}"]`);
+    const like = card.getByRole('button', { name: /^like/i });
+    const save = card.getByRole('button', { name: /^save/i });
     await like.click();
     await expect(like).toHaveAttribute('aria-pressed', 'true');
     await save.click();

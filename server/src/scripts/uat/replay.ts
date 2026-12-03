@@ -139,10 +139,15 @@ export interface ReplayOptions {
   partition: Partition;
   summary: boolean;
   explain: boolean;
+  /** Only the first this many pairs per module (tests); every pair when omitted. */
+  pairsPerModule?: number;
 }
 
 /** Empties the test database, seeds the partition, and replays every liked pair; prints as it goes. */
-export async function runReplay(pool: Pool, { partition, summary, explain }: ReplayOptions): Promise<PairRow[]> {
+export async function runReplay(
+  pool: Pool,
+  { partition, summary, explain, pairsPerModule }: ReplayOptions,
+): Promise<PairRow[]> {
   await guardedDatabase(pool);
   const { rows: tables } = await pool.query<{ t: string }>(
     `SELECT quote_ident(tablename) AS t FROM pg_tables
@@ -169,28 +174,27 @@ export async function runReplay(pool: Pool, { partition, summary, explain }: Rep
   const out: PairRow[] = [];
   for (const module of OFFERED_MODULES) {
     const inModule = notes.filter((n) => n.module === module);
-    for (const [i, a] of inModule.entries()) {
-      for (const b of inModule.slice(i + 1)) {
-        const r = await replayPair(
-          pool,
-          asOf,
-          authorRows.map((x) => x.id),
-          [a.id, b.id],
-          module,
+    const pairs = inModule.flatMap((a, i) => inModule.slice(i + 1).map((b) => [a, b] as const));
+    for (const [a, b] of pairs.slice(0, pairsPerModule)) {
+      const r = await replayPair(
+        pool,
+        asOf,
+        authorRows.map((x) => x.id),
+        [a.id, b.id],
+        module,
+      );
+      const row: PairRow = { module, titles: [a.title, b.title], ranked: r.ranked, newest: r.newest };
+      out.push(row);
+      if (!summary) {
+        console.log(
+          `${module} | ${a.title} + ${b.title} | A ranked ${r.ranked.a} newest ${r.newest.a} | RR ranked ${r.ranked.rr.toFixed(3)} newest ${r.newest.rr.toFixed(3)}`,
         );
-        const row: PairRow = { module, titles: [a.title, b.title], ranked: r.ranked, newest: r.newest };
-        out.push(row);
-        if (!summary) {
+      }
+      if (explain) {
+        for (const t of r.top) {
           console.log(
-            `${module} | ${a.title} + ${b.title} | A ranked ${r.ranked.a} newest ${r.newest.a} | RR ranked ${r.ranked.rr.toFixed(3)} newest ${r.newest.rr.toFixed(3)}`,
+            `    ${t.module === module ? '*' : ' '} ${t.title} | S ${t.score.toFixed(3)} E ${t.E.toFixed(3)} R ${t.R.toFixed(3)} V ${t.V.toFixed(3)} M ${t.M.toFixed(3)}`,
           );
-        }
-        if (explain) {
-          for (const t of r.top) {
-            console.log(
-              `    ${t.module === module ? '*' : ' '} ${t.title} | S ${t.score.toFixed(3)} E ${t.E.toFixed(3)} R ${t.R.toFixed(3)} V ${t.V.toFixed(3)} M ${t.M.toFixed(3)}`,
-            );
-          }
         }
       }
     }

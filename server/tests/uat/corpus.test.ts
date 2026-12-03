@@ -1,9 +1,9 @@
 import { deckSchema } from '@notalah/shared';
-import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import { pool } from '../../src/lib/pool';
 import { corpus, SHOWCASE } from '../../src/scripts/uat/corpus';
 import { toDeck } from '../../src/scripts/uat/data';
-import { guardedDatabase, pairMetrics, summarise, type PairRow } from '../../src/scripts/uat/replay';
+import { guardedDatabase, pairMetrics, runReplay, summarise, type PairRow } from '../../src/scripts/uat/replay';
 import { seedHeldOut, seedUat } from '../../src/scripts/uat/seed';
 import { truncateAll } from '../helpers';
 
@@ -127,5 +127,28 @@ describe('held-out seed (#197)', () => {
     // The dev seed then adds its own on top.
     const dev = await seedUat(pool);
     expect(dev.inserted.users).toBe(1 + corpus('dev').authors.length + corpus('dev').peers.length);
+  }, 60_000);
+
+  it('OPS-TC37: a capped replay seeds the partition, scores each pair in range and removes its viewers', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const rows = await runReplay(pool, { partition: 'heldout', summary: false, explain: true, pairsPerModule: 2 });
+      expect(rows.map((r) => r.module)).toEqual(['UAT102-3-2', 'UAT102-3-2', 'UAT103-3-2', 'UAT103-3-2']);
+      for (const r of rows) {
+        for (const m of [r.ranked, r.newest]) {
+          expect(m.a).toBeGreaterThanOrEqual(0);
+          expect(m.a).toBeLessThanOrEqual(5);
+          expect(m.rr).toBeGreaterThanOrEqual(0);
+          expect(m.rr).toBeLessThanOrEqual(1);
+        }
+      }
+      expect(log.mock.calls.some(([line]) => String(line).startsWith('all '))).toBe(true);
+      const { rows: left } = await pool.query(
+        `SELECT COUNT(*)::INT AS n FROM "USER_T" WHERE usr_email LIKE 'replay-%'`,
+      );
+      expect(left[0].n).toBe(0);
+    } finally {
+      log.mockRestore();
+    }
   }, 60_000);
 });
