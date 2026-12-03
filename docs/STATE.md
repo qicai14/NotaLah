@@ -2,10 +2,10 @@
 
 Read this first in any new orchestrator or ticket session. The orchestrator keeps it current; every session it starts
 reports back, and the orchestrator records the outcome here. Plan and dates: [PLAN.md](PLAN.md). The last
-orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 2 Dec: `../run-logs/AUTOPILOT_2026-12-02.md`.
+orchestrator's summary at handoff: [HANDOVER.md](HANDOVER.md). Run log of 4 Dec: `../run-logs/AUTOPILOT_2026-12-04.md`.
 
 ## Now (updated 4 Dec 2026, 04:30)
-- **Phase:** 1, Code complete, nearly done. Submission Wed 16 Dec, 11:59 pm.
+- **Phase:** 1 done (`v1.0-uat`); 2 (UAT, 5-9 Dec) next; 3 (report) in progress. Submission Wed 16 Dec, 11:59 pm.
 - **Scope:** frozen 2 Dec; one owner-approved change on 2 Dec: desktop-first landscape notes (#185, ADR 0113) and a
   varied rich seed (#186, merged).
 - **Workflow (owner, option C, 2 Dec):** code through `/cai:ticket` (cai-home `cai:*` agents, Matt
