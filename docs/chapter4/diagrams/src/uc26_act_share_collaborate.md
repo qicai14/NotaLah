@@ -14,7 +14,7 @@ flowchart TB
   subgraph Other["Other user"]
     p1["Open the share link"]
     p2["Choose Join as editor"]
-    p3["Ask to collaborate on a note"]
+    p3["Request to collaborate on a note"]
     p4["Open the note in the editor"]
   end
   subgraph Client

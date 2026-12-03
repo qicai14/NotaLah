@@ -18,7 +18,7 @@ sequenceDiagram
   else owner shares a link
     O->>C: Create a view or edit link
     C->>CR: POST /api/notes/{id}/links {role}
-    CR->>DB: Revoke old link, INSERT token hash in "SHARE_LINK_T"
+    CR->>DB: Revoke old link of the role, INSERT token hash in "SHARE_LINK_T"
     CR-->>C: 201 {url}
     P->>C: Open the link
     C->>CR: GET /api/share/{token}
@@ -37,7 +37,7 @@ sequenceDiagram
       CR->>DB: Upsert "COLLABORATOR_T" with role edit
     end
   else other user requests access
-    P->>C: Ask to collaborate
+    P->>C: Request to collaborate
     C->>CR: POST /api/notes/{id}/requests
     CR->>DB: INSERT "COLLAB_REQUEST_T" and owner notification
     O->>C: Approve or decline
@@ -55,7 +55,7 @@ sequenceDiagram
       P->>C: Change the slides
       C->>NR: PUT /api/notes/{id} {slides, baseUpdatedAt}
       NR->>DB: Replace if current, credit the co-author
-      NR-->>C: 200, or 409 if changed
+      NR-->>C: 200, 409 if changed, or 423 if locked
       C-->>P: Show Saved or the conflict
     end
   end
