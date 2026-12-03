@@ -8,3 +8,5 @@
 - **Alternatives:** keep three participants (fewer data points for SUS).
 - **Reversibility:** High; participant numbers and dates only, inside the official timeline.
 - **Tests:** none; UAT tasks and results under #84.
+
+Superseded by 0115.

@@ -1,7 +1,19 @@
 # docs/testing/uat
 
-User acceptance test plan, participant results and sign-off (Ch 5.4). The plan and results are filled in during
-Finalisation; this page covers the data the participants use.
+User acceptance testing for Chapter 5.4 (#86, ADR 0115): an anonymous round with at least 20 students and 1 lecturer,
+and an optional review by up to 3 disclosed experts. No results are recorded until it runs.
+
+| File | Contents |
+|---|---|
+| [plan.md](plan.md) | Method, measures, chronological baseline, facilitator checklist, limitations |
+| [consent.md](consent.md) | Consent wording for respondents and experts |
+| [cards/student.md](cards/student.md), [lecturer](cards/lecturer.md), [admin](cards/admin.md), [expert](cards/expert.md) | One task card per role |
+| [forms/respondent-form.md](forms/respondent-form.md), [expert](forms/expert-form.md) | Google Form questions |
+| [results-template.md](results-template.md), `results/*.csv` | Result tables and CSV columns |
+| [analysis.md](analysis.md) | Scoring and Chapter 5 analysis |
+| [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 timing (#122), not run under ADR 0115 |
+
+The rest of this page covers the data the participants use.
 
 ## Demo and UAT sessions (#175)
 
