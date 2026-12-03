@@ -55,8 +55,8 @@
   | held-out | UAT103 | 2.989 | 2.700 | 0.939 | 0.499 | 64 / 116 / 10 (n = 190) |
 
   In held-out UAT102 no note of that module is among the five newest unliked, so newest-first A is 0 for every pair.
-  This is a property of that partition's ages and was not inspected further. Ranked MRR for UAT102 is low (0.258)
-  because verified and lecturer notes of other modules lead the feed.
+  This is a property of that partition's ages and was not inspected further; it inflates the held-out overall figure in
+  the ranked list's favour. Ranked MRR for UAT102 is low (0.258); the cause was not diagnosed.
 
 - **Limits:** a replay of simulated respondents, not people; one interest history shape (two likes in one module);
   the module is the relevance label, which the respondents also use. It says nothing about satisfaction, which UAT

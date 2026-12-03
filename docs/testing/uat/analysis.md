@@ -39,7 +39,8 @@ Use student and lecturer rows with both counts.
   report with and without them.
 - **Expected result, for comparison only:** the replay of the ranking code over every liked pair gives a mean of 2.27
   matching notes for the ranked list against 1.91 for newest-first on the demo seed, and 2.39 against 1.35 on a
-  held-out partition (ADR 0117). It is a replay of simulated respondents, not a prediction of the UAT.
+  held-out partition, the latter inflated by one module whose notes are never among that partition's newest (ADR
+  0117). It is a replay of simulated respondents, not a prediction of the UAT.
 - **Relevance rating** and **satisfaction score** per list: mean and standard deviation of D5a, D5b, D6a, D6b.
 - **Paired comparison:** for each measure count respondents with ranked higher (w), equal, and lower (l). Two-sided sign
   test: `=MIN(1, 2*BINOMDIST(MIN(w,l), w+l, 0.5, TRUE))`. State the p value and that the sample is small.

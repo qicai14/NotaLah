@@ -11,7 +11,7 @@ import { seedHeldOut, seedUat } from './seed';
  * Replay of the feed over every pair of liked notes (#197, ADR 0115). A fresh student follows the partition's authors,
  * opens and likes two notes of one module, and the lists are compared on what they offer next: the ranked feed against
  * the Following feed (newest first). `vp run server#uat:replay -- [dev|heldout] [--summary] [--explain]`.
- * It empties every table, so it only runs on a test database.
+ * It empties every table, so it only runs on a test database (or the database UAT_RESET_DATABASE names).
  */
 
 /** The two modules the UAT student card offers. */
@@ -164,6 +164,8 @@ export async function runReplay(pool: Pool, { partition, summary, explain }: Rep
     [authorRows.map((r) => r.id)],
   );
 
+  // The newest-first list is read as one Following page.
+  if (notes.length > PAGE_LIMIT) throw new Error(`Replay reads at most ${PAGE_LIMIT} notes per list`);
   const out: PairRow[] = [];
   for (const module of OFFERED_MODULES) {
     const inModule = notes.filter((n) => n.module === module);

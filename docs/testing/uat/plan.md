@@ -37,7 +37,8 @@ change the ranked list, so the analysis also splits the results by order.
 A reproducible replay of the ranking code over every possible liked pair (`vp run server#uat:replay -- dev`, no users
 involved) gave, on the demo seed of about 71 notes, 2.27 matching notes among the first five unliked for the ranked
 list against 1.91 for newest-first (ranked higher in 229 of 552 pairs, equal in 238, lower in 85). On a held-out
-partition it gave 2.39 against 1.35 (ADR 0117). Report whatever respondents give.
+partition it gave 2.39 against 1.35, inflated by one module whose notes are never among that partition's newest; on
+the demo seed newest-first has the better first-match rank in UAT103 (ADR 0117). Report whatever respondents give.
 
 ## Facilitator: once
 

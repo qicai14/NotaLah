@@ -33,7 +33,7 @@ const dev = corpus('dev');
 const ALL = [...SHOWCASE, ...dev.notes];
 const NEW_USERS = 1 + dev.authors.length + dev.peers.length;
 
-// The seed now stores about 90 notes with their engagement, so a test that seeds twice needs more than the default 5 s.
+// The seed now stores 72 notes with their engagement, so a test that seeds twice needs more than the default 5 s.
 describe('UAT seed', { timeout: 60_000 }, () => {
   it('OPS-TC21: running the UAT seed twice adds nothing the second time and keeps unrelated rows', async () => {
     const otherUser = await insertUser({ email: 'other@mail.apu.edu.my' });
