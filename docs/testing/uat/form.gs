@@ -76,9 +76,12 @@ function para_(f, title, required) {
 }
 
 function sus_(f) {
-  f.addSectionHeaderItem().setTitle('System Usability Scale')
-    .setHelpText('Answer every row; choose 3 if unsure.');
-  SUS.forEach(function (s, i) { scale_(f, (i + 1) + '. ' + s); });
+  // One multiple-choice grid, as the pack specifies (respondent-form.md F, expert-form.md C).
+  f.addGridItem().setTitle('Rate each statement: 1 = strongly disagree, 5 = strongly agree.')
+    .setHelpText('Answer every row; choose 3 if unsure.')
+    .setRows(SUS.map(function (s, i) { return (i + 1) + '. ' + s; }))
+    .setColumns(['1', '2', '3', '4', '5'])
+    .setRequired(true);
 }
 
 function taskGrid_(f, rows) {
@@ -185,9 +188,10 @@ function buildUatForm() {
     role.createChoice('Lecturer', pC2),
     role.createChoice('Student acting as administrator', pC3)
   ]);
-  pC1.setGoToPage(pD);
-  pC2.setGoToPage(pD);
-  pC3.setGoToPage(pE); // administrators skip the feed comparison
+  // setGoToPage on a page break sets where the page BEFORE it goes on completion.
+  pC2.setGoToPage(pD); // end of C1 (student) -> D
+  pC3.setGoToPage(pD); // end of C2 (lecturer) -> D
+  pD.setGoToPage(pE);  // end of C3 (administrator) -> E, skipping D
 
   log_(f);
 }
@@ -199,6 +203,9 @@ function buildExpertForm() {
   // A. Consent
   f.addSectionHeaderItem().setTitle('A. Consent').setHelpText(EXPERT_CONSENT);
   var consent = f.addMultipleChoiceItem().setTitle('I have read the above and agree to take part.').setRequired(true);
+
+  // Own page, so "I do not agree" submits without answering it
+  f.addPageBreakItem().setTitle('A. Consent: how to refer to you');
   mc_(f, 'How may I refer to you?', ['By name, position and organisation, and thank me', 'By role only, do not name me']);
 
   // B. About you

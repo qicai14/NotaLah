@@ -1,7 +1,6 @@
 # Consent wording (#86)
 
-Paste each block into the description of the first section of its form. Fields in square brackets are filled in by the
-researcher.
+Paste each block into the description of the first section of its form (`form.gs` already contains them).
 
 ## Respondents (anonymous)
 
