@@ -12,5 +12,3 @@ uploads
 docs
 docker
 server/tests
-client/*
-!client/package.json
