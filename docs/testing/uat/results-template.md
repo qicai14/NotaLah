@@ -84,11 +84,11 @@ Weights must still sum to 1 and the score stays deterministic. If nothing change
 
 ## Experts
 
-| Expert (name or role, as consented) | Position | Date and time tested | SUS | D1 useful | D2 accuracy | D3 verification | D4 ranking | Main comments |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| X1 | | | | | | | | |
-| X2 | | | | | | | | |
-| X3 | | | | | | | | |
+| Expert (name or role, as consented) | Position | Date and time tested | SUS | D1 useful | D2 accuracy | D3 verification | D4 ranking | E1 Objectives | E2 Performance | E3 Security | E4 Error-free | Main comments |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| X1 | | | | | | | | | | | | |
+| X2 | | | | | | | | | | | | |
+| X3 | | | | | | | | | | | | |
 
 ## Feedback and developer response
 
