@@ -64,6 +64,8 @@ async function slideBox(scope: Page | Locator) {
 }
 
 test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait note is centred', async ({ page }) => {
+  // Stepping the 72-note seed feed to each new note takes about 15 s per note on CI, past the 30 s default.
+  test.slow();
   await page.setViewportSize(VIEWPORT);
   await login(page, 'student1');
 
