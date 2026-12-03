@@ -6,7 +6,7 @@ researcher.
 ## Respondents (anonymous)
 
 > **NotaLah user acceptance test.** NotaLah is a note-sharing platform built as a final-year project at Asia Pacific
-> University of Technology & Innovation (APU) by Lim Qi Cai ([contact]), supervised by [supervisor name].
+> University of Technology & Innovation (APU) by Lim Qi Cai (TP072229@mail.apu.edu.my, +60 12-317 6838), supervised by Dr. Kuan Yikk Junn.
 >
 > You will try a few tasks in the app (about 10 to 15 minutes) and answer this form. The software is being tested, not you.
 >
@@ -15,7 +15,7 @@ researcher.
 >
 > Taking part is voluntary. You may stop at any time before pressing Submit. After you submit, your answers cannot be
 > identified and so cannot be withdrawn. If you use the AI slide assistant, the text you paste is sent to a third-party
-> AI provider ([provider name]); do not paste personal information.
+> AI provider (Groq); do not paste personal information.
 
 Required question: **I am 18 or over, I have read the above and I agree to take part.** Options: "I agree" (continue),
 "I do not agree" (submit the form).
@@ -23,13 +23,13 @@ Required question: **I am 18 or over, I have read the above and I agree to take 
 ## Experts (disclosed)
 
 > **NotaLah expert review.** NotaLah is a note-sharing platform built as a final-year project at APU by Lim Qi Cai
-> ([contact]), supervised by [supervisor name]. You are invited to try it with a lecturer account and give your
+> (TP072229@mail.apu.edu.my, +60 12-317 6838), supervised by Dr. Kuan Yikk Junn. You are invited to try it with a lecturer account and give your
 > professional view (about 15 to 20 minutes, in your own time).
 >
 > With your consent, your name, position and organisation appear in the project report, with your ratings and comments,
 > and you are thanked in the acknowledgements. You may take part without being named. Taking part is voluntary, unpaid,
-> and you may withdraw by telling the researcher up to [date]. Do not enter personal or confidential information into
-> the app. If you use the AI slide assistant, pasted text is sent to a third-party AI provider ([provider name]).
+> and you may withdraw by telling the researcher up to 11 December 2026. Do not enter personal or confidential information into
+> the app. If you use the AI slide assistant, pasted text is sent to a third-party AI provider (Groq).
 
 Required questions:
 
