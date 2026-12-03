@@ -31,3 +31,15 @@ Work flow (plugin `mattpocock-skills`; these slash commands are user-invoked onl
 Lean code is enforced on coding agents by the ponytail hook (`PONYTAIL_SUBAGENT_MATCHER` in `.claude/settings.json`).
 Add a rule to an `AGENTS.md` or a conventions file only after an agent repeats a mistake, and put it in the narrowest
 file that covers it.
+
+Rules from past runs:
+- Quote the owner's words before recording something as their decision; label anything else as a proposal.
+- Read every source the owner names, or say you could not.
+- Fix a recurring blocker's root cause in the first hour. Example: `core.hooksPath` turned absolute again on 3 and 4 Dec;
+  root cause found 4 Dec: `vp install` rewrites it to the absolute path; reset with
+  `git config core.hooksPath .vite-hooks/_`.
+- Batch all questions and fill-in fields, with plain definitions, before the owner leaves.
+- Context (500k window, autocompact at about 93%): the orchestrator keeps the run log current as the running handoff and
+  switches to a fresh session at about 350k. Ticket and report sessions finish the task; past about 300k they commit at
+  a clean point, write `HANDOFF.md` and stop. Subagents have no threshold, but each brief is scoped to finish within about
+  100k (Haiku) or 150k (Sonnet); split bigger work. One handoff file and one kickoff prompt.
