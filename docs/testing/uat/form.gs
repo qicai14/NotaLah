@@ -217,7 +217,18 @@ function buildExpertForm() {
   f.addTextItem().setTitle('Date and time you tested, with start and end time').setRequired(true);
 
   // C. SUS
-  f.addPageBreakItem().setTitle('C. System Usability Scale');
+  f.addPageBreakItem().setTitle('C. System Usability Scale')
+    .setHelpText('Tasks to try first (lecturer card, about 10 minutes; use made-up details):
+' +
+      'L1 Register a lecturer account and log in once it is approved.
+' +
+      'L2 Super Like a student note with a short remark.
+' +
+      'L3 Comment on a note and see your comment pinned.
+' +
+      'L4 Search a module and turn on Lecturer content only.
+' +
+      'L5 Report a note (an exercise: the note is not copied).');
   sus_(f);
 
   // D. Teaching use

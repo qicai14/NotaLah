@@ -6,9 +6,13 @@
 - **Decision (user, 3 Dec):** one anonymous UAT round with at least 20 students and 1 lecturer, each a 5 to 10 minute (to be piloted: the pack plans about 10 minutes plus the form)
   hands-on test on the owner's laptop with the owner present, followed by one short Google Form: consent, demographics
   and role, self-reported task completion, ranked against chronological relevancy and satisfaction, SUS, NFR4 and one
-  comment. Up to 3 disclosed experts, thanked with consent, review the app with lecturer accounts in their own time and
-  fill in a separate form (SUS, teaching-use questions, comments). Moderated timed sessions and a separate expert review
-  method are dropped. The five recruited participants join the anonymous pool.
+  comment. The owner's words on the experts: 3 disclosed experts, thanked with consent, testing "in detail" in their own
+  time on the deployed link, with a separate Google Form "as long as necessary, friction as low as possible"; everyone
+  else uses localhost. The expert form has SUS, teaching-use questions, the four APU rating categories (Objectives met,
+  Performance, Security, Error-free; PR #203) and comments. Moderated timed sessions are dropped. The five recruited
+  participants join the anonymous pool.
+- **Orchestrator proposals, not owner decisions:** dropping "a separate expert review method" and the "Departures from
+  the course UAT format" framing below.
 - **Choices made in the pack:** the chronological baseline is the Following tab of a new account that follows the four
   seeded authors, so the app is unchanged; the UAT seed now publishes the three modules in turn (before, the five
   newest notes were all one module, which fixed the baseline count); the demo database is reset between respondents; an administrator card is done by
@@ -19,7 +23,7 @@
   recency and lecturer authorship outweigh the interest from two likes.
 - **Departures from the course UAT format (fyp-standards):** respondents are anonymous (no names, positions or start
   and end times; the form timestamp is kept), a fix cannot be re-tested with the same anonymous person, and the
-  administrator persona is a student. Experts give names, positions and times with consent. To be raised with the
+  administrator persona is a student. Experts give names, positions and times with consent. To be confirmed with the
   supervisor.
 - **Consequences:** no task times, so the UAT-S4 30 second target and the B3 ratio (#122) are not measured; UAT-S6
   (group chat) and accepting a request (UAT-S5) are not on the cards; task completion is self-reported; the comparison
