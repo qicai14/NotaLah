@@ -33,6 +33,10 @@ sequenceDiagram
     end
   else unblock
     U->>C: Choose Unblock on the profile or in Edit profile
+    opt Unblock chosen in Edit profile
+      C->>API: GET /api/users/me/blocks
+      API-->>C: 200 blocked users and next cursor
+    end
     C->>API: DELETE /api/users/{id}/block
     API->>R: unblock(userId, targetId)
     R->>DB: DELETE "BLOCK_T"

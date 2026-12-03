@@ -36,12 +36,13 @@ sequenceDiagram
         U->>C: Preview, choose Use and set the volume
         C->>NR: Save note (POST or PUT /api/notes)<br/>{music: {trackId, volume}}
         NR->>MS: lookupTrack(trackId) if new or untitled
+        Note over NR,MS: A track from a recent search is served from server memory with no Jamendo call, otherwise one Jamendo call is spent from the user's daily allowance
         MS-->>NR: Track, no track or unavailable
         alt track found
           NR->>DB: Write "POST_T" music id, volume and details
           NR-->>C: 200 or 201
-        else Jamendo unavailable
-          NR->>DB: Write "POST_T" without new details
+        else Jamendo unavailable, or a stored track Jamendo no longer knows
+          NR->>DB: Write "POST_T" without new details (an unknown stored track is dropped silently)
           NR-->>C: 200 or 201
         else unknown new track
           NR-->>C: 400 Unknown music track

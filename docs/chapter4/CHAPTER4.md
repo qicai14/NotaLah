@@ -18,15 +18,15 @@
 
 	Figure 4.1 presents the functional scope of the Peer-to-Peer Academic Resource Platform (PARP) as thirty-two use cases distributed across four actors. The Guest actor represents an unauthenticated visitor, who can register an account (UC01), log in (UC02), and read public content through the feed (UC09) and search (UC14) (FR23). Every action that writes data depends on an identified user. The Student actor holds the core peer-to-peer functions: creating, drafting and publishing slide notes (UC05 to UC08), browsing the ranked feed (UC09), engaging with notes through likes, comments, reports and bookmarks (UC10 to UC13), searching (UC14), and the messaging functions (UC15 to UC18). The Lecturer actor is drawn as a specialisation of the Student actor, which reflects the deliverables in Section 1.6.4, where lecturers perform every student function and additionally hold the Super Like action (UC19) that marks a note as verified. Representing this through generalisation, rather than duplicating every student association, keeps the diagram readable and states the design rule directly: lecturer rights are a superset of student rights.
 
-	The Administrator actor is placed on the opposite side of the system boundary because its use cases concern moderation rather than content. Administrators review reported content (UC20), suspend, restrict or delete accounts (UC21), and approve lecturer registrations (UC22). The last of these was added during design and is not listed in the Investigation Report; without it, any user could select the lecturer role at registration and verify their own notes, which would undermine the lecturer validation component that carries the joint-highest weight in the ranking formula (Section 2.3.4.4). Administrators also share the Search Content (UC14) and Log Out (UC03) use cases, the former supporting moderation searches by username or hashtag as specified in Section 1.6.4.
+	The Administrator actor is placed on the opposite side of the system boundary because its use cases concern moderation rather than content. Administrators review reported content (UC20), suspend, restrict or delete accounts (UC21), and approve lecturer registrations (UC22). The last of these was added during design and is not listed in the Investigation Report; without it, any user could select the lecturer role at registration and verify their own notes, which would undermine the lecturer validation component that carries the joint-highest weight in the ranking formula (Section 2.3.4.4). Administrators also share the Search Content (UC14) and Log Out (UC03) use cases. An administrator searches in the same way as any other user and sees the same results; moderation actions on an account are taken in the administration console (UC21), not from search results.
 
 	Four relationships refine the base use cases. Assign Module and Hashtags is an included use case of Create Slide Note because hashtags are mandatory at creation; the relevance component of the ranking formula divides by the number of hashtags on a post, so a note without hashtags cannot be scored. Save Draft, Reply to Comment, Filter by Lecturer or Date Range, and Send Message Request are modelled as extensions because each occurs only under a condition: the author chooses not to publish yet, the user responds to an existing comment, the user narrows a result set, or the recipient of a post-anchored message is not yet a friend (a user who follows the sender and is followed back). The last extension implements FR6, which requires approval before a non-friend can deliver a message.
 
-	Use cases UC24 to UC32 cover requirements built after the Interim Report or missing from the first version of the diagram: following users (UC24, FR20), blocking (UC25, FR25), sharing and collaboration (UC26, FR22), notifications (UC27, FR24), adding media to a slide (UC28, FR26 and FR27), background audio (UC29, FR17), drafting and improving text with the AI assistant (UC30 and UC31, FR28 to FR30) and maintaining the academic catalogue (UC32, FR31). UC28 to UC31 extend Create Slide Note because each is optional while authoring. Annotation (UC23, FR18) and filtering by academic term within search (UC14, FR15) are built, and every use case has an activity diagram and a sequence diagram in Sections 4.2.4 and 4.2.5.
+	Use cases UC24 to UC32 cover requirements built after the Interim Report or missing from the first version of the diagram: following users (UC24, FR20), blocking (UC25, FR25), sharing and collaboration (UC26, FR22), notifications (UC27, FR24), adding media to a slide (UC28, FR26 and FR27), background audio (UC29, FR17), drafting and improving text with the AI assistant (UC30 and UC31, FR28 to FR30) and maintaining the academic catalogue (UC32, FR31; terms are managed through the admin API only, because the application has a screen for modules but none for terms). UC28 to UC31 extend Create Slide Note because each is optional while authoring. Annotation (UC23, FR18) and filtering by academic term within search (UC14, FR15) are built, and every use case has an activity diagram and a sequence diagram in Sections 4.2.4 and 4.2.5.
 
 ## 4.2.2 Use Case Specifications
 
-	The following tables specify use cases UC01 to UC23 in the order shown in Figure 4.1. Each table states the actors, the conditions that must hold before and after execution, the standard process, alternative processes that still reach the postcondition, and exception flows that terminate or redirect the use case. The functional requirement implemented by each use case is listed so that the specifications can be traced back to Table 14 of the Investigation Report.
+	The following tables specify use cases UC01 to UC32 in the order shown in Figure 4.1. Each table states the actors, the conditions that must hold before and after execution, the standard process, alternative processes that still reach the postcondition, and exception flows that terminate or redirect the use case. The functional requirement implemented by each use case is listed so that the specifications can be traced back to Table 14 of the Investigation Report.
 
 *Table 4.1: UC01 Register Account use case specification*
 
@@ -75,14 +75,14 @@
 | **Component** | **Description** |
 | --- | --- |
 | Use case | UC04_Manage Profile |
-| Description | Allows a user to view and update their display name, programme, short biography and profile picture. The profile page also lists the user's published notes. |
+| Description | Allows a user to view and update their display name, programme and short biography. The profile page also lists the user's published notes. |
 | Actors | Student, Lecturer |
 | Requirements | FR4 (programme name is a search key) |
 | Preconditions | The user is logged in. |
 | Postconditions | Updated profile details are stored and shown on the user's notes and profile page. |
 | Standard Process | 1. User opens their profile page. <br> 2. System displays profile details and the user's notes. <br> 3. User selects "Edit Profile". <br> 4. User edits the fields and saves. <br> 5. System validates and stores the changes. <br> 6. System displays the updated profile. |
-| Alternative Process | **Step 1a: User views another user's profile** <br> 1a.1 System displays that user's public details and only the notes the viewer is allowed to see (public, or contacts-only if the two users are friends, meaning they follow each other). <br> 1a.2 Use case ends without editing. |
-| Exception Flow | **Step 5a: Invalid input** <br> 5a.1 System rejects an empty display name or an image larger than 2 MB and returns to step 4. |
+| Alternative Process | **Step 1a: User views another user's profile** <br> 1a.1 System displays that user's public details and only the notes the viewer is allowed to see (public, or friends-only if the two users are friends, meaning they follow each other). <br> 1a.2 Use case ends without editing. <br> **Step 1b: The viewer has blocked the profile's owner** <br> 1b.1 System displays only the name and an Unblock action (UC25). |
+| Exception Flow | **Step 5a: Invalid input** <br> 5a.1 System rejects an empty display name or one longer than 50 characters, a biography longer than 300 characters, or a programme that is not in the programme list, and returns to step 4. <br> **Step 5b: Account restricted or session expired** <br> 5b.1 System refuses the update, because a restricted account may read but not edit and an expired session is rejected as unauthorised, and keeps the form open. |
 
 *Table 4.5: UC05 Create Slide Note use case specification*
 
@@ -93,10 +93,10 @@
 | Actors | Student, Lecturer |
 | Requirements | FR8, FR9; includes Assign Module and Hashtags |
 | Preconditions | The user is logged in. |
-| Postconditions | A note with at least one slide, one module and at least one hashtag exists, either as a draft (UC06) or published (UC07). |
-| Standard Process | 1. User selects "Create Note". <br> 2. System opens the slide editor with one blank slide and a template picker. <br> 3. User enters a title, chooses a template, and writes slide content using the formatting toolbar (heading, bold, italic, list, code block). <br> 4. User adds, reorders or removes slides as needed. <br> 5. User selects the module the note belongs to. <br> 6. User enters one to five hashtags. <br> 7. User proceeds to UC07_Publish Note. |
-| Alternative Process | **Step 7a: User saves instead of publishing** <br> 7a.1 User proceeds to UC06_Save Draft. |
-| Exception Flow | **Step 7b: Required content missing** <br> 7b.1 System lists what is missing (title, slide content, module or hashtag) and returns to the editor. <br> **Step 6a: Hashtag invalid** <br> 6a.1 System rejects hashtags with spaces or symbols other than letters, digits and underscore, or more than five hashtags, and returns to step 6. |
+| Postconditions | A draft note exists with the title, slides, module and hashtags entered so far (UC06). Completeness is checked only when the note is published (UC07). |
+| Standard Process | 1. User selects "Create Note". <br> 2. System opens the slide editor with one blank slide and the theme and aspect ratio pickers. <br> 3. User enters a title, chooses a theme, and writes slide content with the editor tools. <br> 4. User adds, reorders or removes slides as needed. <br> 5. User selects the module the note belongs to (optional until publishing). <br> 6. User enters up to five hashtags (optional until publishing). <br> 7. System autosaves the note as a draft two seconds after the last change. <br> 8. User proceeds to UC07_Publish Note when the note is complete. |
+| Alternative Process | **Step 8a: User saves instead of publishing** <br> 8a.1 User proceeds to UC06_Save Draft. |
+| Exception Flow | **Step 7a: Autosave refused** <br> 7a.1 System refuses a save whose fields, module, media or music track are invalid, shows "Not saved" with the errors and keeps the editor content. <br> **Step 6a: Hashtag invalid** <br> 6a.1 System rejects hashtags with spaces or symbols other than letters, digits and underscore, or more than five hashtags, and returns to step 6. |
 
 *Table 4.6: UC06 Save Draft use case specification*
 
@@ -106,24 +106,24 @@
 | Description | Allows an author to keep an unfinished note privately and resume editing later. A draft is visible only to its author and is excluded from the feed and search. |
 | Actors | Student, Lecturer |
 | Requirements | FR10 (private draft option) |
-| Preconditions | The user is editing a note in UC05 or UC08. |
+| Preconditions | The user is editing a note in UC05, or has reopened a draft from the Drafts list. |
 | Postconditions | The note is stored with status "draft" and appears in the author's Drafts list. |
-| Standard Process | 1. User selects "Save Draft" in the editor. <br> 2. System stores the title, slides, module and hashtags entered so far. <br> 3. System confirms the save and shows the time saved. <br> 4. User later opens the Drafts list and selects the draft. <br> 5. System reopens the draft in the editor. |
+| Standard Process | 1. User selects "Save Draft" in the editor, or the editor saves automatically two seconds after the last change. <br> 2. System stores the title, slides, module and hashtags entered so far. <br> 3. System confirms the save by showing "Saved". <br> 4. User later opens the Drafts list and selects the draft. <br> 5. System reopens the draft in the editor. |
 | Alternative Process | **Step 2a: Draft is incomplete** <br> 2a.1 System saves the draft even when module or hashtags are missing; completeness is checked only at publishing. |
-| Exception Flow | **Step 2b: Save fails (connection lost)** <br> 2b.1 System displays "Draft not saved" and keeps the editor content so the user can retry. |
+| Exception Flow | **Step 2b: Save fails (connection lost)** <br> 2b.1 System displays "Not saved" and keeps the editor content so the user can retry. |
 
 *Table 4.7: UC07 Publish Note use case specification*
 
 | **Component** | **Description** |
 | --- | --- |
 | Use case | UC07_Publish Note |
-| Description | Allows an author to publish a completed note with a chosen visibility. Public notes enter every viewer's ranked feed; contacts-only notes are visible to the author's friends (users who follow each other). |
+| Description | Allows an author to publish a completed note with a chosen visibility. Public notes enter every viewer's ranked feed; friends-only notes are visible to the author's friends (users who follow each other). |
 | Actors | Student, Lecturer |
 | Requirements | FR10, FR9; FR2 (lecturer badge on lecturer-authored notes) |
 | Preconditions | The note has a title, at least one non-empty slide, a module and at least one hashtag. |
 | Postconditions | The note is stored with status "published", a visibility value and a publication time, and becomes eligible for the feed and search. |
-| Standard Process | 1. User selects "Publish". <br> 2. System displays three visibility options of equal size: Public, Contacts only, Keep as private draft. <br> 3. User selects Public. <br> 4. System validates completeness. <br> 5. System stores the note as published and records the publication time. <br> 6. System opens the published note. |
-| Alternative Process | **Step 3a: User selects Contacts only** <br> 3a.1 System publishes the note visible only to the author's friends. <br> **Step 3b: User selects Keep as private draft** <br> 3b.1 System performs UC06_Save Draft instead. <br> **Step 6a: Author is an approved lecturer** <br> 6a.1 System shows the lecturer checkmark badge on the author's picture in the note. |
+| Standard Process | 1. User selects "Publish". <br> 2. System displays three visibility options of equal size: Public, Friends only, Keep as private draft. <br> 3. User selects Public. <br> 4. System validates completeness. <br> 5. System stores the note as published and records the publication time. <br> 6. System opens the published note. |
+| Alternative Process | **Step 3a: User selects Friends only** <br> 3a.1 System publishes the note visible only to the author's friends. <br> **Step 3b: User selects Keep as private draft** <br> 3b.1 System performs UC06_Save Draft instead. <br> **Step 6a: Author is an approved lecturer** <br> 6a.1 System shows the lecturer checkmark badge on the author's picture in the note. |
 | Exception Flow | **Step 4a: Note incomplete** <br> 4a.1 System lists the missing elements and returns to the editor. |
 
 *Table 4.8: UC08 Edit or Delete Own Note use case specification*
@@ -131,14 +131,14 @@
 | **Component** | **Description** |
 | --- | --- |
 | Use case | UC08_Edit or Delete Own Note |
-| Description | Allows an author to revise or remove a note they created. |
+| Description | Allows an author to revise a published note, or to remove a draft they created. |
 | Actors | Student, Lecturer |
 | Requirements | FR8 |
-| Preconditions | The user is logged in and is the author of the note. |
-| Postconditions | The note is updated, or it is soft-deleted and no longer shown anywhere except moderation records. |
+| Preconditions | The user is logged in and is the author of the note. An edit co-author (UC26) can also update the note but cannot delete it. |
+| Postconditions | The note is updated, or the draft is soft-deleted and no longer shown anywhere except moderation records. |
 | Standard Process | 1. Author opens the note and selects "Edit". <br> 2. System opens the note in the editor with existing slides, module and hashtags. <br> 3. Author makes changes and selects "Save". <br> 4. System validates and stores the changes and records the edit time. <br> 5. System displays the updated note. |
-| Alternative Process | **Step 1a: Author deletes the note** <br> 1a.1 Author selects "Delete". <br> 1a.2 System asks for confirmation. <br> 1a.3 Author confirms. <br> 1a.4 System marks the note as deleted and removes it from feed, search and bookmarks. |
-| Exception Flow | **Step 1b: User is not the author** <br> 1b.1 The Edit and Delete actions are not shown; a direct request is rejected by the server as forbidden. <br> **Step 4a: Edited note incomplete** <br> 4a.1 System lists the missing elements and returns to step 3. |
+| Alternative Process | **Step 1a: Author deletes a draft** <br> 1a.1 Author selects "Delete" on a draft in the Drafts list. <br> 1a.2 System asks for confirmation. <br> 1a.3 Author confirms. <br> 1a.4 System marks the draft as deleted and removes it from the Drafts list. |
+| Exception Flow | **Step 1b: User is not the author** <br> 1b.1 The Edit and Delete actions are not shown; a direct request is rejected by the server as forbidden. <br> **Step 4a: Edited note incomplete** <br> 4a.1 System lists the missing elements and returns to step 3. <br> **Step 4b: Co-author saves after the owner changed visibility or module** <br> 4b.1 System refuses the save with a message to reload and returns to step 3. |
 
 *Table 4.9: UC09 Browse Ranked Feed use case specification*
 
@@ -166,7 +166,7 @@
 | Postconditions | A like is recorded once per user per note, or removed on unlike, and the like count is updated. |
 | Standard Process | 1. User selects the Like icon on a note. <br> 2. System records the like and a like interaction. <br> 3. System updates the like count and fills the icon. |
 | Alternative Process | **Step 1a: Note already liked** <br> 1a.1 Selecting the icon again removes the like and decrements the count. |
-| Exception Flow | **Step 2a: Note deleted meanwhile** <br> 2a.1 System displays "This note is no longer available". |
+| Exception Flow | **Step 2a: Note deleted meanwhile** <br> 2a.1 System refuses with "Note not found" and leaves the like count unchanged. |
 
 *Table 4.11: UC11 Comment on Note use case specification*
 
@@ -179,8 +179,8 @@
 | Preconditions | The user is logged in and can see the note. |
 | Postconditions | The comment is stored, the note's comment count increases, and a comment interaction is recorded. |
 | Standard Process | 1. User opens the comment panel of a note. <br> 2. System displays comments with lecturer comments pinned first. <br> 3. User types a comment (1 to 1,000 characters) and optionally selects a slide number. <br> 4. User submits. <br> 5. System stores the comment and displays it in its ordered position. |
-| Alternative Process | **Step 3a: Reply to Comment** <br> 3a.1 User selects "Reply" under an existing top-level comment. <br> 3a.2 System stores the reply one level beneath that comment. <br> **Step 5a: Commenter is an approved lecturer** <br> 5a.1 System places the comment in the pinned lecturer section with the lecturer badge. |
-| Exception Flow | **Step 4a: Empty or over-length comment** <br> 4a.1 System disables submission and shows the character limit. |
+| Alternative Process | **Step 3a: Reply to Comment** <br> 3a.1 User selects "Reply" under an existing top-level comment. <br> 3a.2 System stores the reply one level beneath that comment. <br> **Step 5a: Commenter is an approved lecturer** <br> 5a.1 System places the comment in the pinned lecturer section with the lecturer badge. <br> **Step 3b: Mention a person** <br> 3b.1 User types "@" and picks a person from the list offered: a friend, the note's author or a member of the comment thread. <br> 3b.2 After storing the comment, System notifies each mentioned person who is allowed to be notified and can see the note, up to ten per comment. <br> **Step 5b: Commenter deletes own comment** <br> 5b.1 The writer selects "Delete" on the comment and System removes it from the panel and the comment count. <br> **Step 5c: User likes a comment** <br> 5c.1 User selects the like icon on a comment; selecting it again removes the like. |
+| Exception Flow | **Step 4a: Empty or over-length comment** <br> 4a.1 System disables submission and shows the character limit. <br> **Step 4b: Invalid slide number or parent** <br> 4b.1 System refuses a slide number beyond the last slide, a parent comment from another note or a reply to a reply (replies are limited to one level) and shows the message. |
 
 *Table 4.12: UC12 Report Note use case specification*
 
@@ -216,13 +216,13 @@
 | --- | --- |
 | Use case | UC14_Search Content |
 | Description | Allows a user to find notes by module code or name, hashtag, keyword in title or slide text, or programme name, and to find users by name. Results are returned within 3 seconds. |
-| Actors | Student, Lecturer, Administrator |
+| Actors | Guest, Student, Lecturer, Administrator |
 | Requirements | FR4, FR5, FR12, NFR1; FR15 (extension Filter by Lecturer or Date Range) |
-| Preconditions | The user is logged in. |
-| Postconditions | Matching notes and users visible to the searcher are displayed. |
-| Standard Process | 1. User enters a query in the search bar. <br> 2. System detects the query type: a leading "#" searches hashtags, a value matching a module code searches modules, and other text searches titles, slide text, module names, programme names and user names. <br> 3. System runs an indexed query restricted to notes the user may see. <br> 4. System returns results in two tabs, Notes and People, with notes ordered by relevance then score. <br> 5. User selects a result to open it. |
-| Alternative Process | **Step 4a: Filter by Lecturer or Date Range** <br> 4a.1 User enables "Lecturer content only" and/or selects a published date range. <br> 4a.2 System re-runs the query with the filters applied. <br> **Step 5a: Searcher is an administrator** <br> 5a.1 Results include moderation actions (open reports, suspend user). |
-| Exception Flow | **Step 1a: Empty query** <br> 1a.1 Search is not submitted. <br> **Step 4b: No results** <br> 4b.1 System displays "No results" with the active filters so the user can remove them. |
+| Preconditions | None. A guest can search the notes that are public. |
+| Postconditions | Matching notes, people, hashtags and modules visible to the searcher are displayed. |
+| Standard Process | 1. User enters a query in the search bar. <br> 2. User chooses a tab: Top, Notes, People, Hashtags or Modules. <br> 3. System runs an indexed query restricted to notes the user may see. On the People, Hashtags and Modules tabs a leading "#" or "@" in the query is ignored. <br> 4. System returns the first page of results; notes are ordered by text relevance, engagement and lecturer validation, and the Top tab adds up to three people, hashtags and modules. <br> 5. User selects a result to open it, or loads the next page. |
+| Alternative Process | **Step 4a: Filter by Lecturer or Date Range** <br> 4a.1 User chooses lecturer content, an academic term or a published date range (a term and a date range cannot be combined), or a module (signed-in users only). <br> 4a.2 System re-runs the query with the filters applied. |
+| Exception Flow | **Step 1a: Empty query** <br> 1a.1 Search is not submitted. <br> **Step 3a: Request limit reached** <br> 3a.1 System refuses the request and the user retries after a short wait. <br> **Step 4b: No results** <br> 4b.1 System displays "No results" with the active filters so the user can remove them. |
 
 *Table 4.15: UC15 Send Post-Anchored Message use case specification*
 
@@ -276,9 +276,9 @@
 | Requirements | FR13 |
 | Preconditions | The user is logged in and has at least two friends. |
 | Postconditions | A named group conversation exists with the selected members, who can exchange messages as in UC17. |
-| Standard Process | 1. User selects "New Group". <br> 2. System displays a name field and the user's friends. <br> 3. User enters a group name and selects two or more friends. <br> 4. User selects "Create". <br> 5. System creates the group with the user as owner and notifies members. |
-| Alternative Process | **Step 1a: Owner manages an existing group** <br> 1a.1 Owner renames the group, adds friends or removes members. <br> **Step 1b: Member leaves** <br> 1b.1 Member selects "Leave group" and no longer receives its messages. |
-| Exception Flow | **Step 4a: Name empty or fewer than two members** <br> 4a.1 System disables "Create" and states the requirement. |
+| Standard Process | 1. User selects "New Group". <br> 2. System displays a name field and the user's friends. <br> 3. User enters a group name and selects two or more friends. <br> 4. User selects "Create". <br> 5. System creates the group with the user as owner and updates the open chats of its members. |
+| Alternative Process | **Step 1a: Group is managed** <br> 1a.1 The owner renames the group or removes members. <br> 1a.2 Any member can add one of their own friends. <br> **Step 1b: Member leaves** <br> 1b.1 Member selects "Leave group" and no longer receives its messages. <br> 1b.2 If the owner leaves, the member who joined earliest of those remaining becomes the owner; if nobody remains, the group is deleted. |
+| Exception Flow | **Step 4a: Name empty or fewer than two members** <br> 4a.1 System disables "Create" and states the requirement. <br> **Step 4b: A member cannot be added** <br> 4b.1 System refuses a person who is not a friend of the adder, a person blocked with any member, or a member who would take the group above 30 members, and shows the reason. |
 
 *Table 4.19: UC19 Super Like (Verify) Note use case specification*
 
@@ -290,9 +290,9 @@
 | Requirements | FR1, FR2, FR3 |
 | Preconditions | The user is an approved lecturer and can see the published note. |
 | Postconditions | A verification record links the lecturer and the note, the verified frame and verifier name are displayed, and the note's ranking score is recomputed with V = 1.0. |
-| Standard Process | 1. Lecturer opens a note and reviews its slides. <br> 2. Lecturer selects "Super Like". <br> 3. System asks for confirmation and an optional short review remark. <br> 4. Lecturer confirms. <br> 5. System verifies the lecturer's role and approval status on the server. <br> 6. System stores the verification and shows the verified frame with "Verified by [lecturer]". |
-| Alternative Process | **Step 2a: Lecturer withdraws a verification** <br> 2a.1 Lecturer selects "Remove Super Like" on a note they verified. <br> 2a.2 System deletes the verification; V returns to 0.0, or 0.5 if the author is a lecturer, unless another lecturer has also verified it. |
-| Exception Flow | **Step 5a: User is not an approved lecturer** <br> 5a.1 The action is hidden in the interface; a direct request is rejected by the server as forbidden. <br> **Step 5b: Lecturer is verifying their own note** <br> 5b.1 System rejects the request, since authorship already carries V = 0.5. |
+| Standard Process | 1. Lecturer opens a note and reviews its slides. <br> 2. Lecturer selects "Super Like". <br> 3. System asks for confirmation and an optional short review remark of up to 300 characters. <br> 4. Lecturer confirms. <br> 5. System verifies the lecturer's role and approval status on the server. <br> 6. System stores the verification and shows the verified frame with "Verified by [lecturer]". |
+| Alternative Process | **Step 2a: Lecturer withdraws a verification** <br> 2a.1 Lecturer selects "Remove Super Like" on a note they verified. <br> 2a.2 System deletes the verification; V returns to 0.0, or 0.5 if the author is a lecturer, unless another lecturer has also verified it. <br> **Step 2b: Note edited since verification** <br> 2b.1 A Super Like older than the last edit of the note's title, aspect or slides stops counting, and System notifies the lecturer. <br> 2b.2 If the lecturer confirms again, System refreshes the existing verification instead of adding a second one. |
+| Exception Flow | **Step 5a: User is not an approved lecturer** <br> 5a.1 The action is hidden in the interface; a direct request is rejected by the server as forbidden. <br> **Step 5b: Lecturer is verifying their own note** <br> 5b.1 System rejects the request, since authorship already carries V = 0.5. <br> **Step 5c: Remark too long** <br> 5c.1 System rejects a remark over 300 characters and shows the message. |
 
 *Table 4.20: UC20 Review Reported Content use case specification*
 
@@ -305,8 +305,8 @@
 | Preconditions | The administrator is logged in to the administration console. |
 | Postconditions | The report is resolved with an outcome and the resolving administrator recorded; a hidden note no longer appears to users. |
 | Standard Process | 1. Administrator opens "Reports". <br> 2. System lists open reports, oldest first, grouped by note with report counts. <br> 3. Administrator opens a report and views the note, reason and details. <br> 4. Administrator selects "Hide note" and enters a resolution remark. <br> 5. System hides the note, resolves every open report on it and notifies the author. |
-| Alternative Process | **Step 4a: Report unfounded** <br> 4a.1 Administrator selects "Dismiss"; the report is resolved and the note stays visible. <br> **Step 4b: Serious or repeated violation** <br> 4b.1 Administrator hides the note and proceeds to UC21 to restrict or suspend the author. |
-| Exception Flow | **Step 4c: Remark missing** <br> 4c.1 System requires a remark before resolving. |
+| Alternative Process | **Step 4a: Report unfounded** <br> 4a.1 Administrator selects "Dismiss"; the report is resolved and the note stays visible. <br> **Step 4b: Serious or repeated violation** <br> 4b.1 Administrator hides the note and proceeds to UC21 to restrict or suspend the author. <br> **Step 4d: Report is on an annotation** <br> 4d.1 Administrator opens the report on the annotation (UC23) and selects "Dismiss" or "Hide annotation" with a remark. <br> 4d.2 System resolves the reports on that annotation only; the note stays visible. |
+| Exception Flow | **Step 4c: Remark missing** <br> 4c.1 System requires a remark of up to 300 characters before resolving. <br> **Step 5a: Reports already resolved** <br> 5a.1 System refuses with a message that no open reports remain. |
 
 *Table 4.21: UC21 Manage User Accounts use case specification*
 
@@ -334,7 +334,7 @@
 | Postconditions | The account role becomes lecturer with status active, or the application is rejected and the account remains a student account. |
 | Standard Process | 1. Administrator opens "Lecturer Applications". <br> 2. System lists pending accounts with name, email and staff ID. <br> 3. Administrator checks the details against the staff directory. <br> 4. Administrator selects "Approve". <br> 5. System sets the role to lecturer and notifies the user. |
 | Alternative Process | **Step 4a: Reject** <br> 4a.1 Administrator selects "Reject" with a reason. <br> 4a.2 System keeps the account as a student account and notifies the user. |
-| Exception Flow | None. |
+| Exception Flow | **Step 4b: Reason missing or too long** <br> 4b.1 System requires a reason of up to 300 characters to reject, refuses a longer one and keeps the application pending. <br> **Step 4c: Application no longer pending** <br> 4c.1 System refuses with "No pending lecturer application" when the application was already decided or the account is not active. |
 
 *Table 4.23: UC23 Annotate Note use case specification*
 
@@ -346,9 +346,135 @@
 | Requirements | FR18 |
 | Preconditions | The user is logged in and can see the published note, and its author has not turned annotations off. |
 | Postconditions | The annotation is stored with its slide, text element, quote and offset, is listed for everyone who can see the note, and the note's author is notified. |
-| Standard Process | 1. User selects text in a text box on a slide. <br> 2. System offers "Annotate". <br> 3. User types the annotation (1 to 500 characters). <br> 4. User submits. <br> 5. System stores the annotation, highlights the text and lists it in the side panel. |
-| Alternative Process | **Step 1a: Author or annotator removes an annotation** <br> 1a.1 The annotation's writer or the note's author selects "Delete"; the annotation is removed from the list. <br> **Step 1b: Author turns annotations off** <br> 1b.1 System hides all annotations and refuses new ones until the author turns them on again. <br> **Step 1c: Report** <br> 1c.1 A user reports an annotation; it joins the administrator queue (UC20), where an administrator can hide it. |
+| Standard Process | 1. User selects text in a text box on a slide. <br> 2. System offers "Annotate". <br> 3. User types the annotation (1 to 500 characters); the selected text can be at most 300 characters. <br> 4. User submits. <br> 5. System stores the annotation, highlights the text and lists it in the side panel. |
+| Alternative Process | **Step 1a: Annotator or note's author removes an annotation** <br> 1a.1 The annotation's writer or the note's author selects "Delete"; the annotation is removed from the list. <br> **Step 1b: Author turns annotations off** <br> 1b.1 System hides all annotations and refuses new ones until the author turns them on again. <br> **Step 1c: Report** <br> 1c.1 A user reports an annotation; it joins the administrator queue (UC20), where an administrator can hide it. |
 | Exception Flow | **Step 4a: Empty or over-length annotation, or no text selected** <br> 4a.1 System disables submission and shows the limit. <br> **Step 4b: Annotations are off or the text no longer exists** <br> 4b.1 System refuses with a message and stores nothing. |
+
+*Table 4.24: UC24 Follow User use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC24_Follow User |
+| Description | Allows a user to follow or unfollow another user from that user's profile. Two users who follow each other are friends, which is what allows them to message directly and to join each other's group chats. |
+| Actors | Student, Lecturer |
+| Requirements | FR20 |
+| Preconditions | The user is logged in with an active account and is viewing the profile of another user who is visible to them. |
+| Postconditions | A follow is stored or removed, the follower and following counts and the friend status are updated, and a new follow notifies the user who was followed. |
+| Standard Process | 1. User opens another user's profile. <br> 2. User selects "Follow". <br> 3. System checks that the account is active, that the target is not the user, and that the target is visible and not blocked. <br> 4. System stores the follow once per pair and notifies the target. <br> 5. System returns the counts, the follow flags and the friend status, and the profile shows the new follow state. |
+| Alternative Process | **Step 2a: User already follows the profile** <br> 2a.1 Selecting the button again removes the follow and the profile shows the new state. A restricted account may still unfollow. <br> **Step 4a: Follow already exists** <br> 4a.1 System keeps the existing follow, sends no second notification and returns the current state. |
+| Exception Flow | **Step 3a: Restricted account or own profile** <br> 3a.1 System refuses the request and shows the error. <br> **Step 3b: Target hidden or blocked** <br> 3b.1 System answers "User not found" and shows the error. |
+
+*Table 4.25: UC25 Block User use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC25_Block User |
+| Description | Allows a user to block another user, which removes the follow relationship between them, and to lift the block later. A blocked profile shows only a name and an Unblock action. |
+| Actors | Student, Lecturer |
+| Requirements | FR25 |
+| Preconditions | The user is logged in and is viewing the profile of another user. A restricted account may also block. |
+| Postconditions | A block is stored, or removed on unblock. Follows in both directions, the follow notifications, pending collaboration requests and edit locks between the two users are removed. Unblocking does not restore them. |
+| Standard Process | 1. User opens the profile and selects "Block". <br> 2. User confirms. <br> 3. System locks both user rows and stores the block. <br> 4. System removes the follows in both directions and the related follow notifications, deletes pending collaboration requests between the two users and clears their edit locks. <br> 5. System shows the blocked view of the profile. |
+| Alternative Process | **Step 1a: User unblocks** <br> 1a.1 User selects "Unblock" on the profile, or in the list of blocked accounts under Edit profile. <br> 1a.2 System removes the block and the screen no longer shows it. <br> **Step 3a: User is already blocked** <br> 3a.1 System keeps the block and answers success without repeating the removals. |
+| Exception Flow | **Step 3b: Target is the user** <br> 3b.1 System refuses the request and shows the error. <br> **Step 3c: Target missing or an administrator** <br> 3c.1 System refuses with "not found" or "forbidden" and shows the error. |
+
+*Table 4.26: UC26 Share and Collaborate use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC26_Share and Collaborate |
+| Description | Allows the owner of a note to give other users access by invitation, by a view or edit link, or by approving an access request. A user with the edit role changes the note one person at a time. |
+| Actors | Student, Lecturer |
+| Requirements | FR22 |
+| Preconditions | The user is logged in with an active account. The owner invites, shares and approves; any other user can open a link or ask for access. |
+| Postconditions | A collaborator with the view or edit role is stored, or a request is decided. A user with the edit role can open the note in the editor, and the edit lock held by one editor expires on its own unless renewed. |
+| Standard Process | 1. Owner opens the share dialog of a note. <br> 2. Owner searches a name and picks the view or edit role. <br> 3. System stores the collaborator. <br> 4. The collaborator opens the note and, with the edit role, opens it in the editor. <br> 5. System grants a soft edit lock to one editor at a time. <br> 6. Editor changes the slides and saves. <br> 7. System replaces the content if the note has not changed since it was loaded, and credits the co-author. |
+| Alternative Process | **Step 2a: Owner shares a link** <br> 2a.1 Owner creates a view or edit link. <br> 2a.2 System revokes the earlier link, stores only a hash of the new token and returns the address. <br> 2a.3 A view link shows the note read only. An edit link asks a guest to log in; a signed-in user then selects "Join as editor", which adds the user with the edit role in a separate request. <br> **Step 2b: Another user asks for access** <br> 2b.1 User selects "Ask to collaborate" and System stores the request and notifies the owner. <br> 2b.2 Owner approves with a role or declines, and System adds the collaborator if approved and notifies the requester. |
+| Exception Flow | **Step 3a: User cannot be added** <br> 3a.1 System answers "not found" and the owner sees the message. <br> **Step 4a: Link invalid, revoked or blocked** <br> 4a.1 System answers "not found" and the page states that the link does not work. <br> **Step 5a: Another editor holds the lock** <br> 5a.1 System refuses with the name of the holder, and the editor stays read only and retries. <br> **Step 7a: Note changed since it was loaded** <br> 7a.1 System refuses the save with a conflict message and the editor offers to reload. |
+
+*Table 4.27: UC27 View Notifications use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC27_View Notifications |
+| Description | Allows a user to read notifications about activity that concerns them, to receive new ones while connected, and to mark them as read. |
+| Actors | Student, Lecturer |
+| Requirements | FR24 |
+| Preconditions | The user is logged in. |
+| Postconditions | The list is displayed, notifications that were opened or marked have a read time, and the unread badge shows the same count in every open tab. |
+| Standard Process | 1. System reads the unread count and shows it on the badge. <br> 2. User opens Notifications and optionally picks a type filter. <br> 3. System returns one page of notifications, leaving out those from blocked or suspended accounts, and the client groups the rows by day. <br> 4. User opens an unread row or selects "Mark all read". <br> 5. System marks the notifications as read and pushes the new count to every open tab. <br> 6. Client updates the badge and opens the target page if the row has one. |
+| Alternative Process | **Step 3a: New notification arrives while connected** <br> 3a.1 System pushes the notification with the new unread count. <br> 3a.2 Client adds the row and updates the badge. |
+| Exception Flow | **Step 3b: Invalid type filter** <br> 3b.1 System refuses the request and the list is not changed. <br> **Step 5a: Mark as read fails** <br> 5a.1 The request is refused for invalid ids or an expired session, the client ignores the failure and the badge keeps its earlier value. |
+
+*Table 4.28: UC28 Add Media to Slide use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC28_Add Media to Slide |
+| Description | Allows an author to add an image, a short video or an Unsplash photo to a slide while composing a note. It extends Create Slide Note (UC05). |
+| Actors | Student, Lecturer |
+| Requirements | FR26, FR27 |
+| Preconditions | The user is logged in with an active account and is editing a note. |
+| Postconditions | The asset is stored for the user and placed on the slide. An image is re-encoded to WebP, a video is converted to MP4 with a poster image, and an Unsplash photo carries the photographer's credit. |
+| Standard Process | 1. User chooses an image file. <br> 2. System checks the session, the upload settings, the rate limit, the size, the type and the storage. <br> 3. System re-encodes the image to WebP and stores it within the user's quota. <br> 4. System returns the asset and the editor places the image on the slide. |
+| Alternative Process | **Step 1a: User chooses a video file** <br> 1a.1 System checks the file with ffprobe, stores the original, queues a processing job and replies at once. <br> 1a.2 Editor places the video as "processing" and checks its status every 4 seconds. <br> 1a.3 A background worker runs ffmpeg to make the MP4 and the poster and marks the asset ready or failed. <br> **Step 1b: User searches a stock photo** <br> 1b.1 User searches Unsplash; the request goes through the NotaLah server, which keeps the access key. <br> 1b.2 User picks a photo, the editor places it with the credit, and System reports the download to Unsplash. |
+| Exception Flow | **Step 2a: Upload refused** <br> 2a.1 System refuses an upload with no session, uploads switched off, a limit reached, a file too large or of the wrong type, or no storage left, and the editor shows the reason. <br> **Step 1c: Video fails a check or processing** <br> 1c.1 System marks the video failed and the editor shows it as failed. <br> **Step 1d: Unsplash unavailable** <br> 1d.1 System refuses when the user is signed out, Unsplash is not configured, the rate limit is reached or the service is down, and the editor shows the reason. |
+
+*Table 4.29: UC29 Add Background Audio use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC29_Add Background Audio |
+| Description | Allows an author to search Jamendo for a track, preview it and attach it to a note as background audio. It extends Create Slide Note (UC05). |
+| Actors | Student, Lecturer |
+| Requirements | FR17 |
+| Preconditions | The user is logged in and is editing a note whose slides contain no video. |
+| Postconditions | The note stores the track, its volume and the title, credit and licence details that the server took from Jamendo. |
+| Standard Process | 1. User opens the Music panel. <br> 2. User searches for a track and may limit the search to instrumental tracks. <br> 3. System checks the session, the per-minute and daily limits and the monthly cap, and returns the results through the server. <br> 4. User previews a track, chooses "Use" and sets the volume. <br> 5. User saves the note. <br> 6. System looks the track up again, from a recent search kept in server memory or otherwise from Jamendo, and stores it with the note. |
+| Alternative Process | **Step 1a: Deck contains a video** <br> 1a.1 The panel is disabled and states the reason. <br> **Step 6a: Jamendo unavailable at save** <br> 6a.1 System saves the note without new track details, so no editing work is lost. |
+| Exception Flow | **Step 3a: Signed out, query invalid or a limit reached** <br> 3a.1 System refuses the search and the panel shows the error. <br> **Step 3b: Search not configured, cap spent or Jamendo failing** <br> 3b.1 System answers that the service is unavailable and the panel shows the error. <br> **Step 6b: New track unknown to Jamendo** <br> 6b.1 System refuses the save with "Unknown music track". |
+
+*Table 4.30: UC30 Draft Deck with AI use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC30_Draft Deck with AI |
+| Description | Allows an author to turn pasted or imported text into an editable draft of slides with the AI assistant. A note saved with the draft carries an AI-assisted label. It extends Create Slide Note (UC05). |
+| Actors | Student, Lecturer |
+| Requirements | FR28 to FR30 |
+| Preconditions | The user is logged in with an active account, is editing a note and the AI assistant is switched on. |
+| Postconditions | Editable slides are inserted into the editor. When the note is next saved with the signed token returned with the draft, it is marked as AI-assisted. |
+| Standard Process | 1. User chooses "Draft slides from text". <br> 2. User pastes the text. <br> 3. User checks the text and sends it. <br> 4. System checks that the assistant is on, the session, the account and the input, applies the request limits of 5 a minute and 20 a day and reserves usage against the user and application caps. <br> 5. System asks the AI provider for an outline and validates the reply. <br> 6. System returns the outline with a signed token and the editor inserts editable slides. <br> 7. On the next save the editor sends the token, and System sets the AI-assisted label if the token is valid for that user. |
+| Alternative Process | **Step 2a: User imports a file** <br> 2a.1 User chooses a .txt, .md, .docx or .pdf file and the browser extracts its text into the text box; the file itself is not sent. <br> **Step 5a: Outline invalid** <br> 5a.1 System asks the provider once more, so at most two attempts are made. |
+| Exception Flow | **Step 2b: File unsupported, too large or empty** <br> 2b.1 The editor shows the file message and sends nothing. <br> **Step 4a: Request refused or limit reached** <br> 4a.1 System refuses the request and the editor shows the error. <br> **Step 5b: Cap spent, provider failure or two invalid replies** <br> 5b.1 System ends the attempts, returns the error and the editor shows it. |
+
+*Table 4.31: UC31 Improve Text with AI use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC31_Improve Text with AI |
+| Description | Allows an author to rewrite a text box more clearly, shorten it, or turn it into a quiz slide with the AI assistant. It extends Create Slide Note (UC05). |
+| Actors | Student, Lecturer |
+| Requirements | FR28 to FR30 |
+| Preconditions | The user is logged in with an active account, is editing a note, the AI assistant is available, and the selected text box holds 1 to 2,000 characters. |
+| Postconditions | The text of the box is replaced, or a quiz slide is added, and one undo reverses the change. The editor keeps the signed token so that the next save applies the AI-assisted label. |
+| Standard Process | 1. User selects a text box and opens AI help. <br> 2. User chooses "Rewrite clearer" or "Shorten". <br> 3. Editor checks the text length. <br> 4. System checks that the assistant is on, the session, the account and the input, applies the same request limits and usage caps as UC30 and calls the AI provider once. <br> 5. System validates the reply and returns it with a signed token. <br> 6. Editor replaces the box text and keeps the token. |
+| Alternative Process | **Step 2a: User chooses "Quiz me"** <br> 2a.1 System returns three to five question and answer pairs. <br> 2a.2 Editor adds them as a new quiz slide and keeps the token. |
+| Exception Flow | **Step 3a: Text empty or longer than 2,000 characters** <br> 3a.1 The editor shows the limit and sends nothing. <br> **Step 4a: Request refused, cap spent, provider failure or invalid reply** <br> 4a.1 System returns the error without retrying and the editor shows it. <br> **Step 6a: Result cannot be applied** <br> 6a.1 The editor discards a reply that arrives after the box changed, was locked or was removed, that does not fit, or that is not three to five question pairs, or when the request timed out, and shows why nothing was applied. |
+
+*Table 4.32: UC32 Manage Academic Catalogue use case specification*
+
+| **Component** | **Description** |
+| --- | --- |
+| Use case | UC32_Manage Academic Catalogue |
+| Description | Allows an administrator to maintain the module catalogue (code, name and programme) and the academic terms that the search filter uses. The application has a screen for modules; terms are managed through the admin API only. |
+| Actors | Administrator |
+| Requirements | FR31 |
+| Preconditions | The administrator is logged in to the administration console. |
+| Postconditions | The module or term is stored. Module codes and term names stay unique, a module code cannot be changed after the module is created, and a term ends after it starts. |
+| Standard Process | 1. Administrator opens the module list. <br> 2. System lists the modules. <br> 3. Administrator adds a module with a code, a name and a programme, or renames a module or changes its programme. <br> 4. System validates the input, stores the change and the list is updated. |
+| Alternative Process | **Step 1a: Administrator manages terms** <br> 1a.1 Administrator lists, adds, replaces or deletes a term (name, start date and end date) through the admin API, because no screen exists for terms. <br> 1a.2 System checks the name and the dates and stores the term. |
+| Exception Flow | **Step 4a: Input invalid** <br> 4a.1 System refuses an empty or over-long field, a code with characters other than letters, digits and hyphens, or a term whose end is not after its start, and shows the message. <br> **Step 4b: Duplicate code or unknown module** <br> 4b.1 System refuses a duplicate code on add and an unknown module on rename. <br> **Step 1b: Duplicate term name or unknown term** <br> 1b.1 System refuses a duplicate name, and a replace or delete of a term that does not exist. |
 
 # 4.2.3 Class Diagram
 
@@ -388,13 +514,13 @@
 
 *Figure 4.6: Activity diagram for UC04 Manage Profile*
 
-	Figure 4.6 shows viewing a profile and editing the display name, programme and biography of the signed-in user. Editing is offered only on the own profile, and the server refuses an update from a restricted account.
+	Figure 4.6 shows viewing a profile and editing the display name, programme and biography of the signed-in user. Editing is offered only on the own profile, and the server refuses an update from a restricted account. A profile that the viewer has blocked shows only the name and an Unblock button, which belongs to UC25.
 
 ![Activity diagram for UC05 Create Slide Note](diagrams/png/uc05_act_create_note.png)
 
 *Figure 4.7: Activity diagram for UC05 Create Slide Note*
 
-	Figure 4.7 shows how a user composes a new slide note, assigns a module and adds hashtags, and how the first autosave creates the note as a draft. The editor checks each hashtag as it is typed and the server validates the whole body again before one database transaction writes the note, its slides and its hashtags. A draft may still lack a module or hashtags, because completeness is only enforced at publishing.
+	Figure 4.7 shows how a user composes a new slide note, assigns a module and adds hashtags, and how the first autosave creates the note as a draft. Autosave starts after any change, so module and hashtags are optional at this stage. The editor checks each hashtag as it is typed and the server validates the whole body again before one database transaction writes the note, its slides and its hashtags. A draft may still lack a module or hashtags, because completeness is only enforced at publishing.
 
 ![Activity diagram for UC06 Save Draft](diagrams/png/uc06_act_save_draft.png)
 
@@ -430,7 +556,7 @@
 
 *Figure 4.13: Activity diagram for UC11 Comment on Note*
 
-	Figure 4.13 shows reading and posting comments, including one-level replies, an optional slide number and mentions. The server notifies a mention only when the text names an allowed person who can see the note, so mentions cannot reach strangers or leak a private note.
+	Figure 4.13 shows reading and posting comments, including one-level replies, an optional slide number and mentions. The server notifies a mention only when the text names an allowed person who can see the note, so mentions cannot reach strangers or leak a private note. Deleting one's own comment and liking a comment are single requests that are not drawn.
 
 ![Activity diagram for UC12 Report Note](diagrams/png/uc12_act_report_note.png)
 
@@ -502,7 +628,7 @@
 
 *Figure 4.25: Activity diagram for UC23 Annotate Note*
 
-	Figure 4.25 shows how a user attaches a public annotation to selected text on a slide. The server confirms that the note is visible, annotations are on and the chosen element is a text box on that slide before it stores anything. The quote and its offset are saved with the annotation, so the highlight can be found again after small edits to the text.
+	Figure 4.25 shows how a user attaches a public annotation to selected text on a slide. The server confirms that the note is visible, annotations are on and the chosen element is a text box on that slide before it stores anything. The quote and its offset are saved with the annotation, so the highlight can be found again after small edits to the text. The same figure covers the other annotation actions: the writer or the note's author can delete an annotation, only the owner can switch annotations off or on, and any other user can report one to the administrator queue.
 
 ![Activity diagram for UC24 Follow User](diagrams/png/uc24_act_follow_user.png)
 
@@ -560,7 +686,7 @@
 
 # 4.2.5 Sequence Diagrams
 
-	Each activity diagram has a matching sequence diagram for the same use case, drawn at the level of the implemented modules: the React client, the Express middleware and routes, the repository or service modules, the Socket.io server and the PostgreSQL database. A login token travels in an HTTP-only cookie, every request that changes data carries a custom header against cross-site request forgery, and the socket only delivers events after the database write has committed.
+	Each activity diagram has a matching sequence diagram for the same use case, drawn at the level of the implemented modules: the React client, the Express middleware and routes, the repository or service modules, the Socket.io server and the PostgreSQL database. A login token travels in an HTTP-only cookie, every request that changes data carries a custom header against cross-site request forgery, and the socket only delivers events after the database write has committed. Before any route runs, the server refuses a write that lacks this header with 403 and a write over the per-user limit with 429, and it limits reads in the same way; the note-writing sequences draw these two answers and the other sequences leave them implied.
 
 ![Sequence diagram for UC01 Register Account](diagrams/png/uc01_seq_register_account.png)
 
@@ -698,7 +824,7 @@
 
 *Figure 4.57: Sequence diagram for UC23 Annotate Note*
 
-	Figure 4.57 shows the messages that store an annotation and tell the note's author about it. The notification is written and pushed through Socket.io only after the annotation has been saved. A failed notification is logged and does not undo the annotation.
+	Figure 4.57 shows the messages that store an annotation and tell the note's author about it. The notification is written and pushed through Socket.io only after the annotation has been saved. A failed notification is logged and does not undo the annotation. The figure also shows the list, delete, switch and report requests, each with the refusals the routes can return.
 
 ![Sequence diagram for UC24 Follow User](diagrams/png/uc24_seq_follow_user.png)
 
@@ -722,7 +848,7 @@
 
 *Figure 4.61: Sequence diagram for UC27 View Notifications*
 
-	Figure 4.61 shows the notification requests and the two socket events. The unread count is pushed by the server after each change, so the badge stays the same in every open tab.
+	Figure 4.61 shows the notification requests and the two socket events. The badge first takes its value from the unread count request and is then kept current by the pushed count, so it stays the same in every open tab. A failed mark-read request is ignored by the client and the badge keeps its old value.
 
 ![Sequence diagram for UC28 Add Media to Slide](diagrams/png/uc28_seq_add_media.png)
 
@@ -766,7 +892,7 @@
 
 	The entities around POST_T map directly to the four components of the ranking formula in Section 2.3.4. LIKE_T and COMMENT_T provide the like and comment counts for the engagement component E. The publication time on POST_T provides the age for the recency component R. VERIFICATION_T records each lecturer Super Like and, together with the author's role, determines the lecturer validation component V. HASHTAG_T, linked to posts through the associative entity POST_HASHTAG_T, and INTERACTION_T together provide the relevance component M: INTERACTION_T is an append-only log of the views, likes and comments each user performs, from which the viewer's decayed interest weight for each hashtag is calculated. Storing raw interactions instead of a pre-computed interest vector keeps the 14-day decay exact and allows the weights to be re-tuned after user acceptance testing (NFR5) without migrating stored data.
 
-	The remaining entities serve engagement, moderation and messaging. COMMENT_T references itself through cmt_parent_id to support one level of replies (FR16), and COMMENT_LIKE_T supplies the like counts that order student comments beneath pinned lecturer comments. BOOKMARK_T implements the saved-notes list (FR14), and REPORT_T together with ACCOUNT_ACTION_T record the moderation workflow, including which administrator resolved each report or changed each account status. FOLLOW_T records who follows whom, one row per direction; when two users follow each other they are friends, who may see each other's contacts-only notes (FR10) and message each other directly. Messaging is separated into MESSAGE_REQUEST_T, which holds a first message from a non-friend until the recipient approves it (FR6), and CONVERSATION_T, CONV_MEMBER_T and MESSAGE_T, which hold direct and group conversations (FR13); approving a request opens that conversation without making the two users friends. A direct conversation stores its pair of members as a text key (cnv_pair), unique and present only for direct chats, so two first messages sent at the same moment cannot open two chats (D50). Each member row keeps the identifier of the last message read (cmb_last_read_msg_id) rather than a time, and MESSAGE_T can reference an earlier message it replies to and carries a deletion time that blanks the body for readers without removing the row. Both MESSAGE_REQUEST_T and MESSAGE_T carry an optional reference to POST_T, which is how a message is anchored to a specific note (FR7, Objective 4). For legibility, Figure 4.67 draws one relationship line per pair of entities, except FOLLOW_T, which is drawn twice because it references USER_T as both follower and followee; the second foreign keys to USER_T in MESSAGE_REQUEST_T, REPORT_T, CONVERSATION_T, ACCOUNT_ACTION_T and NOTIFICATION_T are listed in Table 4.24.
+	The remaining entities serve engagement, moderation and messaging. COMMENT_T references itself through cmt_parent_id to support one level of replies (FR16), and COMMENT_LIKE_T supplies the like counts that order student comments beneath pinned lecturer comments. BOOKMARK_T implements the saved-notes list (FR14), and REPORT_T together with ACCOUNT_ACTION_T record the moderation workflow, including which administrator resolved each report or changed each account status. FOLLOW_T records who follows whom, one row per direction; when two users follow each other they are friends, who may see each other's contacts-only notes (FR10) and message each other directly. Messaging is separated into MESSAGE_REQUEST_T, which holds a first message from a non-friend until the recipient approves it (FR6), and CONVERSATION_T, CONV_MEMBER_T and MESSAGE_T, which hold direct and group conversations (FR13); approving a request opens that conversation without making the two users friends. A direct conversation stores its pair of members as a text key (cnv_pair), unique and present only for direct chats, so two first messages sent at the same moment cannot open two chats (D50). Each member row keeps the identifier of the last message read (cmb_last_read_msg_id) rather than a time, and MESSAGE_T can reference an earlier message it replies to and carries a deletion time that blanks the body for readers without removing the row. Both MESSAGE_REQUEST_T and MESSAGE_T carry an optional reference to POST_T, which is how a message is anchored to a specific note (FR7, Objective 4). For legibility, Figure 4.67 draws one relationship line per pair of entities, except FOLLOW_T, which is drawn twice because it references USER_T as both follower and followee; the second foreign keys to USER_T in MESSAGE_REQUEST_T, REPORT_T, CONVERSATION_T, ACCOUNT_ACTION_T and NOTIFICATION_T are listed in Table 4.33.
 
 	Two entities were added after the first design to meet the scale and reliability targets, and a third replaced an earlier one. FOLLOW_T replaced the original CONTACT_T, which stored a symmetric pair created by an accepted message request. A directed follow with a composite primary key and a check that a user cannot follow themselves is a single relationship from which friendship is derived at query time as a pair of follows in opposite directions, so there is no second table that could drift out of step; the migration that introduced it copied each existing contact into both directions. FEED_SNAPSHOT_T stores, for one viewer and one request time, the ranked list of post identifiers and their scores as arrays. The first page of the For You feed ranks the candidates once and writes this row, and later pages read a slice of it, so that a viewer paging through the feed sees a stable order and the ranking work is not repeated for every page; rows are short-lived and are deleted when they expire. RATE_LIMIT_T is an operational table with no foreign key to any other entity: it holds one counter per rate-limit key (a user identifier or an address) and time window, so that the request limits are enforced consistently across several server instances. It is therefore drawn in Figure 4.67 as a standalone entity.
 
@@ -782,9 +908,9 @@
 
 ## 4.3.2 Database Schema
 
-	Table 4.24 lists every table, field, data type, size and constraint of the schema. Table names follow the uppercase singular form with a _T suffix, and field names are lowercase with a three-letter table prefix, so that a field's origin is visible in any query. Because PostgreSQL folds unquoted identifiers to lowercase, table names are written in double quotes in every SQL statement so that the live database matches this schema exactly. Six PostgreSQL-specific types are used where a generic type would be weaker: identity columns generate primary keys without separate sequences, TIMESTAMPTZ stores times with their offset so that recency decay is correct regardless of server time zone, JSONB holds each slide's background and ordered elements as one document, because the number of elements varies from slide to slide, TSVECTOR stores the pre-processed search document for full-text search (FR12), array types (INTEGER[] and DOUBLE PRECISION[]) hold the ranked list in FEED_SNAPSHOT_T as one row, and BIGINT is used for the two tables expected to grow fastest, INTERACTION_T and MESSAGE_T. The password hash uses CHAR(60) because bcrypt output is always exactly sixty characters.
+	Table 4.33 lists every table, field, data type, size and constraint of the schema. Table names follow the uppercase singular form with a _T suffix, and field names are lowercase with a three-letter table prefix, so that a field's origin is visible in any query. Because PostgreSQL folds unquoted identifiers to lowercase, table names are written in double quotes in every SQL statement so that the live database matches this schema exactly. Six PostgreSQL-specific types are used where a generic type would be weaker: identity columns generate primary keys without separate sequences, TIMESTAMPTZ stores times with their offset so that recency decay is correct regardless of server time zone, JSONB holds each slide's background and ordered elements as one document, because the number of elements varies from slide to slide, TSVECTOR stores the pre-processed search document for full-text search (FR12), array types (INTEGER[] and DOUBLE PRECISION[]) hold the ranked list in FEED_SNAPSHOT_T as one row, and BIGINT is used for the two tables expected to grow fastest, INTERACTION_T and MESSAGE_T. The password hash uses CHAR(60) because bcrypt output is always exactly sixty characters.
 
-*Table 4.24: PARP database schema*
+*Table 4.33: PARP database schema*
 
 The schema table is also rendered as high-resolution images for the report: `diagrams/png/schema_table_1.png` to `schema_table_5.png`.
 
@@ -1398,7 +1524,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 ## 4.5.1 Unit Testing
 
-*Table 4.25: Authentication module test cases (AUTH)*
+*Table 4.34: Authentication module test cases (AUTH)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1427,7 +1553,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | AUTH-TC23 | Password hash cost | Register with `BCRYPT_ROUNDS=10`; log in as that user and as a user whose stored hash has cost 4; read the unknown-email dummy hash | Stored hash has cost 10; both logins 200; the dummy hash has the configured cost | 1 test passed | Pass |
 | AUTH-TC24 | Unknown API route | Request a path under `/api` that has no route | JSON 404 body, not the HTML shell | 1 test passed | Pass |
 
-*Table 4.26: Note editor and publishing module test cases (NOTE)*
+*Table 4.35: Note editor and publishing module test cases (NOTE)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1527,7 +1653,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | NOTE-TC95 | Layout text is escaped | `para` and `bullets` given `<script>alert(1)</script>` and `<img src=x onerror=alert(1)>`; every built-in layout | The html holds `&lt;script&gt;` and `&lt;img ...&gt;` as text; `& < > " '` are escaped; every layout's html is unchanged | 1 test passed | Pass |
 | NOTE-TC96 | New notes default to 16:9 | draft posts with no aspect, with 4:5 and with 9:16 | The bare draft is saved as 16:9; 4:5 and 9:16 are kept | 1 test passed | Pass |
 
-*Table 4.27: User profile module test cases (USR)*
+*Table 4.36: User profile module test cases (USR)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1561,7 +1687,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | USR-TC28 | Profile thumbnail data and likeCount | Note with page notes, one ready and one pending upload, likes from a fan and the author, and a friends-only note liked by a fan; a stranger opens the profile | likeCount is 1; the cover has no notes key; assets lists only the ready upload; the friends-only note is absent | 1 test passed | Pass |
 | USR-TC29 | Restricted account cannot edit its profile (UC21, D83) | Restricted user sends a new display name and bio | 403; name and bio unchanged | 1 test passed | Pass |
 
-*Table 4.28: Blocking test cases (BLK). BLK covers user blocks (D49): the block endpoints and every path a block closes, each checked from both sides of the pair.*
+*Table 4.37: Blocking test cases (BLK). BLK covers user blocks (D49): the block endpoints and every path a block closes, each checked from both sides of the pair.*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1580,7 +1706,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | BLK-TC13 | Admin views ignore blocks | Y blocks X and reports X's note; admin blocks X, then searches users, opens the report and the note | Report 201; admin finds X, the report group with 1 report, and the note (200) | 1 test passed | Pass |
 | BLK-TC14 | isBlocked helper | A blocks B; C is a stranger; guest id 0 | true for (A, B) and (B, A); false for (A, C) and (0, A) | 1 test passed | Pass |
 
-*Table 4.29: Ranking and feed module test cases (RANK)*
+*Table 4.38: Ranking and feed module test cases (RANK)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1619,7 +1745,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | RANK-TC33 | Feed top-5 shares on the NFR3 seed are measured and stable | provisional labelled seed (labels final in #86, adversarial: off-topic notes 10-40 likes, Subject notes at most 5): 40 notes on 6 Subjects (2 verified, 1 lecturer-written, 10 popular off-topic), fixed asOf; 10 viewers with history on 1-3 Subjects; page 1 for each | Shares of viewers whose top 5 holds a verified note, a subject-relevant note (hashtag with interest > 0, any V) and a subject-relevant note on M alone (V = 0) printed with the label status; the values match the regression pin on every run | 1 test passed | Pass |
 | RANK-TC34 | Subject-relevant note surfaced ahead of engagement alone (NFR3) | as RANK-TC33, default weights | Every viewer's top 5 holds a subject-relevant note with V = 0 (100%) at the weights of ADR 0089 | 1 test passed | Pass |
 
-*Table 4.30: Engagement module test cases (ENG)*
+*Table 4.39: Engagement module test cases (ENG)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1646,7 +1772,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | ENG-TC21 | Guest writes are refused | no cookie, with the CSRF header: like and unlike, save and unsave, comment, delete and like a comment, report, Super Like, follow and unfollow, create, edit and delete a note, edit profile; GET saved notes, drafts and follow lists; one like without the CSRF header | 401 for every write and list; 403 without the CSRF header; no like, bookmark or report rows created | 1 test passed | Pass |
 | ENG-TC22 | Comments by a suspended author | a lecturer writes a comment with a reader reply, a comment with no replies and a reply to a reader comment, then is suspended; guest, a reader and an admin read the thread; then a note's author is suspended and a reader's comment on it is read by an admin, a reader and a guest, and the admin tries to like and comment | Guest and reader: the replied-to comment shows as "[comment unavailable]" with no author and no pin, its reply kept; the other comment and the reply are omitted; the note's comment count is 2; replying to or liking the hidden comment gives 400 and 404. Admin: every comment and reply with its text, the lecturer's two comments pinned. Suspended note: admin 200 with the comment and its author; reader and guest 404; the admin's like, comment and reply give 404 | 1 test passed | Pass |
 
-*Table 4.31: Lecturer verification module test cases (VER)*
+*Table 4.40: Lecturer verification module test cases (VER)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1663,7 +1789,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | VER-TC11 | "Verified by" with two verifiers | lecturers F then S verify P; P bookmarked; F withdraws; S suspended | Feed, detail and saved list show "Verified by F"; after F withdraws "Verified by S"; after S is suspended P is no longer verified | 1 test passed | Pass |
 | VER-TC12 | Invisible note and restricted lecturer | contacts-only note; lecturer restricted after verifying P | 404 for the contacts-only note; restricted lecturer gets 403 on a new Super Like but can still withdraw (200) | 1 test passed | Pass |
 
-*Table 4.32: Search module test cases (SRCH)*
+*Table 4.41: Search module test cases (SRCH)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1688,7 +1814,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | SRCH-TC22 | Selective search p95 at 10x (NFR9, #78) | 10x load seed (3,000 users, 20,000 notes); sequential probe `load:latency`, 100 requests each for module code, hashtag and keyword with lecturer=any; three runs | p95 under 300 ms for each, no errors | Median p95 224 ms module, 95 ms hashtag, 229 ms lecturer filter; 0 errors (`docs/testing/load/2026-10-29_latency.md`) | Pass |
 | SRCH-TC23 | Free-text and Top search p95 at 10x (NFR9, #78) | Same seed and probe, 100 requests each for a keyword on the notes tab and on Top; three runs | p95 under 300 ms, no errors; if not, the gap and the plan that causes it recorded | Median p95 742 ms keyword, 735 ms Top (under the 3,000 ms NFR1 limit); 0 errors. Plan: a word matches 91% of notes, so ts_rank_cd runs on about 18,000 rows (564 ms with or without the GIN index); no index added (ADR 0090) | Fail |
 
-*Table 4.33: Messaging module test cases (MSG)*
+*Table 4.42: Messaging module test cases (MSG)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1724,7 +1850,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | MSG-TC30 | Message across a reconnect near expiry | B's socket is cut 10 minutes before expiry; B calls GET /api/auth/me with the old cookie; A messages B; B reconnects with the renewed cookie; A messages B again | /auth/me sets a fresh one-hour cookie; the socket gets "message:new" once, for the second message only; history holds each message once | 1 test passed | Pass |
 | MSG-TC31 | Renewable token inside the margin | A socket connects with a renewable token that expires in 5 minutes (as after a transport drop late in the hour) | The server disconnects it at once, so the client renews the cookie through /auth/me before reconnecting | 1 test passed | Pass |
 
-*Table 4.34: Notification module test cases (NTF). NTF covers the in-app inbox (R8): every notification type, the delivery rules, the inbox endpoints, retention and the live event.*
+*Table 4.43: Notification module test cases (NTF). NTF covers the in-app inbox (R8): every notification type, the delivery rules, the inbox endpoints, retention and the live event.*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1754,7 +1880,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | NTF-TC24 | Mention suggestions and ids sent | people with a repeated id; query "ain"; text keeps one of two picked names | One row per person, name-start matches first; only the id whose @name remains is sent | 1 test passed | Pass |
 | NTF-TC25 | Phone Inbox tab badge | 3 unread messages and 2 unread notifications; then none | Tab badge 5 with label "Inbox, 3 messages and 2 notifications"; with none, no badge and the label "Inbox" | All 2 tests passed | Pass |
 
-*Table 4.35: Administration module test cases (ADM)*
+*Table 4.44: Administration module test cases (ADM)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1794,7 +1920,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | ADM-TC34 | Edit and delete a term | PUT new name and dates; PUT to a taken name; PUT end before start; unknown id; DELETE twice | 200 with the new values; 409; 400; 404; 204 then 404 | 1 test passed | Pass |
 | ADM-TC35 | Modules page is in the admin rail | `ADMIN_RAIL` | One entry labelled "Modules" that links to `/admin/modules` | 1 test passed | Pass |
 
-*Table 4.36: Collaboration module test cases (COL). COL covers shared notes (R30): access through collaborators and share links, requests, the edit lock and the effect of edits on verification.*
+*Table 4.45: Collaboration module test cases (COL). COL covers shared notes (R30): access through collaborators and share links, requests, the edit lock and the effect of edits on verification.*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1824,7 +1950,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | COL-TC24 | Concurrent link regeneration | five simultaneous POST /links {role: view} | All 201; exactly one active link | 1 test passed | Pass |
 | COL-TC25 | Owner publishes the last saved version under a lock | editor holds the lock; owner publishes with no hashtags, editor saves, editor and stranger try, bad visibility, owner publishes friends-only, publishes again; editor saves its draft body, then with the server's status and `updatedAt`; a save lands between the publish's read and write | 400 hashtag error; 403, 404, 400; 200 published friends-only with the saved slides; 400 already published; 409, then 200 (Keep mine); the publish write is stale (409) | 1 test passed | Pass |
 
-*Table 4.37: Operations module test cases (OPS). OPS covers non-functional checks (health, request tracing, log redaction, error reporting).*
+*Table 4.46: Operations module test cases (OPS). OPS covers non-functional checks (health, request tracing, log redaction, error reporting).*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1860,7 +1986,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | OPS-TC30 | The Lighthouse evidence script logs in with seeded accounts (#145) | Each signed-in page in `scripts/lighthouse-evidence.mjs` against the UAT seed's users | Every page names a seeded account and sends that role's seed password | 4 signed-in pages matched | Pass |
 | OPS-TC31 | UAT and demo seed shows the editor (#186) | Every seeded deck's aspect, element types, backgrounds and pictures; the UAT seed on a clean test DB; a search term found only in a table; each linked image fetched as its note's author | More than half the notes are 16:9 and some 4:5, each stored with its deck's aspect; text, shape, line, table, code and image elements and colour, gradient and image backgrounds all appear; no two notes share an opening background or a picture; each note links exactly the images its slides name; the table word finds its note; every linked image returns 200 as WebP | 1 test passed | Pass |
 
-*Table 4.38: Client module test cases (CLI). CLI covers browser-side logic (API wrapper, auth state, route guards, fetch hook); the tests run against mocked fetch, so no server is needed.*
+*Table 4.47: Client module test cases (CLI). CLI covers browser-side logic (API wrapper, auth state, route guards, fetch hook); the tests run against mocked fetch, so no server is needed.*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1934,7 +2060,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | CLI-TC27 | Stale search answer | The query changes from `old` to `new` before `old` answers; then the query is set to blanks | The `old` answer is dropped and only `new` is shown; a blank query shows no results and sends no request | 1 test passed | Pass |
 | CLI-TC28 | Search page failure | The first page request answers 500, then the retry answers 200 | The error text is returned; Try again fetches the same page and the error clears | 1 test passed | Pass |
 
-*Table 4.39: Free-tier cost guard test cases (USE)*
+*Table 4.48: Free-tier cost guard test cases (USE)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1948,7 +2074,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | USE-TC8 | Env cap lowers but never raises | Caps of unset, `5000`, `600000`, `999999999`, `-1` and `lots` for Class A (default 500,000); `9000000000` for storage | 500,000; 5000; 500,000; 500,000; default; default; 8,000,000,000 | 1 test passed | Pass |
 | USE-TC9 | Counter failure | Usage table unreachable; an upload, a file request, a storage delete | Upload 500 and no file written; file request 500; delete still removes the file | 1 test passed | Pass |
 
-*Table 4.40: Code clean-up test cases (CLN)*
+*Table 4.49: Code clean-up test cases (CLN)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -1957,7 +2083,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | CLN-TC3 | Served-bytes meter | An image served; a ready video served with `Range: bytes=0-99` (1000-byte file); the counter then set to its cap; the video and the image requested again | served_bytes equals the image size, then grows by exactly 100 (bytes sent); video 503 "Video is temporarily unavailable"; image 200 | 1 test passed | Pass |
 | CLN-TC4 | Publish drops blank slides | A draft with three slides, the middle one empty, published through `/publish`; a lecturer Super Likes it; the owner then saves a hashtag-only change | Two slides at positions 1 and 2; the note stays verified and no edited-since-verification notification is created | 1 test passed | Pass |
 
-*Table 4.41: Feed payload test cases (FEED, R39)*
+*Table 4.50: Feed payload test cases (FEED, R39)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2014,7 +2140,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | CLI-TC117 | Refused and surplus images add nothing | The server refusing a file; a file over 5 MB; a slide already holding 10 images, an old upload clicked | Each shows its reason; the large file is never sent; the slide keeps at most 10 images | 1 test passed | Pass |
 | CLI-TC118 | Unsplash photo is inserted with credit | A photo search returning one photo; the photo clicked | The image is placed with the photo's address, alt text, photographer and profile link, and the use is posted to the download report; the deck stays valid | 1 test passed | Pass |
 
-*Table 4.42: R2 storage driver test cases (STO)*
+*Table 4.51: R2 storage driver test cases (STO)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2035,7 +2161,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | STO-TC15 | Video put fails | `storage.put` rejects on a video upload | 500; `storage.remove` is called with the `o/` key of the original (R40) | 1 test passed | Pass |
 | STO-TC16 | Image decode cap and sharp settings | Upload a 6001 x 4000 PNG, then a 6000 x 4000 PNG; read `sharp.concurrency()` and `sharp.cache()` | 400 "Image dimensions are too large"; 201; concurrency 1 and every cache maximum 0 | 1 test passed | Pass |
 
-*Table 4.43: Deploy readiness test cases (DEP)*
+*Table 4.52: Deploy readiness test cases (DEP)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2063,7 +2189,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | DEP-TC22 | Read limit per user or IP | GET `/api/health`, a missing asset file and a share-link asset; guest GET `/api/programmes` and `/api/terms`; signed-in GET `/api/auth/me`; the user's counter set to 300, then a signed-in feed read and a guest terms read | No counter for the first three; remaining 299 then 298 for the guest IP and 299 for the user (keys `read:127.0.0.1`, `read:user:<id>`); feed 429 "Too many requests. Try again in a minute."; the guest still gets 200 | 1 test passed | Pass |
 | DEP-TC23 | Pages security and cache headers | `client/public/_headers` and the inline script in `client/index.html` | CSP has `frame-ancestors 'none'`, `object-src 'none'`, no `'unsafe-inline'` scripts and the SHA-256 of the one inline script; `X-Frame-Options: DENY`, `nosniff`; one Cache-Control, `public, max-age=31536000, immutable` on `/assets/*` | 1 test passed | Pass |
 
-*Table 4.44: Async video pipeline test cases (VID)*
+*Table 4.53: Async video pipeline test cases (VID)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2083,7 +2209,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | VID-TC14 | Abort kills ffmpeg | an endless ffmpeg run aborted after 200 ms; `processVideo` with an aborted signal | Both reject with "Video processing was stopped" (a retryable error, not a bad-file result) within 5 s | 1 test passed | Pass |
 | VID-TC15 | Video added during the upload (client) | an empty slide; choose an MP4; a video is added to the slide before the upload answers | The picker shows an alert and the slide still holds one video | 1 test passed | Pass |
 
-*Table 4.45: Background music test cases (MUS, R9)*
+*Table 4.54: Background music test cases (MUS, R9)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2109,7 +2235,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | MUS-TC20 | One sound at a time (client) | a feed video holds the sound; tap the chip; then the video claims the sound again | The video loses the sound when the music starts, and the music pauses when the video takes it back | 1 test passed | Pass |
 | MUS-TC21 | Chip with no track details (client) | a track saved during a Jamendo outage (title, artist, cover, licence NULL) | The chip reads "Music from Jamendo", has no licence link, and still plays | 1 test passed | Pass |
 
-*Table 4.46: Annotation test cases (ANN, R10)*
+*Table 4.55: Annotation test cases (ANN, R10)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2135,7 +2261,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | ANN-TC20 | Count on the feed rail (client) | a note with 1200 annotations, then 0 | A link "Annotations, 1200" to `/notes/9` captioned 1.2K; no link at 0 | 1 test passed | Pass |
 | ANN-TC21 | Keyboard creation (client) | open the picker and Cancel; Annotate selection with nothing selected; two text boxes both holding a selection with Text box 1 touched last; a guest's pick refused | Focus returns to "Select text with the keyboard" on Cancel; an alert "Select some text first"; the areas are read-only and hold the elements' plain text; the pick is `{elementId, quote:'big', offset:6, slideId:1}` from the last-touched box and the live region says "Selected “big”"; a refused pick announces nothing | 1 test passed | Pass |
 
-*Table 4.47: AI assistant test cases (AI, R28)*
+*Table 4.56: AI assistant test cases (AI, R28)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2197,7 +2323,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | AI-TC56 | Max-length reservation (#121) | an outline of exactly 8,000 characters; the user's token count read inside the stubbed provider call | The reservation is ceil((system prompt + 8,000) / 4) + 4,000 (6,215 with today's 857-character prompt); two of them fit in the 16,000-token daily share and one is under Groq's 8,000 tokens a minute | 1 test passed | Pass |
 | AI-TC57 | One deadline across the retry (#121) | the first provider call returns invalid JSON just as the 30-second deadline fires | One `AbortSignal.timeout(30000)` for both attempts, passed to the call; no second call is sent or counted (ai_requests 1, the user's tokens are the first reply's 100); 502 "AI help is unavailable right now. Try again later" | 1 test passed | Pass |
 
-*Table 4.48: Theme test cases (UI, #123)*
+*Table 4.57: Theme test cases (UI, #123)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2211,7 +2337,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | UI-TC8 | Verified pill legible (#128) | The Doto "Verified" pill on a verified note at 1440 and 375 px, light and dark | Text readable in all four; `foreground` on `surface` at least 4.5:1 | Legible in all four; Doto 15px weight 900, foreground on surface 15.46:1 light and 12.80:1 dark (token table, not measured in the browser); thin letters are the weakest | Pass |
 | UI-TC9 | Note page and editor axe-clean (#128) | axe-core 4.14.0, all rules, note page and editor at 1440 and 375 px, light and dark | Zero violations | 0 violations in all four combinations on both pages, with a panel open in the editor; `label-content-name-mismatch` on the logo (1) and slide thumbnails (7), found by 4.14.0 at 1440, fixed in the same PR | Pass |
 
-*Table 4.49: End-to-end UAT task test cases (E2E, R26, NFR2)*
+*Table 4.58: End-to-end UAT task test cases (E2E, R26, NFR2)*
 
 | TC ID | Test description | Test data | Expected outcome | Actual outcome | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
@@ -2231,7 +2357,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 	Each task has a baseline and a target. Every task has a reference time: the time the scripted end-to-end test of the same task takes (R26, #81), recorded before UAT. The reference time is for comparison only and is not a pass/fail criterion. Two tasks have a stronger baseline. For UAT-S4, only 4 of 32 survey respondents (12.5%, item D1) found a study resource in under 2 minutes. For UAT-S2, the baseline is the same participant's manual time, against which the time with the R28 assistant is compared (B3, protocol in #122). The overall targets are a task success rate of at least 90% across all task attempts and a mean SUS score of at least 80.
 
-*Table 4.50: UAT tester details*
+*Table 4.59: UAT tester details*
 
 | Tester | Name | Position | Role tested | Date | Start time | End time |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2243,7 +2369,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | UAT-6 (stretch) | | | Student | | | |
 | UAT-7 (stretch) | | | Student | | | |
 
-*Table 4.51: UAT scenario tasks*
+*Table 4.60: UAT scenario tasks*
 
 | Task ID | Role | Task | Baseline | Target | Time (s) | Completed (Y/N) | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2264,7 +2390,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 	UAT-S2 follows the B3 protocol in #122: half the participants do the manual run first and half do the assisted run first. The assisted run uses the live AI provider; the automated tests of the same feature use a stubbed provider with no key or network. Where a task is not scripted in #81, the developer takes the reference time by running the task by hand.
 
-*Table 4.52: UAT targets*
+*Table 4.61: UAT targets*
 
 | Measure | Baseline | Target | Result |
 | --- | --- | --- | --- |
@@ -2274,7 +2400,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | Mean SUS score | none | At least 80 | |
 | Apps per study session (NFR4) | Survey E1: 24 of 32 (75%) use three or more | Fewer than three | |
 
-*Table 4.53: UAT evaluation scores (1 = very poor, 5 = excellent)*
+*Table 4.62: UAT evaluation scores (1 = very poor, 5 = excellent)*
 
 | Category | Criterion | UAT-1 Student | UAT-2 Lecturer | UAT-3 Administrator | Average |
 | --- | --- | --- | --- | --- | --- |
@@ -2284,7 +2410,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | Error-Free | I did not encounter errors, crashes or incorrect results | | | | |
 | **Total** | | /20 | /20 | /20 | |
 
-*Table 4.54: System Usability Scale (1 = strongly disagree, 5 = strongly agree)*
+*Table 4.63: System Usability Scale (1 = strongly disagree, 5 = strongly agree)*
 
 | No. | Statement | UAT-1 | UAT-2 | UAT-3 |
 | --- | --- | --- | --- | --- |
@@ -2302,7 +2428,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 	The SUS is scored in the standard way. Each odd-numbered item contributes its rating minus 1, and each even-numbered item contributes 5 minus its rating. The sum is multiplied by 2.5 to give a score from 0 to 100. The target is a mean of at least 80. Each stretch participant adds a column.
 
-*Table 4.55: Apps used per study session (NFR4)*
+*Table 4.64: Apps used per study session (NFR4)*
 
 | Tester | Apps used in a typical study session before NotaLah | Apps still needed with NotaLah | Count before | Count with NotaLah |
 | --- | --- | --- | --- | --- |
@@ -2312,7 +2438,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 	NFR4 asks the system to reduce the number of separate applications needed during a study session. Survey item E1 is the baseline: 24 of 32 respondents (75%) used three or more. Each participant lists the apps they use in a typical study session, then marks which ones they would still need alongside NotaLah's notes, search, comments and messaging. The target is fewer than three apps per participant with NotaLah.
 
-*Table 4.56: UAT feedback and developer response*
+*Table 4.65: UAT feedback and developer response*
 
 | Tester | Iteration | Tester feedback | Developer response | Re-test result |
 | --- | --- | --- | --- | --- |
@@ -2323,7 +2449,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | UAT-3 | 1 | | | |
 | UAT-3 | 2 | | | |
 
-*Table 4.57: Ranking weight re-evaluation (NFR5)*
+*Table 4.66: Ranking weight re-evaluation (NFR5)*
 
 | Weight | Initial value | Observation from UAT | Revised value | Justification |
 | --- | --- | --- | --- | --- |

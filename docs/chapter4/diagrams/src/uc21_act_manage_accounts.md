@@ -16,7 +16,7 @@ flowchart TB
     a6["Show the error"]
   end
   subgraph S["Server"]
-    d4{"Reason given?"}
+    d4{"Known action and<br/>reason up to 300 characters?"}
     d1{"Target exists, not an<br/>administrator or deleted?"}
     d2{"Action is delete?"}
     a7["Anonymise the account, hide its notes,<br/>remove its follows"]

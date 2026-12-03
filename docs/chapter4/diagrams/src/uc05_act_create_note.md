@@ -8,7 +8,7 @@ flowchart TB
     start((Start))
     u1["Choose Create Note"]
     u2["Enter a title, pick a theme, write, add,<br/>reorder or remove slides"]
-    u3["Choose a module and type a hashtag"]
+    u3["Optionally choose a module and type a hashtag"]
   end
   subgraph Client
     c1["Open the editor with one blank slide<br/>and load the module list"]
@@ -20,14 +20,15 @@ flowchart TB
     c6["Show Not saved or end the session"]
   end
   subgraph Server
-    d2{"Session valid and<br/>account active?"}
+    d2{"Header, limit, session<br/>and account valid?"}
     d3{"Fields, module<br/>and media valid?"}
     s1["Insert note, slides and hashtags<br/>in one transaction"]
-    s2["Return 401 or 403"]
+    s2["Return 401, 403 or 429"]
     s3["Return 400 with the errors"]
   end
   e1(((End)))
   start --> u1 --> c1 --> u2 --> u3 --> d1
+  u2 -- "any change" --> c4
   d1 -- no --> c2 --> u3
   d1 -- yes --> c3 --> c4 --> d2
   d2 -- no --> s2 --> c6

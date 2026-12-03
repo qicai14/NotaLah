@@ -12,6 +12,7 @@ flowchart TB
   end
   subgraph C["Client"]
     a3[Show public details and visible notes]
+    a14[Show only the name and Unblock]
     a2["Show #quot;This profile is not available#quot;"]
     a4[Show own profile with Edit profile]
     a6[Fill the form with current values and programmes]
@@ -25,6 +26,7 @@ flowchart TB
   end
   subgraph S["Server"]
     d1{"Profile visible to viewer?"}
+    d0{"Blocked by the viewer?"}
     d2{"Own profile?"}
     d3{"Session valid and account active?"}
     d4{"Fields valid and programme allowed?"}
@@ -34,7 +36,9 @@ flowchart TB
   end
   start --> a1 --> d1
   d1 -- no --> a2 --> e1
-  d1 -- yes --> d2
+  d1 -- yes --> d0
+  d0 -- yes --> a14 --> e2
+  d0 -- no --> d2
   d2 -- no --> a3 --> e2
   d2 -- yes --> a4 --> a5 --> a6 --> a7 --> a8 --> d3
   d3 -- no --> a10 --> a9
