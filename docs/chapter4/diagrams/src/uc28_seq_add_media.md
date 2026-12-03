@@ -26,7 +26,7 @@ sequenceDiagram
   else video
     U->>C: Choose a video file
     C->>AR: POST /api/assets/videos (cookie, header, file)
-    alt refused (session, uploads off, rate, size, type or storage)
+    alt refused (session, uploads off, rate, size, type, storage or video check)
       AR-->>C: 400, 401, 403, 413, 429, 503 or 507
       C-->>U: Show why it failed
     else passes the ffprobe check
