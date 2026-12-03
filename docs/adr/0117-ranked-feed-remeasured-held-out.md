@@ -21,21 +21,48 @@
   held-out replay is run only after the change is frozen and committed, once with the pre-change ranking files
   (checked out from the commit before the change) and once with the final ones, with `--summary` (no per-note
   output). Both numbers are reported here whatever they show; nothing is changed after seeing them.
-- **Diagnosis (dev):** TBD
-- **Decision:** TBD
+- **Diagnosis (dev, 552 pairs, from the replay's `--explain`):** share of the ranked top-five score: V 42.2%, E 23.2%,
+  R 21.5%, M 13.1%. 1508 of 2760 top-five slots (55%) are another module's notes, every one with V > 0; their score is
+  47% V and 6% M. They are mainly two verified notes (intended: FR3, Chapter 2.3.4.7, a verified note outranks a new
+  note with no interest match) and the lecturer-authored showcase notes (V 0.5, 12 to 90 h old), all tagged `uat`.
+  When the viewer liked a showcase note, the shared `uat` tag gives every showcase note some M. Pairs with neither
+  liked note a showcase note (n=342): ranked 2.564 vs newest 2.000. One (n=190): 1.847 vs 1.800. Both (n=20): 1.2 vs
+  1.5. That last case is ADR 0115's 15-note result in miniature: a shared generic tag, the lecturer V and recent ages
+  outweigh two likes. Checked and not flaws (recorded design choices): lecturer V regardless of topic (V, R, E are
+  viewer-independent by design), recency half-life and interest normalisation (Chapter 2.3.4.3, D24), the mean over
+  tags (the anti-padding rule, 2.3.4.5). The `uat` tag is a seed artefact. One design-level flaw found: M ignores the
+  note's module, the only mandatory controlled topic label.
+- **Decision (ticket session, owner away):** no ranking change in this PR. Counting the module in M (spike branch
+  `spike/197-module-in-m`, M = (module interest + Σ tag interest)/(1 + tags)) raised dev to A 3.551 vs 1.913, MRR
+  0.998 vs 0.722, 483/58/11, partly circularly (the replay's label is the module). It breaks NFR3 on the provisional
+  labelled seed (RANK-TC33/34: every note there, memes included, is in one module, so subject-relevant on M alone drops
+  from 100% to 0%). Changing that pinned result or its fixture, or the IR M formula, is the owner's decision: #199. The
+  held-out partition was therefore run once, with the unchanged ranking, so its before and after are the same run.
 - **Results:**
 
   | Partition | Ranking | Mean A Feed | Mean A Following | MRR Feed | MRR Following | Feed higher / equal / lower |
   | --- | --- | --- | --- | --- | --- | --- |
-  | dev | before | 2.268 | 1.913 | 0.940 | 0.722 | 229 / 238 / 85 (n = 552) |
-  | dev | after | | | | | |
-  | held-out | before | | | | | |
-  | held-out | after | | | | | |
+  | dev | before = after | 2.268 | 1.913 | 0.940 | 0.722 | 229 / 238 / 85 (n = 552) |
+  | held-out | before = after (one run, 3 Dec, ranking at 65c4f70) | 2.389 | 1.350 | 0.599 | 0.321 | 254 / 116 / 10 (n = 380) |
+
+  Per module:
+
+  | Partition | Module | Mean A Feed | Mean A Following | MRR Feed | MRR Following | Feed higher / equal / lower |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | dev | UAT102 | 2.174 | 1.837 | 0.979 | 0.486 | 110 / 119 / 47 |
+  | dev | UAT103 | 2.362 | 1.989 | 0.901 | 0.957 | 119 / 119 / 38 |
+  | held-out | UAT102 | 1.789 | 0.000 | 0.258 | 0.143 | 190 / 0 / 0 (n = 190) |
+  | held-out | UAT103 | 2.989 | 2.700 | 0.939 | 0.499 | 64 / 116 / 10 (n = 190) |
+
+  In held-out UAT102 no note of that module is among the five newest unliked, so newest-first A is 0 for every pair.
+  This is a property of that partition's ages and was not inspected further. Ranked MRR for UAT102 is low (0.258)
+  because verified and lecturer notes of other modules lead the feed.
 
 - **Limits:** a replay of simulated respondents, not people; one interest history shape (two likes in one module);
   the module is the relevance label, which the respondents also use. It says nothing about satisfaction, which UAT
-  measures.
+  measures. The demo seed's 15 showcase notes are the newest, so newest-first on dev reflects them.
 - **Alternatives:** keep the ranking and report the loss (ADR 0115's fallback); tune weights to the whole seed (rejected:
   no honest estimate left); a learned ranker (out of scope: the ranking stays a deterministic heuristic).
 - **Reversibility:** High: constants in `features/ranking/config.ts` and the seed are data.
-- **Tests:** TBD
+- **Tests:** OPS-TC32 to OPS-TC36 (corpus, partitions, metric, guard, held-out seed); OPS-TC21 to 23 updated; ranking
+  tests unchanged.

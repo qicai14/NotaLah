@@ -34,9 +34,12 @@ from 0 to 100 and is not a percentage. Compare the mean with the target of 80 an
 
 Use student and lecturer rows with both counts.
 
-- **Relevancy score** per list: `AVERAGE(count) / 5 * 100`. Only three notes of the topic remain after the two liked ones, so the
-  highest possible score is 60%; also report `AVERAGE(count) / 3 * 100`. A count above 3 means the instruction was not
-  followed: list such rows and report with and without them.
+- **Relevancy score** per list: `AVERAGE(count) / 5 * 100`. More than three notes of the topic remain after the two
+  liked ones, so the highest possible score is 100%. A count above 5 is impossible: list such rows as data errors and
+  report with and without them.
+- **Expected result, for comparison only:** the replay of the ranking code over every liked pair gives a mean of 2.27
+  matching notes for the ranked list against 1.91 for newest-first on the demo seed, and 2.39 against 1.35 on a
+  held-out partition (ADR 0117). It is a replay of simulated respondents, not a prediction of the UAT.
 - **Relevance rating** and **satisfaction score** per list: mean and standard deviation of D5a, D5b, D6a, D6b.
 - **Paired comparison:** for each measure count respondents with ranked higher (w), equal, and lower (l). Two-sided sign
   test: `=MIN(1, 2*BINOMDIST(MIN(w,l), w+l, 0.5, TRUE))`. State the p value and that the sample is small.
