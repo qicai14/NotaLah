@@ -8,7 +8,8 @@ import { hashPassword } from '../../features/auth/passport';
 import { assetRefs } from '../../features/notes/assetRefs';
 import { SEARCH_DOC } from '../../features/notes/repository';
 import { storage } from '../../lib/storage';
-import { MODULES, NOTES, REPORTS, USERS, USER_PROGRAMME, toDeck, uatPassword } from './data';
+import { MODULES, REPORTS, USER_PROGRAMME, toDeck, uatPassword, type UatReport } from './data';
+import { corpus, SHOWCASE, type Account, type CorpusNote, type NoteEngagement } from './corpus';
 import type { ImageName } from './slides';
 
 export interface UatCounts {
@@ -17,6 +18,8 @@ export interface UatCounts {
   notes: number;
   slides: number;
   reports: number;
+  /** Likes, comments and Super Likes by seeded peers. */
+  engagement: number;
 }
 export interface UatResult {
   db: string;
@@ -46,9 +49,70 @@ async function seedImage(client: PoolClient, db: string, userId: number, name: I
   return rows[0].id;
 }
 
-/** Adds the UAT accounts (password per role: admin123, lecturer123, student123, or UAT_PASSWORD), modules and notes in one transaction; rows that already exist are left as they are. */
-export async function seedUat(pool: Pool, password?: string): Promise<UatResult> {
+/** Peers' likes, comments and the lecturer's Super Like on a note that was just inserted; returns the rows added. */
+async function seedEngagement(client: PoolClient, noteId: number, e: NoteEngagement | undefined): Promise<number> {
+  if (!e) return 0;
+  const likes = await client.query(
+    `INSERT INTO "LIKE_T" (lik_usr_id, lik_pst_id, lik_created_at)
+     SELECT u.usr_id, $1, NOW() - x.m * INTERVAL '1 minute'
+     FROM unnest($2::TEXT[], $3::INT[]) AS x(email, m) JOIN "USER_T" u ON u.usr_email = x.email
+     ON CONFLICT DO NOTHING`,
+    [noteId, e.likes.map((l) => l.user), e.likes.map((l) => l.agoMin)],
+  );
+  const comments = await client.query(
+    `INSERT INTO "COMMENT_T" (cmt_pst_id, cmt_usr_id, cmt_body, cmt_created_at)
+     SELECT $1, u.usr_id, x.body, NOW() - x.m * INTERVAL '1 minute'
+     FROM unnest($2::TEXT[], $3::TEXT[], $4::INT[]) AS x(email, body, m) JOIN "USER_T" u ON u.usr_email = x.email`,
+    [noteId, e.comments.map((c) => c.user), e.comments.map((c) => c.body), e.comments.map((c) => c.agoMin)],
+  );
+  const verified = e.superLike
+    ? await client.query(
+        `INSERT INTO "VERIFICATION_T" (ver_pst_id, ver_usr_id, ver_created_at)
+         SELECT $1, u.usr_id, NOW() - $3::INT * INTERVAL '1 minute' FROM "USER_T" u WHERE u.usr_email = $2
+         ON CONFLICT DO NOTHING`,
+        [noteId, e.superLike.user, e.superLike.agoMin],
+      )
+    : { rowCount: 0 };
+  return (likes.rowCount ?? 0) + (comments.rowCount ?? 0) + (verified.rowCount ?? 0);
+}
+
+interface Plan {
+  users: Account[];
+  notes: CorpusNote[];
+  engagement: NoteEngagement[];
+  reports: UatReport[];
+}
+
+const ADMIN: Account = { email: 'admin@gmail.com', name: 'NotaLah Admin', role: 'admin', staffId: null };
+
+/** The demo and UAT seed: the admin, the four showcase authors, the showcase notes, the dev corpus and its peers. */
+function devPlan(): Plan {
+  const c = corpus('dev');
+  return {
+    users: [ADMIN, ...c.authors, ...c.peers],
+    notes: [...SHOWCASE, ...c.notes],
+    engagement: c.engagement,
+    reports: REPORTS,
+  };
+}
+
+/** The held-out partition: its own four authors and peers, no showcase notes, admin or reports. */
+function heldOutPlan(): Plan {
+  const c = corpus('heldout');
+  return { users: [...c.authors, ...c.peers], notes: c.notes, engagement: c.engagement, reports: [] };
+}
+
+/** Adds the UAT accounts (password per role: admin123, lecturer123, student123, or UAT_PASSWORD), modules, notes and peer engagement in one transaction; rows that already exist are left as they are. */
+export const seedUat = (pool: Pool, password?: string): Promise<UatResult> => seedPlan(pool, devPlan(), password);
+
+/** Seeds only the held-out partition (#197); same rules as seedUat. */
+export const seedHeldOut = (pool: Pool, password?: string): Promise<UatResult> =>
+  seedPlan(pool, heldOutPlan(), password);
+
+async function seedPlan(pool: Pool, plan: Plan, password?: string): Promise<UatResult> {
+  const { users: USERS, notes: NOTES, reports: REPORTS } = plan;
   const decks = NOTES.map((n) => deckSchema.parse(toDeck(n)));
+  const engagementOf = new Map(plan.engagement.map((e) => [`${e.author}|${e.title}`, e]));
   const hashes = new Map(
     await Promise.all(
       [...new Set(USERS.map((u) => u.role))].map(
@@ -61,7 +125,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
     await client.query('BEGIN');
     await client.query(`SELECT pg_advisory_xact_lock(hashtext('notalah_uat_seed'))`);
     const { rows: dbRows } = await client.query<{ db: string }>('SELECT current_database() AS db');
-    const inserted: UatCounts = { users: 0, modules: 0, notes: 0, slides: 0, reports: 0 };
+    const inserted: UatCounts = { users: 0, modules: 0, notes: 0, slides: 0, reports: 0, engagement: 0 };
 
     for (const u of USERS) {
       const r = await client.query(
@@ -80,19 +144,19 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
       inserted.modules += r.rowCount ?? 0;
     }
 
-    for (const [i, n] of NOTES.entries()) {
+    for (const n of NOTES) {
       const { rows } = await client.query<{ pst_id: number; pst_usr_id: number }>(
         `INSERT INTO "POST_T" (pst_usr_id, pst_mod_id, pst_title, pst_template, pst_aspect, pst_status, pst_visibility,
                                pst_published_at, pst_created_at, pst_updated_at)
          SELECT u.usr_id, m.mod_id, $3::VARCHAR, $4::VARCHAR, $7::VARCHAR, $6::VARCHAR, 'public',
-                NOW() - ($5::INT * INTERVAL '6 hours'), NOW() - ($5::INT * INTERVAL '6 hours'),
+                NOW() - ($5::INT * INTERVAL '1 hour'), NOW() - ($5::INT * INTERVAL '1 hour'),
                 -- A hidden note is the most recently changed one, so it is the latest hidden.
-                CASE WHEN $6::VARCHAR = 'hidden' THEN NOW() ELSE NOW() - ($5::INT * INTERVAL '6 hours') END
+                CASE WHEN $6::VARCHAR = 'hidden' THEN NOW() ELSE NOW() - ($5::INT * INTERVAL '1 hour') END
          FROM "USER_T" u, "MODULE_T" m
          WHERE u.usr_email = $1 AND m.mod_code = $2
            AND NOT EXISTS (SELECT 1 FROM "POST_T" p WHERE p.pst_usr_id = u.usr_id AND p.pst_title = $3::VARCHAR)
          RETURNING pst_id, pst_usr_id`,
-        [n.author, n.module, n.title, n.theme, NOTES.length - i, n.hidden ? 'hidden' : 'published', n.aspect],
+        [n.author, n.module, n.title, n.theme, n.ageHours, n.hidden ? 'hidden' : 'published', n.aspect],
       );
       if (rows.length === 0) continue;
       const { pst_id: id, pst_usr_id: authorId } = rows[0];
@@ -127,6 +191,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
         [id, n.tags],
       );
       await client.query(`UPDATE "POST_T" p SET pst_search_doc = ${SEARCH_DOC} WHERE p.pst_id = $1`, [id]);
+      inserted.engagement += await seedEngagement(client, id, engagementOf.get(`${n.author}|${n.title}`));
     }
     for (const r of REPORTS) {
       const author = NOTES.find((n) => n.title === r.title)?.author;
@@ -148,6 +213,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
       notes: NOTES.length,
       slides: decks.reduce((sum, d) => sum + d.slides.length, 0),
       reports: REPORTS.length,
+      engagement: plan.engagement.reduce((n, e) => n + e.likes.length + e.comments.length + (e.superLike ? 1 : 0), 0),
     };
     return {
       db: dbRows[0].db,
@@ -158,6 +224,7 @@ export async function seedUat(pool: Pool, password?: string): Promise<UatResult>
         notes: total.notes - inserted.notes,
         slides: total.slides - inserted.slides,
         reports: total.reports - inserted.reports,
+        engagement: total.engagement - inserted.engagement,
       },
     };
   } catch (err) {

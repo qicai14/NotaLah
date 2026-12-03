@@ -5,6 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vite-plus
 import { app } from '../../src/app';
 import { assetRefs } from '../../src/features/notes/assetRefs';
 import { pool } from '../../src/lib/pool';
+import { corpus, SHOWCASE } from '../../src/scripts/uat/corpus';
 import { NOTES, USERS, toDeck, uatPassword } from '../../src/scripts/uat/data';
 import { seedUat } from '../../src/scripts/uat/seed';
 import { CSRF, insertUser, truncateAll } from '../helpers';
@@ -27,7 +28,13 @@ const counts = async () => {
   return rows[0];
 };
 
-describe('UAT seed', () => {
+const dev = corpus('dev');
+/** Every note the UAT seed stores: the showcase notes, then the generated dev corpus. */
+const ALL = [...SHOWCASE, ...dev.notes];
+const NEW_USERS = 1 + dev.authors.length + dev.peers.length;
+
+// The seed now stores about 90 notes with their engagement, so a test that seeds twice needs more than the default 5 s.
+describe('UAT seed', { timeout: 60_000 }, () => {
   it('OPS-TC21: running the UAT seed twice adds nothing the second time and keeps unrelated rows', async () => {
     const otherUser = await insertUser({ email: 'other@mail.apu.edu.my' });
     const { rows } = await pool.query<{ pst_id: number }>(
@@ -37,15 +44,16 @@ describe('UAT seed', () => {
     );
 
     const first = await seedUat(pool);
-    expect(first.inserted).toMatchObject({ users: 5, notes: NOTES.length, reports: 3 });
+    expect(first.inserted).toMatchObject({ users: NEW_USERS, notes: ALL.length, reports: 3 });
     expect(first.inserted.modules).toBe(3);
+    expect(first.inserted.engagement).toBeGreaterThan(0);
     const afterFirst = await counts();
-    expect(afterFirst.users).toBe('6');
-    expect(afterFirst.posts).toBe(String(NOTES.length + 1));
+    expect(afterFirst.users).toBe(String(NEW_USERS + 1));
+    expect(afterFirst.posts).toBe(String(ALL.length + 1));
 
     const second = await seedUat(pool);
-    expect(second.inserted).toEqual({ users: 0, modules: 0, notes: 0, slides: 0, reports: 0 });
-    expect(second.skipped).toMatchObject({ users: 5, modules: 3, notes: NOTES.length, reports: 3 });
+    expect(second.inserted).toEqual({ users: 0, modules: 0, notes: 0, slides: 0, reports: 0, engagement: 0 });
+    expect(second.skipped).toMatchObject({ users: NEW_USERS, modules: 3, notes: ALL.length, reports: 3 });
     expect(await counts()).toEqual(afterFirst);
 
     const { rows: kept } = await pool.query(
@@ -56,7 +64,7 @@ describe('UAT seed', () => {
   });
 
   it('OPS-TC22: the UAT seed never wipes data or resets an existing password', async () => {
-    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts']) {
+    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts', 'corpus.ts']) {
       const src = readFileSync(new URL(`../../src/scripts/uat/${f}`, import.meta.url), 'utf8');
       expect(src, f).not.toMatch(/TRUNCATE|DELETE|DROP\s/i);
       expect(src, f).not.toMatch(/UPDATE\s+"(USER_T|MODULE_T)"|SET\s+usr_password_hash/i);
@@ -78,6 +86,11 @@ describe('UAT seed', () => {
     // The newest published notes mix modules, so a newest-first list is not one topic (ADR 0115).
     const newest = NOTES.filter((n) => !n.hidden).slice(-5);
     expect(new Set(newest.map((n) => n.module)).size).toBe(3);
+    // Still true once the generated notes are in: the five newest of the whole seed mix all three modules.
+    const youngest = ALL.filter((n) => !n.hidden)
+      .sort((a, b) => a.ageHours - b.ageHours)
+      .slice(0, 5);
+    expect(new Set(youngest.map((n) => n.module)).size).toBe(3);
 
     await seedUat(pool);
     const { rows } = await pool.query(
@@ -111,7 +124,7 @@ describe('UAT seed', () => {
     const { rows: notes } = await pool.query<{ title: string; aspect: string }>(
       `SELECT pst_title AS title, pst_aspect AS aspect FROM "POST_T"`,
     );
-    for (const row of notes) expect(row.aspect, row.title).toBe(NOTES.find((n) => n.title === row.title)!.aspect);
+    for (const row of notes) expect(row.aspect, row.title).toBe(ALL.find((n) => n.title === row.title)!.aspect);
 
     const { rows: stored } = await pool.query<{
       id: number;
@@ -187,7 +200,7 @@ describe('UAT seed', () => {
       if (u.role === 'admin') continue; // the admin owns no notes
 
       const cookie = ([] as string[]).concat(res.headers['set-cookie'] ?? []).join('; ');
-      const mine = NOTES.filter((n) => n.author === u.email && !n.hidden).map((n) => n.title);
+      const mine = ALL.filter((n) => n.author === u.email && !n.hidden).map((n) => n.title);
       const profile = await request(app).get(`/api/users/${res.body.user.id}/notes`).set('Cookie', cookie);
       expect(profile.status).toBe(200);
       expect(profile.body.notes.map((n: { title: string }) => n.title).sort()).toEqual([...mine].sort());

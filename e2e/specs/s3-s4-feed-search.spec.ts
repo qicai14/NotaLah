@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { checkAxe } from '../helpers/axe';
 import { MODULE_CODE, SEED_HASHTAG } from '../helpers/accounts';
+import { corpus, SHOWCASE } from '../../server/src/scripts/uat/corpus';
 import { login } from '../helpers/login';
 import { shoot } from '../helpers/screenshot';
 import { timed } from '../helpers/timing';
@@ -53,8 +54,15 @@ test('E2E-TC4 S4: find notes by module code and by hashtag', async ({ page }) =>
 
   await timed('S4-module', async () => {
     await search(page, MODULE_CODE);
-    // The seed has four UAT101 notes; waiting on the count stops the previous results satisfying the check.
-    await expect(page.getByRole('status').filter({ hasText: '4 results shown' })).toBeVisible();
+    // The seed has more UAT101 notes than one search page holds (20), so the page shows between a full page and all of them.
+    const seeded = [...SHOWCASE, ...corpus('dev').notes].filter((n) => n.module === MODULE_CODE && !n.hidden).length;
+    await expect(page.getByRole('status').filter({ hasText: /\d+ results shown/ })).toBeVisible();
+    await expect
+      .poll(async () => Number((await page.getByRole('status').textContent())?.match(/(\d+) results shown/)?.[1]))
+      .toBeGreaterThanOrEqual(Math.min(20, seeded));
+    expect(
+      Number((await page.getByRole('status').textContent())?.match(/(\d+) results shown/)?.[1]),
+    ).toBeLessThanOrEqual(seeded);
   });
   await shoot(page, 'S4', 'search-module');
   await checkAxe(page, 'S4-search-module');

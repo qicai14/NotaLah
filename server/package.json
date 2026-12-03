@@ -9,6 +9,7 @@
     "admin:create": "tsx src/scripts/createAdmin.ts",
     "uat:seed": "tsx src/scripts/uat/seed.ts",
     "uat:reset": "tsx src/scripts/uat/reset.ts",
+    "uat:replay": "tsx src/scripts/uat/replay.ts",
     "demo": "tsx src/scripts/uat/demo.ts",
     "demo:reset": "tsx src/scripts/uat/demo.ts reset",
     "load:seed": "tsx src/scripts/load/seed.ts",

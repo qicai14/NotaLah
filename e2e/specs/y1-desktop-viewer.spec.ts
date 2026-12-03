@@ -44,6 +44,17 @@ async function publish(page: Page, aspect: '16:9' | '4:5') {
   return (await res.json()).note.id as number;
 }
 
+/** Steps through the feed until the card with this text has loaded: with a full seed a new note can rank past the first page. */
+async function reachCard(page: Page, text: string) {
+  const card = page.getByRole('article').filter({ hasText: text }).first();
+  for (let i = 0; i < 60 && !(await card.isVisible().catch(() => false)); i++) {
+    await page.getByRole('button', { name: 'Next note' }).click();
+    await page.waitForTimeout(150);
+  }
+  await expect(card).toBeVisible();
+  return card;
+}
+
 async function slideBox(scope: Page | Locator) {
   const slide = scope.locator('[aria-roledescription="slide"]').first();
   await expect(slide).toBeVisible();
@@ -78,7 +89,7 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   await shoot(page, 'D1', 'feed');
   await checkAxe(page, 'D1-feed');
 
-  const mine = page.getByRole('article').filter({ hasText: 'Viewer 16:9' }).first();
+  const mine = await reachCard(page, 'Viewer 16:9');
   await mine.scrollIntoViewIfNeeded();
   const wideCard = await mine.locator('[aria-roledescription="slide"]').first().boundingBox();
   console.log('E2E-TC9 16:9 feed card', JSON.stringify(wideCard));
@@ -112,7 +123,7 @@ test('E2E-TC9: at 1440x900 a landscape note fills the note page and a portrait n
   expect(Math.abs(margins.left - margins.right)).toBeLessThanOrEqual(2);
 
   await page.goto('/');
-  const tallCard = page.getByRole('article').filter({ hasText: 'Viewer 4:5' }).first();
+  const tallCard = await reachCard(page, 'Viewer 4:5');
   await tallCard.evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await expect(async () => {
     const box = await slideBox(tallCard);
