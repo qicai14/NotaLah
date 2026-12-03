@@ -75,6 +75,9 @@ describe('UAT seed', () => {
     expect(NOTES.length).toBeGreaterThanOrEqual(12);
     expect(NOTES.length).toBeLessThanOrEqual(16);
     for (const n of NOTES) expect(deckSchema.safeParse(toDeck(n)).success, n.title).toBe(true);
+    // The newest published notes mix modules, so a newest-first list is not one topic (ADR 0115).
+    const newest = NOTES.filter((n) => !n.hidden).slice(-5);
+    expect(new Set(newest.map((n) => n.module)).size).toBe(3);
 
     await seedUat(pool);
     const { rows } = await pool.query(

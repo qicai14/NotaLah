@@ -1,5 +1,8 @@
 # B3: time saved with the AI assistant (UAT-S2)
 
+> **Not run in the current UAT.** ADR 0115 (3 Dec 2026) dropped moderated, timed sessions, so no B3 timing is planned.
+> The method is kept in case timing is restored.
+
 Method only (#122). The owner records the real timings during UAT (#86). The table below ships empty and no number in
 it is invented. Related: spec R28 (#110), UAT plan in `docs/chapter4/4.5_test_cases.md` section 4.5.2 (#84).
 

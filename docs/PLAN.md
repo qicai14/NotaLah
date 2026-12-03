@@ -21,7 +21,7 @@ gantt
   P0 Realign                      :p0, 2026-12-02, 1d
   P1 Code complete + freeze       :p1, 2026-12-03, 2d
   section UAT
-  P2 UAT sessions (5)             :p2, 2026-12-05, 5d
+  P2 UAT round and experts             :p2, 2026-12-05, 5d
   Meeting 3 (interim UAT results) :milestone, 2026-12-08, 0d
   section Report
   P3a Ch 1-3 fixes                :r1, 2026-12-03, 4d
