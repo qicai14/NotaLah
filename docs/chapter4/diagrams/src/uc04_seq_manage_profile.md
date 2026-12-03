@@ -8,6 +8,8 @@ sequenceDiagram
   participant M as Express middleware<br/>(optionalAuth, requireAuth, requireActive)
   participant R as users routes
   participant UR as users repository
+  participant NRP as notes repository
+  participant MR as modules routes
   participant DB@{ "type": "database" } as PostgreSQL
   U->>C: Open a profile page
   C->>M: GET /api/users/:id
@@ -18,15 +20,20 @@ sequenceDiagram
     R-->>C: 404 User not found
     C-->>U: This profile is not available
   else Profile visible
-    R->>DB: SELECT visible notes and like count from "POST_T", "LIKE_T"
+    R->>NRP: listNotesByAuthor, countLikesReceived
+    NRP->>DB: SELECT visible notes and like count from "POST_T", "LIKE_T"
     R-->>C: 200 profile with first notes
-    alt Another user's profile
+    alt Viewer has blocked this profile (UC25)
+      C-->>U: Show only the name and Unblock
+    else Another user's profile
       C-->>U: Show public details and visible notes
     else Own profile
       C-->>U: Show profile with Edit profile
       U->>C: Select Edit profile
-      C->>R: GET /api/users/:id and GET /api/programmes
-      R-->>C: Current values and programme list
+      C->>R: GET /api/users/:id
+      R-->>C: Current values
+      C->>MR: GET /api/programmes
+      MR-->>C: Programme list
       U->>C: Change fields and save
       C->>M: PUT /api/users/me with X-Requested-With and cookie
       alt Session invalid or account not active

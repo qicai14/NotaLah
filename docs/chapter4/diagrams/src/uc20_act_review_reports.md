@@ -17,7 +17,7 @@ flowchart TB
     a6["Show the error"]
   end
   subgraph S["Server"]
-    d2{"Remark given?"}
+    d2{"Outcome valid and<br/>remark given?"}
     d4{"Reports still open?"}
     a7["Resolve all open reports of that target<br/>as dismissed or upheld"]
     d3{"Outcome is hide?"}

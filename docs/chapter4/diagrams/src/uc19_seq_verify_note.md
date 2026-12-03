@@ -15,8 +15,8 @@ sequenceDiagram
     L->>C: Select Super Like, confirm with optional remark
     C->>API: POST /api/notes/{id}/verify<br/>cookie and X-Requested-With: notalah
     API->>DB: Check role and approval, read the visible note in "POST_T"
-    alt refused (not approved or restricted, hidden, own or co-edited, long remark)
-      API-->>C: 400, 403, 404 or 409
+    alt refused (no session, not approved or restricted, hidden, own or co-edited, long remark)
+      API-->>C: 400, 401, 403, 404 or 409
       C-->>L: Show the error
     else allowed
       API->>R: addVerification

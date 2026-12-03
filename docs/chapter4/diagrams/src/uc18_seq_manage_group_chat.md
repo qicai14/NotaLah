@@ -41,7 +41,7 @@ sequenceDiagram
     alt leaving, or owner removing a member
       R->>DB: DELETE "CONV_MEMBER_T", pass ownership or delete empty group
       R->>DB: COMMIT
-      API->>IO: Leave the room, emit conversation:removed and updated
+      API->>IO: Leave the room, emit conversation:removed, and conversation:updated if the group still exists
       API-->>C: 200 {ownerId}
     else refused
       API-->>C: 403 or 404

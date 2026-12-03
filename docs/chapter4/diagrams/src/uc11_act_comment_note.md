@@ -27,7 +27,7 @@ flowchart TB
   end
   subgraph S["Server"]
     d7{"Note visible to viewer?"}
-    d3{"Account active and note visible?"}
+    d3{"Session valid, account active, note visible?"}
     d4{"Body, slide, parent and mentions valid?"}
     a9["Reply 400, 401, 403 or 404"]
     a11["Store the comment or one-level reply and its interaction"]

@@ -17,7 +17,7 @@ sequenceDiagram
   API-->>C: 200 report groups
   A->>C: Review a note
   C->>API: GET /api/admin/reports/{noteId}
-  API-->>C: 200 note with its open reports
+  API-->>C: 200 note with its open reports, or 404 once they are resolved
   alt report on the note
     A->>C: Dismiss or Hide note, with a remark
     C->>API: POST /api/admin/reports/{noteId}/resolve
@@ -27,8 +27,8 @@ sequenceDiagram
     C->>API: POST /api/admin/reports/annotations/{annId}/resolve
     API->>R: resolveAnnotationReports
   end
-  Note over C,API: Both writes carry the cookie and X-Requested-With: notalah
-  alt remark missing
+  Note over C,API: Both writes carry the cookie and X-Requested-With: notalah. A caller who is not an administrator is refused with 401 or 403
+  alt outcome is not dismiss or hide, or remark missing or over 300 characters
     API-->>C: 400
     C-->>A: Show the error
   else remark given

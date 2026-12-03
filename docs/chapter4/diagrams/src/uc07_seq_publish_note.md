@@ -23,8 +23,8 @@ sequenceDiagram
     end
     MW->>NR: Check header, cookie and active account
     NR->>DB: Check access to "POST_T"
-    alt session invalid, account not active or not allowed
-      NR-->>C: 401, 403 or 404
+    alt header or limit refused, session invalid, account not active or not allowed
+      NR-->>C: 401, 403, 404 or 429
       C-->>U: Show the refusal
     else allowed
       NR->>NR: Check title, slide content, module,<br/>hashtag and visibility
