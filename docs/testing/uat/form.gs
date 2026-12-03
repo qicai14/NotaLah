@@ -8,8 +8,8 @@
  * 4. Optional, for the expert round: run buildExpertForm the same way.
  * 5. Preview each form, submit one test response, then delete it. Each run creates a new form.
  *
- * Collect no emails and require no sign-in: setRequireLogin(false) only works for accounts outside a Workspace
- * domain; a Workspace admin policy may force sign-in or limit-to-domain regardless of this script.
+ * Collect no emails and require no sign-in: setRequireLogin is Workspace-only (skipped on personal accounts, whose forms
+ * never require sign-in); a Workspace admin policy may force sign-in or limit-to-domain regardless of this script.
  */
 
 var SUS = [
@@ -50,7 +50,8 @@ var EXPERT_CONSENT =
 function baseForm_(title, confirmation) {
   var f = FormApp.create(title);
   f.setCollectEmail(false);
-  f.setRequireLogin(false);
+  // Workspace-only setting; personal Google accounts throw "not supported" and never require sign-in anyway.
+  try { f.setRequireLogin(false); } catch (e) { Logger.log("setRequireLogin skipped: " + e.message); }
   f.setLimitOneResponsePerUser(false);
   f.setProgressBar(true);
   f.setConfirmationMessage(confirmation);
@@ -229,8 +230,17 @@ function buildExpertForm() {
   para_(f, 'What would you change?');
   scale_(f, 'The order of the ranked feed, with "Why this note?", is sensible for study use.');
 
-  // E. Comments
-  f.addPageBreakItem().setTitle('E. Comments');
+  // E. Overall rating: the four course UAT categories (Objectives Met, Performance, Security, Error-Free), worded as
+  // the respondent form's section E so the two sets can be compared.
+  f.addPageBreakItem().setTitle('E. Overall rating')
+    .setHelpText('1 = strongly disagree, 5 = strongly agree.');
+  scale_(f, 'Objectives met: NotaLah let me do my tasks and helps with finding, trusting and sharing study notes.');
+  scale_(f, 'Performance: pages, the feed and search responded quickly.');
+  scale_(f, 'Security: I trust that only the right people can change content, and how messages from strangers are handled.');
+  scale_(f, 'Error-free: I did not meet errors, crashes or wrong results.');
+
+  // F. Comments
+  f.addPageBreakItem().setTitle('F. Comments');
   para_(f, 'Any other comments or concerns.', false);
 
   consentChoices_(consent);

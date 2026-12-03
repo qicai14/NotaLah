@@ -43,8 +43,17 @@ if unsure."
   5._ What would you change? _Paragraph._
 - **D4.** The order of the ranked feed, with "Why this note?", is sensible for study use. _Scale 1 to 5._
 
-## E. Comments
+## E. Overall rating
 
-- **E1.** Any other comments or concerns. _Paragraph, optional._
+The four course UAT categories, worded as the respondent form's section E. _Scale 1 to 5 each._
+
+- **E1.** Objectives met: NotaLah let me do my tasks and helps with finding, trusting and sharing study notes.
+- **E2.** Performance: pages, the feed and search responded quickly.
+- **E3.** Security: I trust that only the right people can change content, and how messages from strangers are handled.
+- **E4.** Error-free: I did not meet errors, crashes or wrong results.
+
+## F. Comments
+
+- **F1.** Any other comments or concerns. _Paragraph, optional._
 
 Confirmation message: the thank-you line in [consent.md](../consent.md).
