@@ -23,7 +23,7 @@ flowchart TB
     a7["Return it unchanged"]
     d5{"Approved lecturer?"}
     a8["Delete own verification and return<br/>whether others still verify"]
-    a9["Refuse with 400, 403, 404 or 409"]
+    a9["Refuse with 400, 401, 403, 404 or 409"]
   end
   e1(((End)))
 

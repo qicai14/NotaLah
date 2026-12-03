@@ -18,10 +18,10 @@ sequenceDiagram
   C-->>A: List role, status and upheld reports
   A->>C: Choose an action, enter a reason and confirm
   C->>API: POST /api/admin/users/{userId}/{action}<br/>cookie and X-Requested-With: notalah
-  alt reason missing
-    API-->>C: 400
+  alt unknown action, or reason missing or over 300 characters
+    API-->>C: 404 or 400
     C-->>A: Show the error
-  else reason given
+  else action known and reason given
     API->>R: applyAccountAction
     R->>DB: BEGIN, SELECT "USER_T" FOR UPDATE
     alt unknown, administrator or deleted target

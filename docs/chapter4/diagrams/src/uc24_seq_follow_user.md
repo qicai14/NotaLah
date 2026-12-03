@@ -41,7 +41,7 @@ sequenceDiagram
     R->>DB: DELETE "FOLLOW_T"
     API->>R: getFollowState
     R->>DB: SELECT counts and follow flags
-    API-->>C: 200 follow state, or 204 if the target is hidden
+    API-->>C: 200 follow state, or for a hidden target 204 if a follow was removed and 404 if none existed
     C-->>U: Show the new follow state
   end
 ```

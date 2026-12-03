@@ -6,7 +6,7 @@ Mermaid has no activity type; swimlanes are subgraphs.
 flowchart TB
   subgraph User["Student / Lecturer"]
     start((Start))
-    u1["Select a text box and open AI help"]
+    u1["Select a text box and open AI help<br/>(offered only when AI is available)"]
     u2["Choose Rewrite clearer, Shorten or Quiz me"]
   end
   subgraph Client

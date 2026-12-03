@@ -18,18 +18,18 @@ sequenceDiagram
     C->>NR: PUT /api/notes/{id} {slides, status: published,<br/>baseUpdatedAt} with cookie and header
     NR->>NR: requireAuth, requireActive, validate body
     NR->>DB: Check access, module and referenced media
-    alt session, access or fields invalid
-      NR-->>C: 400, 401, 403 or 404
+    alt header, limit, session, access or fields invalid
+      NR-->>C: 400, 401, 403, 404 or 429
       C-->>U: Show the error
     else valid
       NR->>RP: replaceNote(id, note, editor, baseUpdatedAt)
       RP->>DB: BEGIN, SELECT "POST_T" FOR UPDATE
-      alt locked or changed elsewhere
+      alt locked, changed elsewhere, or owner changed visibility or module
         NR-->>C: 423 or 409
         C-->>U: Show the lock or conflict message
       else free and current
         RP->>DB: UPDATE "POST_T", rewrite slides and hashtags, COMMIT
-        opt title, aspect or slides changed
+        opt a lecturer's Super Like is now older than the last content edit
           NR->>NS: notifyVoidedVerifiers(id, editor)
           NS->>DB: INSERT "NOTIFICATION_T" for those lecturers
         end

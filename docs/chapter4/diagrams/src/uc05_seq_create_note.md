@@ -15,7 +15,8 @@ sequenceDiagram
   C->>MR: GET /api/modules
   MR-->>C: Module list
   C-->>U: Editor with one blank slide
-  U->>C: Enter title, pick theme, edit slides, choose module
+  U->>C: Enter title, pick theme, edit slides, optionally choose module
+  Note over U,C: Autosave runs 2 s after any change to a draft, so module and hashtags may still be missing
   loop each hashtag typed
     U->>C: Type a hashtag
     alt invalid characters or more than 5
@@ -26,14 +27,14 @@ sequenceDiagram
   end
   C->>MW: Autosave POST /api/notes {title, theme, aspect,<br/>slides, moduleId, hashtags, status: draft}
   MW->>MW: Check header, write limit, cookie, role and status
-  alt session invalid or account not active
-    MW-->>C: 401 or 403
+  alt header missing, write limit reached, session invalid or account not active
+    MW-->>C: 401, 403 or 429
     C-->>U: End the session or show Not saved
   else allowed
     MW->>NR: Forward with the user
     NR->>NR: parseNoteBody validates and sanitises
     NR->>DB: Check "MODULE_T" and any referenced "ASSET_T" rows
-    alt fields, module or media invalid
+    alt fields, module, media or music track invalid
       NR-->>C: 400 {errors}
       C-->>U: Show Not saved and the errors
     else valid

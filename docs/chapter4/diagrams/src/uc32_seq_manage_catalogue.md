@@ -11,6 +11,9 @@ sequenceDiagram
 
   Note over A,API: Writes carry the cookie and X-Requested-With: notalah
   alt modules
+    A->>C: Open the module list
+    C->>API: GET /api/admin/modules
+    API-->>C: 200 modules
     A->>C: Add or rename a module
     C->>API: POST /api/admin/modules<br/>or PATCH /api/admin/modules/{moduleId}
     alt input invalid
@@ -28,6 +31,8 @@ sequenceDiagram
       end
     end
   else academic terms (no screen, direct API call)
+    A->>API: GET /api/admin/terms
+    API-->>A: 200 terms
     alt delete a term
       A->>API: DELETE /api/admin/terms/{termId}
       API->>R: deleteTerm

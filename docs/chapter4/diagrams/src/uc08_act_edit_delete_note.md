@@ -22,7 +22,7 @@ flowchart TB
     d2{"Session, access and<br/>fields valid?"}
     d3{"Locked or changed<br/>elsewhere?"}
     s1["Replace the note in one transaction"]
-    d4{"Title, aspect or<br/>slides changed?"}
+    d4{"Any Super Like older than<br/>the last content edit?"}
     s2["Older Super Likes stop counting,<br/>notify those lecturers"]
     d6{"Signed in<br/>and owner?"}
     s3["Mark the note deleted"]

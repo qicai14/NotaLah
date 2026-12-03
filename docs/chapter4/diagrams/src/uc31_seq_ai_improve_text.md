@@ -32,9 +32,11 @@ sequenceDiagram
         alt provider failure or invalid reply
           AR-->>C: 422, 502 or 503
           C-->>U: Show the error
+        else request timed out or cancelled in the client
+          C-->>U: Stop waiting and show why nothing was applied
         else valid reply
           AR-->>C: 200 {text or questions, aiToken}
-          alt box changed or no room for the result
+          alt box changed, locked or gone, no room for the result, or a quiz reply that is not 3 to 5 question pairs
             C-->>U: Show why nothing was applied
           else quiz
             C-->>U: Add a quiz slide

@@ -8,8 +8,8 @@ Read [STATE.md](STATE.md) (ledger), [PLAN.md](PLAN.md) (gates to 16 Dec), [SPEC.
   checksum-pinned ffmpeg 8.1.3, ADR 0114), #193 (option C: `/cai:ticket` is the single ticket entry point).
 - `v1.0-uat` tagged on da7c06c after main CI was green. Repo `delete_branch_on_merge` is on.
 - Tests on the deploy-prep base: server 506 pass, client 239, shared 17; `vp run check` green.
-- ADRs: 0115 reserved for the 3 Dec UAT plan (supersedes 0111, comes with #194); 0116 written in deploy prep
-  (uncommitted, below). Next free: 0117.
+- ADRs: 0115 reserved for the 3 Dec UAT plan (supersedes 0111, comes with #194); 0116 (expert deployment, #195).
+  Next free: 0117.
 
 ## Open work
 | Item | Where | Needs |

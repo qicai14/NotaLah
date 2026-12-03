@@ -15,6 +15,50 @@ These come from the Investigation Report (IR) the project is marked against.
   - Free-tier limits (spin-down, database retention), Socket.io and Postgres fit, and the Pages proxy, `CLIENT_ORIGIN` and
     cookie settings are for a dedicated session. That session uses the researcher agent and checks each limit against
     official docs before relying on it.
+  - Exception for the expert round (ADR 0116, 3-4 Dec 2026): a free Render deploy for up to 3 named experts, torn down
+    after UAT. Runbook at the end of this file. Local behaviour is unchanged.
 - **Ask the user before**: scope changes, paid services, new keys, deleting user files, repository settings.
 - **Report drafts** stay in Markdown in `../FYP_Submissions/drafts/` until the final .docx pass.
 - **Diagrams** are Mermaid text, never PlantUML.
+
+## Expert deployment runbook (ADR 0116)
+Free tier only, experts only, timebox 3-4 Dec 2026; the AI caps stay on. Fallback if anything fails: the experts test on
+the owner's localhost like the other participants. Shape: one Render Docker web service (API, Socket.io and the built
+client on one origin, `SINGLE_ORIGIN=true`) plus a free Render Postgres, both from `render.yaml`. Limits checked against
+render.com/docs/free and /docs/blueprint-spec on 3 Dec 2026.
+
+Free-tier limits to tell the experts: the service sleeps after 15 idle minutes and takes about a minute to wake (the
+first page load is slow); the disk is wiped on every restart, so uploads live in R2, not on the service; 750 instance
+hours a month; the free Postgres is 1 GB with no backups and **expires 30 days after creation** (14 more days to
+upgrade, then it is deleted), one free database per workspace. There is no pre-deploy command on the free plan, so the
+start command runs `dbmate up` before the server.
+
+Owner steps (the agent did none of them):
+1. Create a Render account, connect the GitHub repo `qicai14/NotaLah`, and create a Blueprint from `render.yaml` on
+   `main` once the PR is merged. Render creates `notalah-db` and `notalah-expert` and asks for the `sync: false` values.
+2. Type those values in the Render dashboard only, never in the repo or chat. Required: `R2_ACCOUNT_ID`,
+   `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (the D60 bucket; the server refuses local disk in
+   production). Optional, empty switches the feature off: `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`,
+   `UNSPLASH_ACCESS_KEY`, `JAMENDO_CLIENT_ID`, `SENTRY_DSN`. `JWT_SECRET` is generated, `DATABASE_URL` is linked and
+   `CLIENT_ORIGIN` defaults to Render's `RENDER_EXTERNAL_URL`. The usage caps in `render.yaml` can only be lowered.
+3. After the first deploy open `https://<service>.onrender.com/api/health` (expect `status: ok`) and `/api/health/db`,
+   then load the site and register once to check the cookie. First deploy only: the log must show `dbmate` applying the
+   migrations (Render's internal connection string makes TLS optional and has no `sslmode`; if dbmate or the server
+   cannot connect, that is the first suspect). Also check the client IP seen by the rate limits: add `DEBUG_PROXY=1`,
+   redeploy, open `/api/health` from your browser and confirm the log's `ip` is your address, not Render's; then remove
+   `DEBUG_PROXY` (ADR 0116 assumes `TRUST_PROXY=1` gives the real client IP behind Render's proxy).
+4. Lecturer accounts (D6: a lecturer registers as pending and an admin approves). The database is private-network only
+   (`ipAllowList: []`). Create the one admin from your machine like this: in the Render dashboard, the database,
+   Networking, add your current IP as a temporary entry; copy the **external** connection string (Connections) into the
+   shell variable for this one command only, never into a file; run the command; then **remove the IP entry**.
+   Give the password without leaving it in shell history: set `HISTCONTROL=ignorespace` and start the line with a
+   space, or `read -s ADMIN_PASSWORD` first and export it. Render's web Shell (Shell tab) would avoid the IP entry, but
+   it was not confirmed for free web services, so check the tab first. The command, with the three `ADMIN_*` values and
+   `DATABASE_URL` set in the environment:
+   `vp run server#admin:create`.
+   Each expert registers on the deployed site as a lecturer with a staff ID; sign in as the admin and approve them.
+   Never run `uat:seed`, `demo` or `demo:reset` against the Render database.
+5. Send the experts the URL with the consent text and form from the UAT pack; warn them about the first-load delay.
+6. Tear down right after UAT: delete the web service and the database in the dashboard (it holds expert data), delete
+   the R2 objects the round created, rotate or delete the AI and R2 keys entered, and record the date in
+   `docs/HANDOVER.md`.

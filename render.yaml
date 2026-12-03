@@ -1,44 +1,73 @@
-# Render Blueprint for the API (R11, D74, D77): one free Docker web service. Deploys only through the deploy hook that
-# .github/workflows/deploy.yml calls after CI and migrations pass. `sync: false` keys are typed in the Render dashboard
-# when the Blueprint is first applied; no secret lives in this file.
+# Render Blueprint for the expert deployment (ADR 0116, supersedes the Pages-proxy layout of D74/D77 for this round).
+# One free Docker web service serves the API, Socket.io and the built client from a single origin, with a free
+# Postgres. No Cloudflare Pages, Neon or GitHub deploy secrets are needed. `sync: false` values are typed in the Render
+# dashboard when the Blueprint is first applied; no secret lives in this file. Runbook: docs/conventions/project-rules.md (Expert deployment runbook).
+# Free-tier limits: the service sleeps after 15 idle minutes (about a minute to wake), the disk is wiped on every
+# restart, and the free Postgres expires 30 days after creation (1 GB, no backups).
+databases:
+  - name: notalah-db
+    plan: free
+    region: singapore
+    databaseName: notalah
+    user: notalah
+    # Private network only: no external connection can reach the data. The owner adds a temporary entry in the
+    # dashboard when running admin:create (runbook step 4) and removes it afterwards.
+    ipAllowList: []
+
 services:
   - type: web
-    name: notalah-api
+    name: notalah-expert
     runtime: docker
     plan: free
     region: singapore
     dockerfilePath: ./Dockerfile
     dockerContext: .
+    # Deploys happen from the dashboard (Manual Deploy), never on a push, so the round tests one fixed commit.
     autoDeployTrigger: 'off'
-    # Liveness only, no database query, so Neon can scale to zero (D81); /api/health/db is the readiness check.
+    # Liveness only, no database query; /api/health/db is the readiness check.
     healthCheckPath: /api/health
+    # The free plan has no preDeployCommand, so the start command runs the migrations first (dbmate is in the image,
+    # reads DATABASE_URL and skips applied migrations), then `exec` replaces the shell with node so that Render's
+    # SIGTERM reaches the graceful shutdown in server.ts.
+    dockerCommand: sh -c "dbmate --no-dump-schema up && exec node dist/server.js"
     envVars:
       - key: NODE_ENV
         value: production
-      # Pages Function + Render's proxy (D74); confirm once with DEBUG_PROXY=1 (README "Deploy notes").
+      - key: SINGLE_ORIGIN
+        value: 'true'
+      - key: CLIENT_DIST_DIR
+        value: /app/client/dist
+      # One hop: Render's own proxy. CLIENT_ORIGIN defaults to RENDER_EXTERNAL_URL in single-origin mode.
       - key: TRUST_PROXY
-        value: '2'
+        value: '1'
       - key: COOKIE_SECURE
         value: 'true'
       - key: STORAGE_DRIVER
         value: r2
       - key: VIDEO_PROFILE
         value: free
-      # 0.1 CPU (D81): cost 12 takes about 3 s per login there, cost 10 about 0.8 s; 20 attempts a minute per IP then
-      # use at most about a quarter of the CPU instead of all of it.
+      # 0.1 CPU (D81): bcrypt cost 10 takes about 0.8 s per login there, 12 about 3 s.
       - key: BCRYPT_ROUNDS
         value: '10'
       - key: AUTH_ATTEMPTS_PER_MINUTE
         value: '20'
-      - key: CLIENT_ORIGIN
-        sync: false
-      # The same value as the Pages project's PROXY_SECRET secret; requests without it get 403 (D77).
-      - key: PROXY_SECRET
-        sync: false
+      # Usage caps (R34, R28) are always on and an env value can only lower them. These are tighter than the defaults
+      # for three experts over two days: 150 AI calls and 60,000 tokens a day, 25 Unsplash calls an hour, 10 GB served.
+      - key: USAGE_CAP_AI_REQUESTS
+        value: '150'
+      - key: USAGE_CAP_AI_TOKENS
+        value: '60000'
+      - key: USAGE_CAP_UNSPLASH
+        value: '25'
+      - key: USAGE_CAP_SERVED_BYTES
+        value: '10000000000'
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: notalah-db
+          property: connectionString
+      # Generated once by Render; never typed or stored anywhere else.
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: R2_ACCOUNT_ID
         sync: false
       - key: R2_ACCESS_KEY_ID
@@ -47,9 +76,16 @@ services:
         sync: false
       - key: R2_BUCKET
         sync: false
-      - key: SENTRY_DSN
+      # AI assistant; leave all three empty to turn it off (the routes then answer 404).
+      - key: AI_BASE_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
         sync: false
       - key: UNSPLASH_ACCESS_KEY
         sync: false
       - key: JAMENDO_CLIENT_ID
+        sync: false
+      - key: SENTRY_DSN
         sync: false

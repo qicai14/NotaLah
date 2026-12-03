@@ -14,8 +14,8 @@ sequenceDiagram
   C->>MW: POST /api/notes or PUT /api/notes/{id}<br/>{status: draft, slides, baseUpdatedAt}
   MW->>NR: Check header, cookie and active account
   NR->>DB: Check access, module and referenced media
-  alt session, access or fields invalid
-    NR-->>C: 400, 401, 403 or 404
+  alt header, limit, session, access or fields invalid
+    NR-->>C: 400, 401, 403, 404 or 429
     C-->>U: Show Not saved and keep the content
   else valid
     alt new note (POST)

@@ -22,9 +22,9 @@ flowchart TB
     d3{"New follow?"}
     a7["Store the follow and<br/>notify the target"]
     a8["Keep the existing follow"]
-    a9["Delete the follow"]
+    a9["Delete the follow; a hidden target gives<br/>204, or 404 if none existed"]
     a10["Return counts, follow flags<br/>and friend status"]
-    a11["Refuse with 400, 403 or 404"]
+    a11["Refuse with 400, 401, 403 or 404"]
   end
   e1(((End)))
 
