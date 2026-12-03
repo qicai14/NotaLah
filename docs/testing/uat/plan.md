@@ -27,16 +27,18 @@ Not measured in this round: task times (including the UAT-S4 30 second target an
 ## The chronological baseline
 
 For a new account that follows the four seeded authors, the **Following** tab lists the seeded published notes newest
-first, and the **Feed** tab ranks the same notes with the heuristic. The seed has no likes, so each respondent first
-likes two notes on one topic; the ranked list then has an interest history to use. In each list respondents skip the
-two liked notes and judge the first five others; three notes of the topic remain, so at most three of the five can
-match. The seed publishes the modules in turn, so the newest notes are not all one topic. The tabs are labelled, so
+first, and the **Feed** tab ranks the same notes with the heuristic. The seed already has likes, comments and four Super Likes
+from 30 peer accounts, but none from the respondent, so each respondent first likes two notes on one topic; the ranked list then has an interest history to use. In each list respondents skip the
+two liked notes and judge the first five others; more than three notes of the topic remain, so all five can match.
+The seed publishes the modules in turn, so the newest notes are not all one topic. The tabs are labelled, so
 the comparison is not blind. The order of viewing alternates; viewing **Following** first records views that can
 change the ranked list, so the analysis also splits the results by order.
 
-A replay of the ranking code over every possible liked pair (3 Dec, no users involved) gave one or two matching notes
-for both lists, with the newest-first list ahead more often (ADR 0115). Do not expect the ranked list to win on this
-seed, and report whatever respondents give.
+A reproducible replay of the ranking code over every possible liked pair (`vp run server#uat:replay -- dev`, no users
+involved) gave, on the demo seed of about 71 notes, 2.27 matching notes among the first five unliked for the ranked
+list against 1.91 for newest-first (ranked higher in 229 of 552 pairs, equal in 238, lower in 85). On a held-out
+partition it gave 2.39 against 1.35, inflated by one module whose notes are never among that partition's newest; on
+the demo seed newest-first has the better first-match rank in UAT103 (ADR 0117). Report whatever respondents give.
 
 ## Facilitator: once
 
