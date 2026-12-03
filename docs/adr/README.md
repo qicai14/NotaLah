@@ -30,4 +30,5 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0114](0114-checksum-pinned-static-ffmpeg-in-ci.md) checksum-pinned ffmpeg in CI,
 [0115](0115-uat-anonymous-round-and-expert-review.md) anonymous UAT round and expert review (supersedes 0111),
 [0116](0116-expert-deployment-free-tier.md) free timeboxed expert deployment (changes D82),
-[0117](0117-ranked-feed-remeasured-held-out.md) ranked feed re-measured on a realistic seed with a held-out partition.
+[0117](0117-ranked-feed-remeasured-held-out.md) ranked feed re-measured on a realistic seed with a held-out partition,
+[0118](0118-uat-analysis-descriptive-comparison.md) UAT ranked-feed comparison reported as measured, no significance test.
