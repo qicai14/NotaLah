@@ -40,6 +40,7 @@ describe('check-chapter4', () => {
       '4.3_database_design',
       '4.4_interface_design',
       '4.5_test_cases',
+      '4.7_references',
     ];
     parts.forEach((p) => writeFileSync(path.join(d, `${p}.md`), ''));
     const write = (body) => writeFileSync(path.join(d, '4.1_introduction.md'), body.replace(/\n/g, '\r\n'));
