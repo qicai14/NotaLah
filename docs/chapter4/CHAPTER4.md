@@ -1119,7 +1119,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | | vjb_created_at | TIMESTAMPTZ | | NOT NULL | Time queued |
 | | vjb_updated_at | TIMESTAMPTZ | | NOT NULL | Last change |
 
-	The schema is created by the versioned migration file `server/db/migrations/20261013000001_initial_schema.sql`, so that every later change is recorded as a new migration rather than an edit to the live database. Indexes are defined for the access paths that determine performance: published posts ordered by publication time for the feed, the GIN index on pst_search_doc (PostgreSQL Global Development Group, n.d.-a) and the hashtag index on POST_HASHTAG_T for the sub-three-second search target (FR5, NFR1), and the user and time index on INTERACTION_T for building interest vectors. Migrations added after the initial schema create further indexes, each for one access path:
+	The schema is created by the versioned migration file `server/db/migrations/20261013000001_initial_schema.sql`, so that every later change is recorded as a new migration rather than an edit to the live database. Indexes are defined for the access paths that determine performance: published posts ordered by publication time for the feed, the GIN index on pst_search_doc (PostgreSQL Global Development Group, n.d.-b) and the hashtag index on POST_HASHTAG_T for the sub-three-second search target (FR5, NFR1), and the user and time index on INTERACTION_T for building interest vectors. Migrations added after the initial schema create further indexes, each for one access path:
 
 - `comment_like_comment_idx` on COMMENT_LIKE_T (clk_cmt_id): counts the likes of each comment when comments are listed.
 - `interaction_user_post_time_idx` on INTERACTION_T (int_usr_id, int_pst_id, int_created_at DESC): finds a viewer's latest interaction with a note for the view-logging window and the interest vector.
@@ -2434,7 +2434,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | 10 | I needed to learn a lot of things before I could get going with this system | | | |
 | **SUS score** | | | | |
 
-	The SUS is scored in the standard way (Brooke, 1996, as cited in UniversitÃ© Grenoble Alpes, n.d.). Each odd-numbered item contributes its rating minus 1, and each even-numbered item contributes 5 minus its rating. The sum is multiplied by 2.5 to give a score from 0 to 100. The target is a mean of at least 80, which lies between the Good and Excellent anchors of the adjective scale (Bangor et al., 2009). Each stretch participant adds a column.
+	The SUS is scored in the standard way (Brooke, 1996, as cited in Université Grenoble Alpes, n.d.). Each odd-numbered item contributes its rating minus 1, and each even-numbered item contributes 5 minus its rating. The sum is multiplied by 2.5 to give a score from 0 to 100. The target is a mean of at least 80, which lies between the Good and Excellent anchors of the adjective scale (Bangor et al., 2009). Each stretch participant adds a column.
 
 *Table 4.64: Apps used per study session (NFR4)*
 
@@ -2473,5 +2473,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 Bangor, A., Kortum, P. T., & Miller, J. T. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies, 4*(3), 114–123.
 
 PostgreSQL Global Development Group. (n.d.-a). Controlling text search (Section 12.3.3, Ranking search results). In *PostgreSQL 17 documentation*. Retrieved December 3, 2026, from https://www.postgresql.org/docs/17/textsearch-controls.html
+
+PostgreSQL Global Development Group. (n.d.-b). Preferred index types for text search (Section 12.9). In *PostgreSQL 17 documentation*. Retrieved December 3, 2026, from https://www.postgresql.org/docs/17/textsearch-indexes.html
 
 Université Grenoble Alpes, INSPE. (n.d.). *Questionnaire System Usability Scale (Brooke, 1996 ; 2013)* [Teaching sheet]. Retrieved December 4, 2026, from https://inspe-sciedu.gricad-pages.univ-grenoble-alpes.fr/banque/_downloads/8d45c21eb57a040169fc5217eb70af54/sus.pdf
