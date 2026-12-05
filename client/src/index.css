@@ -24,37 +24,40 @@
 
 /*
  * NotaLah design tokens. Every colour in the app is one of these variables: swap a palette by editing these two
- * blocks only (see client/DESIGN.md). Components use the Tailwind names in @theme inline below, never raw colours.
- * Apple-neutral: one blue accent for actions and focus, grey text, soft surfaces. --slide* and --board-* are deck-owned.
+ * blocks and the palette below (see client/DESIGN.md). Components use the Tailwind names in @theme inline below,
+ * never raw colours.
+ * Fable (ADR 0122): cream paper in light, deep forest green in dark; forest (light) or sky (dark) for actions and focus.
+ * Tokens equal to a Fable colour point at --color-brand-* below, the one place those values live. --slide* and
+ * --board-* are deck-owned and never follow the theme.
  */
 :root {
-  --background: #ffffff;
-  --foreground: #1d1d1f;
-  --surface: #f5f5f7;
-  --surface-strong: #e8e8ed;
-  --card: #ffffff;
-  --card-foreground: #1d1d1f;
-  --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
-  --muted: #f5f5f7;
-  --muted-foreground: #68686d;
-  --border: #d2d2d7;
-  --input: #86868b;
-  --primary: #0066cc;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f5f7;
-  --secondary-foreground: #1d1d1f;
-  --accent: #eeeef1;
-  --accent-foreground: #1d1d1f;
-  --ring: #0066cc;
-  --destructive: #d70015;
-  --destructive-foreground: #ffffff;
-  --success: #1f7a38;
-  --like: #e5163f;
-  --annotation: rgb(0 102 204 / 0.18);
-  --annotation-flash: rgb(0 102 204 / 0.42);
-  --overlay: rgb(29 29 31 / 0.55);
-  --rail: #fbfbfd;
+  --background: var(--color-brand-paper);
+  --foreground: var(--color-brand-ink);
+  --surface: #efeae0;
+  --surface-strong: #e6dfd2;
+  --card: #fcfaf6;
+  --card-foreground: var(--color-brand-ink);
+  --popover: #fdfbf8;
+  --popover-foreground: var(--color-brand-ink);
+  --muted: #efeae0;
+  --muted-foreground: #5e5650;
+  --border: #d6ccbb;
+  --input: #8a8076;
+  --primary: var(--color-brand-forest);
+  --primary-foreground: var(--color-brand-paper);
+  --secondary: #efeae0;
+  --secondary-foreground: var(--color-brand-ink);
+  --accent: #e9e3d8;
+  --accent-foreground: var(--color-brand-ink);
+  --ring: var(--color-brand-forest);
+  --destructive: #b3261e;
+  --destructive-foreground: #fdfbf8;
+  --success: #17703a;
+  --like: #d4183d;
+  --annotation: color-mix(in srgb, var(--color-brand-sky) 26%, transparent);
+  --annotation-flash: color-mix(in srgb, var(--color-brand-sky) 50%, transparent);
+  --overlay: rgb(22 16 21 / 0.5);
+  --rail: #f2eee6;
   --slide: #ffffff;
   --slide-foreground: #15171c;
   --slide-muted: #f1f2f5;
@@ -73,39 +76,39 @@
   --media-shadow: rgb(0 0 0 / 0.7);
   --media-backdrop: #0b0c10;
   --editor-guide: #e5167a;
-  --editor-canvas: #e8e8ed;
-  --shadow-color: 240 3% 11%;
+  --editor-canvas: #e2dace;
+  --shadow-color: 28 24% 22%;
   color-scheme: light;
 }
 
 .dark {
-  --background: #1c1c1e;
-  --foreground: #f5f5f7;
-  --surface: #2c2c2e;
-  --surface-strong: #38383a;
-  --card: #232325;
-  --card-foreground: #f5f5f7;
-  --popover: #242426;
-  --popover-foreground: #f5f5f7;
-  --muted: #2c2c2e;
-  --muted-foreground: #a1a1a6;
-  --border: #48484a;
-  --input: #7c7c80;
-  --primary: #2997ff;
-  --primary-foreground: #001a33;
-  --secondary: #2c2c2e;
-  --secondary-foreground: #f5f5f7;
-  --accent: #323234;
-  --accent-foreground: #f5f5f7;
-  --ring: #2997ff;
-  --destructive: #ff5b52;
-  --destructive-foreground: #1f0301;
-  --success: #30d158;
-  --like: #ff4d6a;
-  --annotation: rgb(41 151 255 / 0.3);
-  --annotation-flash: rgb(41 151 255 / 0.6);
-  --overlay: rgb(0 0 0 / 0.65);
-  --rail: #18181a;
+  --background: #0d2c23;
+  --foreground: var(--color-brand-paper);
+  --surface: #143a2e;
+  --surface-strong: #1c4838;
+  --card: #11332a;
+  --card-foreground: var(--color-brand-paper);
+  --popover: #133629;
+  --popover-foreground: var(--color-brand-paper);
+  --muted: #143a2e;
+  --muted-foreground: #b7c6bc;
+  --border: #2b5646;
+  --input: #7a988b;
+  --primary: #7cc2ea;
+  --primary-foreground: #0d2c23;
+  --secondary: #143a2e;
+  --secondary-foreground: var(--color-brand-paper);
+  --accent: #18402f;
+  --accent-foreground: var(--color-brand-paper);
+  --ring: #7cc2ea;
+  --destructive: #ff8f80;
+  --destructive-foreground: #2a0603;
+  --success: #6fdc8c;
+  --like: #ff6b84;
+  --annotation: rgb(124 194 234 / 0.3);
+  --annotation-flash: rgb(124 194 234 / 0.58);
+  --overlay: rgb(3 16 12 / 0.7);
+  --rail: #0a251d;
   --slide: #1a1c23;
   --slide-foreground: #f2f3f6;
   --slide-muted: #262934;
@@ -124,8 +127,8 @@
   --media-shadow: rgb(0 0 0 / 0.7);
   --media-backdrop: #0b0c10;
   --editor-guide: #ff5fae;
-  --editor-canvas: #141416;
-  --shadow-color: 0 0% 0%;
+  --editor-canvas: #08201a;
+  --shadow-color: 160 70% 3%;
   color-scheme: dark;
 }
 
@@ -168,10 +171,11 @@
 }
 
 /*
- * Brand (ADR 0119), after Fable's "reading nook" style. Fixed in both themes. Only Logo and the Welcome page may use
- * these and font-display; every other screen keeps the tokens above. src/theme-contrast.test.ts checks the text pairs.
+ * The Fable palette (ADR 0119, ADR 0122), the same in both themes: the app tokens above point at it. Used directly only
+ * where a colour must not follow the theme (the logo, the Welcome bands and the slide drawn on it). `static` keeps
+ * every value emitted, since :root reads them. src/theme-contrast.test.ts checks the text pairs.
  */
-@theme {
+@theme static {
   --color-brand-forest: #064c37;
   --color-brand-sky: #43a1d7;
   --color-brand-paper: #f7f4ee;
