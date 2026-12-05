@@ -344,7 +344,7 @@ export default function EditorPage() {
 
   if (!ready) {
     return (
-      <p role="status" className="py-16 text-center text-body-sm text-muted-foreground">
+      <p role="status" className="grid h-dvh place-items-center bg-editor-canvas text-body-sm text-muted-foreground">
         Loading…
       </p>
     );

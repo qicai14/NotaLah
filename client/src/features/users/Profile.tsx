@@ -310,9 +310,9 @@ function Loaded({
               </p>
             </div>
           )}
-          <ul className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {notes.items.map((n) => (
-              <li key={n.id}>
+              <li key={n.id} className="flex">
                 <NoteTile note={n} />
               </li>
             ))}
@@ -383,14 +383,16 @@ function ProfileTabs({ tab, onTab }: { tab: 'notes' | 'saved'; onTab: (t: 'notes
 }
 
 function NoteTile({ note: n }: { note: ProfileNote }) {
+  const ratio = BOARD_WIDTH / boardHeight(n.aspect);
   return (
     <Link
       to={`/notes/${n.id}`}
-      className="group block overflow-hidden rounded-xl border border-border bg-card shadow-(--shadow-card) transition-transform duration-(--duration-fast) ease-(--ease-out-soft) active:scale-[0.98]"
+      className="group block w-full overflow-hidden rounded-xl border border-border bg-card shadow-(--shadow-card) transition-transform duration-(--duration-fast) ease-(--ease-out-soft) active:scale-[0.98]"
     >
-      <div className="bg-surface-strong" style={{ aspectRatio: BOARD_WIDTH / boardHeight(n.aspect) }}>
+      {/* One 4:3 frame for every tile: a portrait or landscape note sits centred in it, so rows stay even. */}
+      <div className="flex aspect-[4/3] items-center justify-center bg-surface-strong">
         {n.cover && (
-          <div inert aria-hidden="true" className="size-full">
+          <div inert aria-hidden="true" className={ratio >= 4 / 3 ? 'w-full' : 'h-full'} style={{ aspectRatio: ratio }}>
             <SlideBoard slide={n.cover} aspect={n.aspect} assets={n.assets} label={`First slide of ${n.title}`} />
           </div>
         )}

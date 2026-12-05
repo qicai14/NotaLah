@@ -58,6 +58,7 @@ const ALL = [
     UI,
   ),
   ...pairs('editor-guide', ['slide'], UI),
+  ...pairs('media', ['media-backdrop']), // rail counts and labels over the letterbox
 ];
 
 describe('theme tokens', () => {
@@ -72,7 +73,7 @@ describe('theme tokens', () => {
       }
     }
     expect(problems).toEqual([]);
-    expect(ALL).toHaveLength(58);
+    expect(ALL).toHaveLength(59);
   });
 
   it('UI-TC3: hover fills and hairlines stay visible against the surfaces they sit on', () => {

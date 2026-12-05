@@ -26,6 +26,8 @@ import { CommentPanel } from './CommentPanel';
 
 const NO_SLIDES: Note['slides'] = [];
 const NO_ANNOTATIONS: Annotation[] = [];
+/** Desktop width of the slide card plus its action rail (9.625rem), so the details and comments line up with the card. */
+const CARD_COLUMN = 'md:max-w-[max(32rem,var(--fit-w)_+_9.625rem)]';
 
 function BackBar() {
   const navigate = useNavigate();
@@ -140,7 +142,7 @@ export default function NoteDetail() {
     >
       <div className={cn('min-w-0', !wide && 'lg:overflow-y-auto')}>
         <BackBar />
-        <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pb-8 md:max-w-[max(32rem,var(--fit-w)_+_9.625rem)] md:px-8 md:pb-4">
+        <div className={cn('mx-auto flex max-w-3xl flex-col gap-4 px-4 pb-8 md:px-8 md:pb-4', CARD_COLUMN)}>
           <header className="flex items-center gap-3">
             <UserAvatar name={n.author.displayName} className="size-11" />
             <div className="min-w-0 flex-1">
@@ -202,9 +204,7 @@ export default function NoteDetail() {
         className={cn(
           'flex min-h-0 flex-col border-t bg-background',
           // Wide notes: the same column as the slide card above, so the title lines up with the card's left edge.
-          wide
-            ? 'md:mx-auto md:w-full md:max-w-[max(32rem,var(--fit-w)_+_9.625rem)] md:border-t-0 md:px-3 md:pb-8'
-            : 'lg:border-t-0 lg:border-l',
+          wide ? cn('md:mx-auto md:w-full md:border-t-0 md:px-3 md:pb-8', CARD_COLUMN) : 'lg:border-t-0 lg:border-l',
         )}
       >
         <div className="flex flex-col gap-3 px-5 pt-6 pb-4">

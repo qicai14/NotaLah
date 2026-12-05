@@ -14,6 +14,7 @@ export function UserAvatar({ name, src, className }: { name: string; src?: strin
   return (
     <Avatar aria-hidden="true" className={cn('size-10 text-caption', className)}>
       {src && <AvatarImage src={src} alt="" />}
+      {/* inherit: shadcn's AvatarFallback sets text-sm, which would override the size passed in className. */}
       <AvatarFallback className="bg-surface-strong text-[length:inherit] font-bold text-foreground">
         {initials(name)}
       </AvatarFallback>
