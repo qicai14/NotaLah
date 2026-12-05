@@ -91,7 +91,8 @@ export async function searchTracks(
   if (hit && Date.now() - hit.at < (q ? MUSIC.cacheMs : MUSIC.browseCacheMs)) return { results: hit.results };
   const raw = await call({
     ...(q && { search: q }),
-    ...(tag && { fuzzytags: tag }),
+    // Few tracks are tagged "focus" alone (3 instrumental on 6 Dec 2026); a space means either tag.
+    ...(tag && { fuzzytags: tag === 'focus' ? 'focus meditation' : tag }),
     ...(!q && { order: tag ? 'popularity_total' : 'popularity_month' }),
     limit: String(MUSIC.perPage),
     offset: String((page - 1) * MUSIC.perPage),

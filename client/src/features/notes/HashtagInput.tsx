@@ -75,7 +75,7 @@ export function HashtagInput({
       <label htmlFor="hashtag-input" className="text-sm font-medium">
         Hashtags ({value.length}/{LIMITS.hashtags})
       </label>
-      <div className="relative">
+      <div>
         <div
           className={`flex flex-wrap items-center gap-2 rounded-md border bg-card px-2 py-1.5 ${shown ? 'border-destructive' : 'border-input'}`}
         >
@@ -118,12 +118,13 @@ export function HashtagInput({
             className="min-w-24 flex-1 outline-none"
           />
         </div>
+        {/* In the flow, not floating: the phone sheet is only as tall as its content and would clip an overlay. */}
         <ul
           id="hashtag-options"
           role="listbox"
           aria-label="Existing hashtags"
           hidden={!expanded}
-          className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
+          className="mt-1 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
         >
           {options.map((h, i) => (
             <li
