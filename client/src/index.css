@@ -56,7 +56,7 @@
   --like: #d4183d;
   --annotation: color-mix(in srgb, var(--color-brand-sky) 26%, transparent);
   --annotation-flash: color-mix(in srgb, var(--color-brand-sky) 50%, transparent);
-  --overlay: rgb(22 16 21 / 0.5);
+  --overlay: rgb(63 48 36 / 0.32);
   --rail: #f2eee6;
   --slide: #ffffff;
   --slide-foreground: #15171c;
@@ -74,7 +74,7 @@
   --media: #ffffff;
   --media-dim: rgb(255 255 255 / 0.5);
   --media-shadow: rgb(0 0 0 / 0.7);
-  --media-backdrop: #0b0c10;
+  --media-backdrop: var(--color-brand-graphite);
   --editor-guide: #e5167a;
   --editor-canvas: #e2dace;
   --shadow-color: 28 24% 22%;
@@ -125,7 +125,7 @@
   --media: #ffffff;
   --media-dim: rgb(255 255 255 / 0.5);
   --media-shadow: rgb(0 0 0 / 0.7);
-  --media-backdrop: #0b0c10;
+  --media-backdrop: #08201a;
   --editor-guide: #ff5fae;
   --editor-canvas: #08201a;
   --shadow-color: 160 70% 3%;
@@ -263,6 +263,11 @@
     text-rendering: optimizeLegibility;
     /* Inherited by every scroller: a warm or green thumb on the page instead of the system grey bar. */
     scrollbar-color: var(--input) transparent;
+  }
+  /* Ordinary pages keep one left edge whether or not they scroll; dropped while a dialog locks the page so its scrim
+     covers the full width (the lock already pads the body by the bar's width). */
+  html:has(main[data-gutter]):not(:has(body[data-scroll-locked])) {
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-background text-body;

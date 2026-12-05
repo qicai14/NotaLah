@@ -50,7 +50,10 @@ export default function Messages() {
     <div className="flex h-dvh min-w-0">
       <section
         aria-label="Conversations"
-        className={cn('w-full min-w-0 border-r md:w-[22rem] md:shrink-0 xl:w-[26rem]', detail && 'max-md:hidden')}
+        className={cn(
+          'w-full min-w-0 border-r md:w-[22rem] md:bg-card md:shrink-0 xl:w-[26rem]',
+          detail && 'max-md:hidden',
+        )}
       >
         <ConversationList activeId={chatId} tab={tab} />
       </section>

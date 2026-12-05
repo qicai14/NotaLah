@@ -38,7 +38,7 @@
   (too close to Ink for hierarchy); brand Sky or Forest as the dark primary (contrast or hue problems above); a near-black
   dark mode with green accents (the owner asked for green).
 - **Reversibility:** High. Two token blocks, one test, a two-line shadow change in `Canvas.tsx` and Welcome's classes.
-- **Tests:** UI-TC1 now resolves `var(--color-brand-*)` and covers 58 pairs (primary as text on `surface-strong` and
+- **Tests:** UI-TC1 now resolves `var(--color-brand-*)` and covers 59 pairs (primary as text on `surface-strong` and
   `accent`, `muted-foreground` on the editor desk, the ring on the rail, accent and desk, input borders on the rail).
   UI-TC3 and UI-TC10 unchanged. UI-TC2's axe run covers the screens.
 - **Report impact:** every Chapter 5 screenshot, the Chapter 4 wireframes that show colour, the UI design text that
