@@ -112,8 +112,8 @@ function SlideStack() {
 }
 
 const pill = 'h-12 rounded-full px-7 text-body';
-const solid = cn(pill, 'bg-brand-plum text-brand-paper hover:bg-brand-ink');
-const ghost = cn(pill, 'border border-brand-ink bg-transparent text-brand-ink hover:bg-brand-ink/5');
+const solid = cn(pill, 'bg-brand-plum text-brand-paper hover:bg-brand-plum/85');
+const ghost = cn(pill, 'border border-brand-ink bg-transparent text-brand-ink hover:bg-brand-plum/85/5');
 
 /** First screen for signed-out visitors (R31, wireframe 01), in the brand style (ADR 0119). `/login` and `/register` open their dialog on top. */
 export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {

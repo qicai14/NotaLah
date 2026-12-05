@@ -208,7 +208,7 @@ sections 2 to 8 and must not use these tokens.
 
 - **Shapes:** pill buttons fully rounded (Fable's 60 px), large cards `rounded-[3rem]` (48 px), cards `rounded-xl`
   (12 px), chips `rounded-md`.
-- **Contrast:** ink, graphite on paper and fog; paper on forest, plum and char; ink on sky all pass 4.5:1; sky on
+- **Contrast:** ink, graphite on paper and fog; paper on forest, plum and char; fog on char; ink on sky all pass 4.5:1; sky on
   forest is the pencil (3:1). UI-TC10 checks them.
 - **Dark mode:** Welcome stays cream (no dark brand); its phone preview follows the theme and the Login and Register
   dialogs keep the app tokens.
