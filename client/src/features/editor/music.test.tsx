@@ -175,9 +175,18 @@ describe('Music panel (R9)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
     await waitFor(() => expect(urlOf(2)).toContain('tag=lofi&instrumental=1&page=2'));
 
+    fireEvent.click(screen.getAllByRole('button', { name: 'Preview Track 1' })[0]);
+    pause.mockClear();
+    fetchMock.mockImplementationOnce(() => json({ error: 'Too many searches' }, 429));
+    fireEvent.click(screen.getByRole('button', { name: 'piano' }));
+    expect(pause).toHaveBeenCalled();
+    await screen.findByRole('alert');
+    expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
+    fetchMock.mockClear();
+
     await searchFor('rain');
     expect(screen.getByRole('button', { name: 'lofi' }).getAttribute('aria-pressed')).toBe('false');
-    expect(urlOf(3)).toContain('q=rain');
+    expect(urlOf()).toContain('q=rain');
   });
 
   it('MUS-TC17: a quick switch is not an error, a real play failure is, and leaving the panel releases the audio', async () => {

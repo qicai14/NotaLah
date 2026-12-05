@@ -137,7 +137,7 @@ export function HashtagInput({
               onClick={() => commit(h.name)}
               className={cn(
                 'flex cursor-pointer justify-between gap-3 rounded-sm px-2 py-1.5 text-sm hover:bg-surface',
-                i === active && 'bg-surface-strong',
+                i === active && 'bg-surface-strong ring-2 ring-ring ring-inset',
               )}
             >
               <span className="truncate">#{h.name}</span>

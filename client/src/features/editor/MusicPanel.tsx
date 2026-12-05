@@ -85,7 +85,13 @@ export function MusicPanel() {
   async function load(next: Source, p: number) {
     const ticket = ++latest.current;
     setSource(next);
-    if (p === 1) setResults(null);
+    if (p === 1) {
+      // A new list: the old rows go, so their preview stops and their paging is forgotten.
+      setResults(null);
+      setMore(false);
+      audio.current?.pause();
+      setPlaying(null);
+    }
     setBusy(true);
     setError(null);
     try {
