@@ -7,7 +7,7 @@ import { assetRefs } from '../../src/features/notes/assetRefs';
 import { pool } from '../../src/lib/pool';
 import { corpus, SHOWCASE } from '../../src/scripts/uat/corpus';
 import { NOTES, USERS, toDeck, uatPassword } from '../../src/scripts/uat/data';
-import { FACULTY_AUTHORS, FACULTY_NOTES } from '../../src/scripts/uat/faculty';
+import { FACULTY_AUTHORS, FACULTY_NOTES, facultyEngagement } from '../../src/scripts/uat/faculty';
 import { seedDevPartition, seedUat } from '../../src/scripts/uat/seed';
 import { CSRF, insertUser, truncateAll } from '../helpers';
 
@@ -188,6 +188,9 @@ describe('UAT seed', { timeout: 60_000 }, () => {
       `SELECT COUNT(*)::INT AS n FROM "MODULE_T" WHERE mod_code NOT LIKE 'UAT%' AND mod_code NOT LIKE 'TST%'`,
     );
     expect(catalogue[0].n).toBeGreaterThanOrEqual(20);
+
+    // Likes on the faculty notes are spread over each note's life, not all at seed time.
+    expect(facultyEngagement(dev.peers).every((e) => e.likes.every((l) => l.agoMin > 0))).toBe(true);
 
     // The replay's partition leaves the other faculties out, so ADR 0117's figures still describe it.
     await clean();

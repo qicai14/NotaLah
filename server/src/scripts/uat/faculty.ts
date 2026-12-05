@@ -78,7 +78,7 @@ const ROWS: Row[] = [
   },
   {
     title: 'Classical and operant conditioning',
-    author: CHLOE,
+    author: FARID,
     module: 'PY014-3-1',
     kicker: 'Introduction to Psychology',
     tags: ['psychology', 'learning'],
@@ -98,7 +98,7 @@ const ROWS: Row[] = [
   },
   {
     title: 'Agenda setting in the news',
-    author: FARID,
+    author: CHLOE,
     module: 'MD019-3-2',
     kicker: 'Media Studies',
     tags: ['media', 'communication'],
@@ -108,7 +108,7 @@ const ROWS: Row[] = [
   },
   {
     title: 'The tourism area life cycle',
-    author: ARJUN,
+    author: NURUL,
     module: 'TH016-3-1',
     kicker: 'Tourism Management',
     tags: ['tourism', 'hospitality'],
@@ -151,6 +151,6 @@ export const facultyEngagement = (peers: Account[]): NoteEngagement[] =>
     title: n.title,
     likes: peers
       .slice(i, i + 4 + ((i * 3) % 7))
-      .map((peer, j) => ({ user: peer.email, agoMin: (n.ageHours * 60 * (j + 1)) % (n.ageHours * 60) })),
+      .map((peer, j) => ({ user: peer.email, agoMin: Math.floor((n.ageHours * 60 * (j + 1)) / 12) })),
     comments: [],
   }));

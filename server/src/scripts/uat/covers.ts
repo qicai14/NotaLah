@@ -67,7 +67,7 @@ export function cover(look: number, palette: number, aspect: Aspect, t: CoverTex
     more: Parameters<typeof k.text>[6] = {},
   ) => line(p(escapeHtml(t.title)), x, y, w, h, size, color, font, { weight: 700, lineHeight: 1.15, ...more });
   const label = (text: string, x: number, y: number, w: number, color: string, size = 22) =>
-    line(p(escapeHtml(text)), x, y, w, 34, size, color, 'source-sans-3', { align: 'center', weight: 700 });
+    line(p(escapeHtml(text)), x, y, w, size * 1.4, size, color, 'source-sans-3', { align: 'center', weight: 700 });
   /** A straight connector from one point to another. */
   const link = (x1: number, y1: number, x2: number, y2: number, stroke: string) => {
     const length = Math.hypot(x2 - x1, y2 - y1);
@@ -139,9 +139,9 @@ export function cover(look: number, palette: number, aspect: Aspect, t: CoverTex
         bg: bg(c.tint, WHITE),
         parts: [
           title(60, 36, 880, 130, 44, c.deep, 'merriweather', { align: 'center' }),
-          ...leaves.map(([x, y]) => link(hub.x, hub.y, x, y, c.mid)),
+          ...leaves.map(([x, y]) => ({ ...link(hub.x, hub.y, x, y, c.mid), endCap: 'none' as const })),
           k.shape('ellipse', hub.x - 130, hub.y - 80, 260, 160, c.deep),
-          label(t.kicker, hub.x - 115, hub.y - 17, 230, WHITE, 18),
+          { ...label(t.kicker, hub.x - 105, hub.y - 26, 210, WHITE, 18), h: 56, lineHeight: 1.2 },
           ...leaves.flatMap(([x, y], i) => [
             k.shape('rect', x - 120, y - 40, 240, 80, c.pop, { radius: 40 }),
             label(steps[i], x - 112, y - 17, 224, INK),
@@ -197,9 +197,9 @@ export function cover(look: number, palette: number, aspect: Aspect, t: CoverTex
             `// ${t.kicker}\nconst plan = [\n  '${steps.join("',\n  '")}',\n];`,
             'javascript',
             90,
-            H * 0.52,
+            tall ? H * 0.52 : H * 0.49,
             820,
-            H * 0.36,
+            tall ? H * 0.36 : H * 0.42,
             tall ? 34 : 22,
           ),
           theme: 'dark' as const,

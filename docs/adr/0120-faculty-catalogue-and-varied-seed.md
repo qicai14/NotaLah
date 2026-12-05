@@ -13,8 +13,8 @@
     rises so that about nine in ten published notes are landscape; no random draw was added, so their modules, hashtags,
     ages and engagement are unchanged.
   - The replay (ADR 0117) seeds without the faculty notes (`seedDevPartition`), so its figures still describe it. The
-    seed UAT participants see now has those eight extra candidates in the ranked Feed, none in Following (their authors
-    are not followed).
+    seed UAT participants see has those eight extra notes. The student and lecturer cards now follow all eight seeded
+    authors, so Feed and Following still list the same notes.
 - **Alternatives:** move existing generated notes to the new modules (rejected: changes the measured partition and the
   modules the student card offers); delete the `CT` modules (rejected: existing rows and tests use them); a code change
   to hide old rows (rejected: the development database is the owner's data).
