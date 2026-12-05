@@ -54,8 +54,8 @@
   --destructive-foreground: #fdfbf8;
   --success: #17703a;
   --like: #d4183d;
-  --annotation: rgb(67 161 215 / 0.26);
-  --annotation-flash: rgb(67 161 215 / 0.5);
+  --annotation: color-mix(in srgb, var(--color-brand-sky) 26%, transparent);
+  --annotation-flash: color-mix(in srgb, var(--color-brand-sky) 50%, transparent);
   --overlay: rgb(22 16 21 / 0.5);
   --rail: #f2eee6;
   --slide: #ffffff;
