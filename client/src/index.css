@@ -2,6 +2,8 @@
 @import 'tw-animate-css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/doto';
+/* Brand headline face (ADR 0119): the wordmark and the Welcome page only. opsz axis for display sizes. */
+@import '@fontsource-variable/fraunces/opsz.css';
 /* Slide fonts (R21d, D69): self-hosted woff2. @font-face files download only when a slide uses them. */
 @import '@fontsource-variable/source-sans-3/wght.css';
 @import '@fontsource-variable/source-sans-3/wght-italic.css';
@@ -163,6 +165,22 @@
   --color-media-backdrop: var(--media-backdrop);
   --color-editor-guide: var(--editor-guide);
   --color-editor-canvas: var(--editor-canvas);
+}
+
+/*
+ * Brand (ADR 0119), after Fable's "reading nook" style. Fixed in both themes. Only Logo and the Welcome page may use
+ * these and font-display; every other screen keeps the tokens above. src/theme-contrast.test.ts checks the text pairs.
+ */
+@theme {
+  --color-brand-forest: #064c37;
+  --color-brand-sky: #43a1d7;
+  --color-brand-paper: #f7f4ee;
+  --color-brand-ink: #161015;
+  --color-brand-plum: #292229;
+  --color-brand-graphite: #3f383d;
+  --color-brand-char: #070607;
+  --color-brand-fog: #ededed;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
 }
 
 @theme {
