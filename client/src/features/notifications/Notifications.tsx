@@ -147,7 +147,11 @@ export default function Notifications() {
         </Button>
       </div>
 
-      <div role="group" aria-label="Filter notifications" className="mt-4 flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter notifications"
+        className="scrollbar-none -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+      >
         {FILTERS.map((f, i) => (
           <button
             key={f.label}
@@ -155,7 +159,7 @@ export default function Notifications() {
             aria-pressed={i === filter}
             onClick={() => setFilter(i)}
             className={cn(
-              'h-9 cursor-pointer rounded-full px-4 text-body-sm font-semibold transition-colors duration-(--duration-fast) outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+              'h-9 shrink-0 cursor-pointer rounded-full px-4 text-body-sm font-semibold transition-colors duration-(--duration-fast) outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               i === filter ? 'bg-foreground text-background' : 'bg-surface text-foreground hover:bg-surface-strong',
             )}
           >

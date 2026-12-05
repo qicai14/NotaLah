@@ -261,6 +261,8 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+    /* Inherited by every scroller: a warm or green thumb on the page instead of the system grey bar. */
+    scrollbar-color: var(--input) transparent;
   }
   body {
     @apply bg-background text-body;
