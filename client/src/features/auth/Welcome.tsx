@@ -112,10 +112,10 @@ function SlideStack() {
 }
 
 const pill = 'h-12 rounded-full px-7 text-body';
-const solid = cn(pill, 'bg-brand-plum text-brand-paper hover:bg-brand-plum/85');
-const ghost = cn(pill, 'border border-brand-ink bg-transparent text-brand-ink hover:bg-brand-plum/85/5');
+const solid = cn(pill, 'bg-foreground text-background hover:bg-foreground/85');
+const ghost = cn(pill, 'border border-foreground bg-transparent text-foreground hover:bg-foreground/5');
 
-/** First screen for signed-out visitors (R31, wireframe 01), in the brand style (ADR 0119). `/login` and `/register` open their dialog on top. */
+/** First screen for signed-out visitors (R31, wireframe 01), in the brand style (ADR 0119); ground, text and pills follow the theme (ADR 0122). `/login` and `/register` open their dialog on top. */
 export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
   const navigate = useNavigate();
   const close = () => ((window.history.state?.idx ?? 0) > 0 ? navigate(-1) : navigate('/welcome'));
@@ -125,9 +125,9 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-brand-paper text-brand-graphite">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 md:px-10">
-        <Logo to="/welcome" className="text-brand-ink" />
+        <Logo to="/welcome" />
         <nav aria-label="Account" className="flex items-center gap-2">
           <Button asChild className={cn(solid, 'h-10 px-5 text-body-sm')}>
             <Link to="/login">Log in</Link>
@@ -141,10 +141,10 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
       <main id="main" className="flex-1">
         <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-8 pb-16 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:pt-14 lg:pb-24">
           <div>
-            <h1 className="font-display text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] font-medium tracking-[-0.03em] text-balance text-brand-ink">
+            <h1 className="font-display text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] font-medium tracking-[-0.03em] text-balance">
               Welcome to NotaLah
             </h1>
-            <p className="mt-7 max-w-[32rem] text-[1.125rem] leading-8 md:text-[1.25rem]">
+            <p className="mt-7 max-w-[32rem] text-[1.125rem] text-muted-foreground leading-8 md:text-[1.25rem]">
               Lecture notes from students in your modules, one card at a time. Scroll, like what helps, and see which
               notes your lecturers trust.
             </p>
@@ -159,7 +159,7 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
                 <Link to="/register">Register</Link>
               </Button>
             </div>
-            <p className="mt-5 max-w-[32rem] text-body-sm">
+            <p className="mt-5 max-w-[32rem] text-body-sm text-muted-foreground">
               Guests can read public notes and comments. Log in with your APU email to like, save and comment.
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
             >
               Your modules already have notes. Start reading.
             </h2>
-            <Button asChild className={cn(solid, 'shrink-0')}>
+            <Button asChild className={cn(pill, 'shrink-0 bg-brand-plum text-brand-paper hover:bg-brand-plum/85')}>
               <Link to="/register">Register</Link>
             </Button>
           </div>

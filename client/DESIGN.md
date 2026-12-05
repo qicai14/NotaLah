@@ -21,41 +21,49 @@ palette class such as `slate-500` or `indigo-600`.
 | Write state (pending + error) | `src/lib/useAction.ts` |
 | Breakpoint hook | `src/hooks/useMediaQuery.ts` (`DESKTOP` = `(min-width: 768px)`) |
 
-To swap the palette (for example from Google Stitch), edit only the two variable blocks at the top of `index.css`.
+To swap the palette (for example from Google Stitch), edit only the two variable blocks at the top of `index.css` and
+the Fable palette block (`--color-brand-*`) they point at.
 
 ## 2. Colour tokens
 
-Apple-neutral: one blue accent for actions and focus, grey text, soft surfaces (the brand colours are section 9, logo and Welcome only). Validation has no colour of its own; it is the neutral `VerifiedPill`.
+Fable (ADR 0122, after ADR 0119's brand): cream paper in light mode, deep forest green in dark mode. Depth comes from
+layers: cards and popovers sit a step lighter than the page, inputs and chips a step darker, the rail and the editor
+desk darker still. Forest is the light primary; a light sky is the dark primary, so actions stand out from green
+surfaces. Tokens equal to a Fable colour are written as `var(--color-brand-*)` (section 9), so each value lives in one
+place. Validation has no colour of its own; it is the neutral `VerifiedPill`.
 
 | Class suffix | Light | Dark | Use |
 |---|---|---|---|
-| `background` / `foreground` | #ffffff / #1d1d1f | #1c1c1e / #f5f5f7 | Page and body text |
-| `surface` | #f5f5f7 | #2c2c2e | Inputs, chips, rail buttons, card footers, `VerifiedPill` |
-| `surface-strong` | #e8e8ed | #38383a | Active nav row, hover on surface, avatar fallback |
-| `card` / `card-foreground` | #ffffff | #232325 | Feed and note cards |
-| `popover` / `popover-foreground` | #ffffff | #242426 | Dialogs, sheets, menus, popovers |
-| `muted-foreground` | #68686d | #a1a1a6 | Secondary text (5.5:1 on white) |
-| `border`, `input` | #d2d2d7, #86868b | #48484a, #7c7c80 | Hairline dividers only; outlined control borders (3:1) |
-| `primary` / `primary-foreground` | #0066cc / #ffffff | #2997ff / #001a33 | Main action, focus ring, links, active tab icon, Super Like state |
-| `secondary`, `accent` | #f5f5f7, #eeeef1 | #2c2c2e, #323234 | Secondary buttons; hover fills |
-| `destructive` / `destructive-foreground` | #d70015 / #ffffff | #ff5b52 / #1f0301 | Errors, Delete, Report submit |
-| `success` | #1f7a38 | #30d158 | Confirmations |
-| `like` | #e5163f | #ff4d6a | Filled heart only |
-| `annotation` | accent 18 % | accent 30 % | Annotated text on a slide (`::highlight(annotation)`, with a `primary` underline) and the quote chip in the panel; `--annotation-flash` is the stronger tint when a quote is clicked |
-| `overlay` | 55 % #1d1d1f | 65 % black | Scrim behind dialogs and sheets |
-| `rail` | #fbfbfd | #18181a | Desktop left rail |
+| `background` / `foreground` | #f7f4ee Paper / #161015 Ink | #0d2c23 / #f7f4ee Paper | Page and body text |
+| `surface` | #efeae0 | #143a2e | Inputs, chips, rail buttons, card footers, `VerifiedPill` |
+| `surface-strong` | #e6dfd2 | #1c4838 | Active nav row, hover on surface, avatar fallback |
+| `card` / `card-foreground` | #fcfaf6 | #11332a | Feed and note cards, a step above the page |
+| `popover` / `popover-foreground` | #fdfbf8 | #133629 | Dialogs, sheets, menus, popovers |
+| `muted-foreground` | #5e5650 | #b7c6bc | Secondary text (5.4:1 or more on every ground) |
+| `border`, `input` | #d6ccbb, #8a8076 | #2b5646, #7a988b | Warm hairline dividers only; outlined control borders (3:1) |
+| `primary` / `primary-foreground` | #064c37 Forest / Paper | #7cc2ea / #0d2c23 | Main action, focus ring, links, active tab icon, Super Like state |
+| `secondary`, `accent` | #efeae0, #e9e3d8 | #143a2e, #18402f | Secondary buttons; hover fills |
+| `destructive` / `destructive-foreground` | #b3261e / #fdfbf8 | #ff8f80 / #2a0603 | Errors, Delete, Report submit |
+| `success` | #17703a | #6fdc8c | Confirmations |
+| `like` | #d4183d | #ff6b84 | Filled heart only |
+| `annotation` | sky 26 % | light sky 30 % | Annotated text on a slide (`::highlight(annotation)`, with a `primary` underline) and the quote chip in the panel; `--annotation-flash` is the stronger tint when a quote is clicked |
+| `overlay` | 50 % Ink | 70 % deep green | Scrim behind dialogs and sheets |
+| `rail` | #f2eee6 | #0a251d | Desktop left rail and the editor panel rail |
+| `editor-canvas` | #e2dace | #08201a | The editor desk around the slide |
 | `media` / `media-dim` | #ffffff / 50 % white (both themes) | same | Icons, dots and text drawn straight over a slide: the phone action rail, carousel arrows and dots. `media` is the current dot; `media-dim` the others. Always paired with `media-shadow` (below) |
-| `slide` / `slide-foreground` | #ffffff | #1a1c23 | Slide content box (also `--slide-muted`, `--slide-quote`, `--slide-rule`, `--code-block*`) |
+| `slide` / `slide-foreground` | #ffffff | #1a1c23 | Slide content box (also `--slide-muted`, `--slide-quote`, `--slide-rule`, `--code-block*`). Deck-owned: never re-themed |
 
 Write them as Tailwind classes: `bg-surface`, `text-muted-foreground`, `border-border`, `ring-ring/50`,
 `bg-primary/90`. Opacity modifiers are fine; they still follow the token.
 
-Contrast: body text and `muted-foreground` pass AA (4.5:1) on `background`, `surface` and `card` in both themes;
-`primary-foreground` on `primary` passes 4.5:1 (dark text in dark mode: white on #2997ff is about 3.0:1, under 4.5:1). `muted-foreground` also passes on `surface-strong`. `input`, `ring` and icons in `primary` pass 3:1 on those grounds. In dark mode `primary` on `accent` or `surface-strong` is icons only, not text (under 4.5:1). `src/theme-contrast.test.ts` checks every pair; add new pairs there.
+Contrast: body text and `muted-foreground` pass AA (4.5:1) on every ground, `surface-strong` and the editor desk
+included, in both themes. `primary` passes 4.5:1 as text on every ground, `accent` and `surface-strong` included, and
+`primary-foreground` on `primary` passes 4.5:1 (dark green text in dark mode). `input` and `ring` pass 3:1.
+`src/theme-contrast.test.ts` checks every pair, resolving `var(--color-brand-*)`; add new pairs there.
 
 ## 3. Type
 
-One family: **Inter Variable** (self-hosted via `@fontsource-variable`), system sans as fallback. One exception: **Doto Variable** (`font-dot`, OFL) sets the word "Verified" in `VerifiedPill` and nothing else, never under 13 px; it uses 15 px at weight 900 because lighter or smaller dots wash out on a 1x screen.
+One family for the UI: **Inter Variable** (self-hosted via `@fontsource-variable`), system sans as fallback. In-app titles and headings stay Inter; **Fraunces** is only the wordmark and Welcome (section 9, ADR 0122). One exception: **Doto Variable** (`font-dot`, OFL) sets the word "Verified" in `VerifiedPill` and nothing else, never under 13 px; it uses 15 px at weight 900 because lighter or smaller dots wash out on a 1x screen.
 Tracking tightens as size grows; these are built into the classes, so do not add `tracking-*` to them.
 
 | Class | Size / line | Use |
@@ -84,8 +92,9 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
   `h-topbar`/`pt-topbar` 3.5rem, `size-action` 3rem (rail buttons). Ordinary pages: `max-w-3xl px-4 py-6 md:px-8 md:py-10`
   (the shell adds this; do not repeat it).
 - Halo on media: the `media-shadow` utility (a dark `drop-shadow` from `--media-shadow`) keeps `media` readable on a white slide. It is for icons and dots over slides only; never a column, scrim or gradient behind them.
-- Shadows: `shadow-(--shadow-card)` for resting cards, `shadow-(--shadow-float)` for dialogs, sheets and popovers.
-  No other shadows.
+- Shadows: `shadow-(--shadow-card)` for resting cards, `shadow-(--shadow-float)` for dialogs, sheets, popovers and the
+  slide on the editor canvas (paper lifted off the desk). Both are tinted by `--shadow-color`: warm brown in light,
+  green-black in dark. No other shadows.
 
 ## 5. Motion
 
@@ -179,11 +188,11 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
 - A skip link ("Skip to content") jumps to `#main`; each page has one `h1` (sr-only is fine for the feed).
 - Check each new screen at 1440 px and 375 px, light and dark.
 
-## 9. Brand (logo and Welcome only)
+## 9. Brand palette, logo and Welcome
 
-ADR 0119. The brand, after Fable's "reading nook" style, lives in two places only: `src/components/Logo.tsx` (mark and
-wordmark, so the rail, the phone header and Welcome) and `src/features/auth/Welcome.tsx`. Every other screen uses
-sections 2 to 8 and must not use these tokens.
+ADR 0119, widened by ADR 0122. The Fable palette below is the source of the app tokens in section 2, which point at it.
+Components use the `brand-*` classes directly only where a colour must not follow the theme: `src/components/Logo.tsx`
+(mark and wordmark) and the fixed bands of `src/features/auth/Welcome.tsx`. Every other screen uses sections 2 to 8.
 
 - **Mark:** an open cream book and a sky pencil on a forest tile (`LogoMark` in `Logo.tsx`, 32 px grid, `size-9`). The
   tile is its own ground, so the same mark works in light, dark and on cream, and it reads at 16 px.
@@ -193,15 +202,15 @@ sections 2 to 8 and must not use these tokens.
   coloured by the parent's text colour. `compact` drops the word.
 - **Type:** Fable sets headlines in Heldane Display, which is paid; we use **Fraunces** (OFL, Fable's own fallback),
   self-hosted from `@fontsource-variable/fraunces` (opsz axis). Body stays Inter.
-- **Tokens** (`--color-brand-*` in their own `@theme` block in `index.css`, the same in both themes):
+- **Tokens** (`--color-brand-*` in their own `@theme static` block in `index.css`, the same in both themes):
 
-| Class suffix | Value | Use on Welcome |
+| Class suffix | Value | Use |
 |---|---|---|
-| `brand-paper` | #f7f4ee | Page ground, text on forest, plum and char |
-| `brand-ink` | #161015 | Headlines, outline-pill text and border, text on sky |
-| `brand-graphite` | #3f383d | Body text on paper |
-| `brand-plum` | #292229 | Solid pill buttons |
-| `brand-forest` | #064c37 | Logo tile, full-bleed band |
+| `brand-paper` | #f7f4ee | Light `background`, dark `foreground`; text on forest, plum and char; the logo's book |
+| `brand-ink` | #161015 | Light `foreground`; text on sky and on the drawn slide |
+| `brand-graphite` | #3f383d | Palette only (light `muted-foreground` is a lighter #5e5650 for hierarchy) |
+| `brand-plum` | #292229 | The Register pill on the sky card, the logo's pencil tip |
+| `brand-forest` | #064c37 | Light `primary` and `ring`; logo tile, full-bleed band |
 | `brand-sky` | #43a1d7 | Pencil, closing card (48 px radius) |
 | `brand-char` | #070607 | Footer |
 | `brand-fog` | #ededed | Footer text, slide-preview fills |
@@ -210,5 +219,7 @@ sections 2 to 8 and must not use these tokens.
   (12 px), chips `rounded-md`.
 - **Contrast:** ink, graphite on paper and fog; paper on forest, plum and char; fog on char; ink on sky all pass 4.5:1; sky on
   forest is the pencil (3:1). UI-TC10 checks them.
-- **Dark mode:** Welcome stays cream (no dark brand); its phone preview follows the theme and the Login and Register
-  dialogs keep the app tokens.
+- **Welcome and the theme:** its ground, text and header pills use the app tokens (`background`, `foreground`,
+  `muted-foreground`; solid pills `bg-foreground text-background`), so it is cream in light and forest in dark. The
+  forest band, the sky card with its plum Register pill, the char footer and the drawn slide stay fixed brand colours.
+  The phone preview and the Login and Register dialogs follow the theme.

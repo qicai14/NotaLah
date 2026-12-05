@@ -7,9 +7,18 @@ const css = readFileSync(new URL('./index.css', import.meta.url), 'utf8');
 const TEXT = 4.5;
 const UI = 3;
 
+const brand = new Map(
+  [...css.matchAll(/--color-brand-([\w-]+):\s*(#[0-9a-f]{6});/gi)].map((m) => [m[1], m[2]] as const),
+);
+// A theme token is a hex or a pointer at the Fable palette (var(--color-brand-x)).
 const tokens = (re: RegExp) => {
   const block = re.exec(css)?.[1] ?? '';
-  return new Map([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/gi)].map((m) => [m[1], m[2]]));
+  return new Map(
+    [...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6}|var\(--color-brand-([\w-]+)\));/gi)].map((m) => [
+      m[1],
+      m[3] ? brand.get(m[3]) : m[2],
+    ]),
+  );
 };
 const themes = [
   ['light', tokens(/:root \{([\s\S]*?)\n\}/)],
@@ -30,21 +39,24 @@ const pairs = (fg: string, bgs: string[], min = TEXT) => bgs.map((bg) => [fg, bg
 const grounds = ['background', 'surface', 'card', 'popover', 'rail', 'secondary', 'accent'];
 const ALL = [
   ...pairs('foreground', [...grounds, 'surface-strong', 'muted', 'editor-canvas']),
-  ...pairs('muted-foreground', [...grounds, 'surface-strong', 'muted']),
+  ...pairs('muted-foreground', [...grounds, 'surface-strong', 'muted', 'editor-canvas']),
   ...pairs('card-foreground', ['card']),
   ...pairs('popover-foreground', ['popover']),
   ...pairs('secondary-foreground', ['secondary']),
   ...pairs('accent-foreground', ['accent']),
   ...pairs('primary-foreground', ['primary']),
   ...pairs('destructive-foreground', ['destructive']),
-  ...pairs('primary', ['background', 'surface', 'card', 'popover', 'rail']),
-  // Icons only: the pressed icon in ElementBar, and LecturerBadge in a hovered row. No primary text sits on these.
-  ...pairs('primary', ['surface-strong', 'accent'], UI),
+  // Fable (ADR 0122): primary now passes as text on the hover and pressed fills too.
+  ...pairs('primary', ['background', 'surface', 'card', 'popover', 'rail', 'surface-strong', 'accent']),
   ...pairs('destructive', ['background', 'surface', 'card', 'popover']),
   ...pairs('success', ['background', 'surface', 'card', 'popover']),
   ...pairs('like', ['background', 'surface', 'card'], UI), // the filled heart, an icon
-  ...pairs('input', ['background', 'surface', 'popover', 'card'], UI),
-  ...pairs('ring', ['background', 'surface', 'card', 'popover', 'surface-strong'], UI),
+  ...pairs('input', ['background', 'surface', 'popover', 'card', 'rail'], UI),
+  ...pairs(
+    'ring',
+    ['background', 'surface', 'card', 'popover', 'surface-strong', 'rail', 'accent', 'editor-canvas'],
+    UI,
+  ),
   ...pairs('editor-guide', ['slide'], UI),
 ];
 
@@ -60,7 +72,7 @@ describe('theme tokens', () => {
       }
     }
     expect(problems).toEqual([]);
-    expect(ALL).toHaveLength(53);
+    expect(ALL).toHaveLength(58);
   });
 
   it('UI-TC3: hover fills and hairlines stay visible against the surfaces they sit on', () => {
