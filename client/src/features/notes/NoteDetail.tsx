@@ -181,7 +181,7 @@ export default function NoteDetail() {
               {n.music && <MusicChip music={n.music} className="mb-3" />}
               <div
                 ref={deck}
-                className="mx-auto aspect-(--ratio) w-[min(100%,64dvh*var(--ratio))] md:w-[min(100%,var(--fit-w))]"
+                className="h-[min(36rem,64dvh)] md:mx-auto md:aspect-(--ratio) md:h-auto md:w-[min(100%,var(--fit-w))]"
               >
                 <SlideCarousel
                   slides={n.slides}

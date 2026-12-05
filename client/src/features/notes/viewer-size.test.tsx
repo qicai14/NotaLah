@@ -114,7 +114,7 @@ describe('desktop viewer sizing (#185)', () => {
   it('CLI-TC119: a 16:9 note page has no side column, so details sit below a full-width slide', async () => {
     const article = await page('16:9');
     expect(article.className).not.toContain('lg:grid');
-    expect(screen.getByTestId('carousel').parentElement!.className).toContain('aspect-(--ratio)');
+    expect(screen.getByTestId('carousel').parentElement!.className).toContain('md:aspect-(--ratio)');
   });
 
   it('CLI-TC120: a 4:5 note page keeps details and comments in the right column', async () => {
