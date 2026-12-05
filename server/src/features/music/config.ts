@@ -11,4 +11,6 @@ export const MUSIC = Object.freeze({
   /** Identical searches are answered from memory this long, to spare the monthly allowance. */
   cacheMs: 10 * 60_000,
   cacheMax: 200,
+  /** Popular and genre lists are the same for everyone and change slowly, so they are kept longer. */
+  browseCacheMs: 60 * 60_000,
 });

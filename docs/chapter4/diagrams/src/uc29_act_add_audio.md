@@ -6,8 +6,8 @@ Mermaid has no activity type; swimlanes are subgraphs.
 flowchart TB
   subgraph User["Student / Lecturer"]
     start((Start))
-    u1["Open the Music panel"]
-    u2["Search for a track"]
+    u1["Open the Music panel<br/>(popular tracks are requested)"]
+    u2["Pick a genre or mood,<br/>or search for a track"]
     u3["Preview, choose Use and set the volume"]
   end
   subgraph Client
@@ -21,7 +21,7 @@ flowchart TB
   subgraph Server
     d2{"Signed in, within limits<br/>and query valid?"}
     s0["Return 400, 401 or 429"]
-    d3{"Search<br/>cached?"}
+    d3{"List<br/>cached?"}
     d4{"Jamendo configured,<br/>under cap and answering?"}
     s1["Return 502 or 503"]
     s2["Return Creative Commons tracks"]

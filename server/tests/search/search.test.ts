@@ -367,3 +367,34 @@ describe('Search order, paging, tabs and filters', () => {
     expect(ids(asAdmin.body.people)).toEqual([author]);
   });
 });
+
+describe('Hashtag suggestions (#210)', () => {
+  const suggest = (q: string, uid: number) => request(app).get('/api/search/hashtags').query({ q }).set(asUser(uid));
+
+  it('SRCH-TC24: suggests visible hashtags by prefix, most used first, at most 8', async () => {
+    const author = await insertUser();
+    const viewer = await insertUser({ email: 'v@notalah.test' });
+    await note(author, { hashtags: ['net_a', 'networks', 'subnet'] });
+    await note(author, { hashtags: ['networks', 'netx'] });
+    await note(author, { hashtags: ['netdraft'], status: 'draft' });
+    await note(author, { hashtags: ['netfriends'], visibility: 'contacts' });
+    const res = await suggest('#NET', viewer);
+    expect(res.status).toBe(200);
+    expect(res.body.hashtags).toEqual([
+      { name: 'networks', noteCount: 2 },
+      { name: 'net_a', noteCount: 1 },
+      { name: 'netx', noteCount: 1 },
+    ]);
+    // `_` is a letter here, not a LIKE wildcard
+    expect((await suggest('net_', viewer)).body.hashtags.map((h: { name: string }) => h.name)).toEqual(['net_a']);
+    for (let i = 0; i < 3; i++) await note(author, { hashtags: [0, 1, 2].map((j) => `many${i}${j}`) });
+    expect((await suggest('many', viewer)).body.hashtags).toHaveLength(8);
+  });
+
+  it('SRCH-TC25: suggestions need a signed-in user and a valid hashtag prefix', async () => {
+    expect((await request(app).get('/api/search/hashtags?q=net')).status).toBe(401);
+    const uid = await insertUser();
+    for (const q of ['', '#', 'a b', "a'--", '%', 'a'.repeat(51)]) expect((await suggest(q, uid)).status).toBe(400);
+    expect((await request(app).get('/api/search/hashtags').set(asUser(uid))).status).toBe(400);
+  });
+});

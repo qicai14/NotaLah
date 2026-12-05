@@ -276,6 +276,37 @@ describe('Background music (R9)', () => {
     expect(swapped.body.note.music).toMatchObject({ trackId: 77, title: null, licenseUrl: null });
   });
 
+  it('MUS-TC22: without text, search lists popular or genre tracks, cached for an hour and counted against the cap', async () => {
+    const fetchMock = stub(
+      () => reply([raw(1)]),
+      () => reply([raw(2)]),
+    );
+    const uid = await insertUser();
+    const popular = await search(uid, 'instrumental=1');
+    expect(popular.status).toBe(200);
+    expect(popular.body.results[0].id).toBe(1);
+    expect(calledUrl(fetchMock).searchParams.get('order')).toBe('popularity_month');
+    expect(calledUrl(fetchMock).searchParams.has('search')).toBe(false);
+    const lofi = await search(uid, 'tag=lofi');
+    expect(lofi.body.results[0].id).toBe(2);
+    expect(Object.fromEntries(calledUrl(fetchMock, 1).searchParams)).toMatchObject({
+      fuzzytags: 'lofi',
+      order: 'popularity_total',
+      vocalinstrumental: 'instrumental',
+    });
+
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.now() + 59 * 60_000);
+    expect((await search(uid, 'instrumental=1')).body.results[0].id).toBe(1);
+    vi.useRealTimers();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    expect((await search(uid, 'tag=metal')).status).toBe(400);
+    await consume('jamendo', METRICS.jamendo.cap - 2);
+    expect((await search(uid, 'tag=piano')).body.error).toBe('Music search is paused');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('MUS-TC16: a track found by search is saved without a second Jamendo call', async () => {
     const fetchMock = stub(() => reply([raw(168)]));
     const uid = await insertUser();

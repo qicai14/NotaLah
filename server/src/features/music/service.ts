@@ -1,4 +1,4 @@
-import { jamendoStreamUrl } from '@notalah/shared';
+import { jamendoStreamUrl, type MusicTag } from '@notalah/shared';
 import { env } from '../../lib/env';
 import { consume } from '../usage/service';
 import { MUSIC } from './config';
@@ -80,13 +80,20 @@ function toTrack(r: unknown): Track | null {
 const cache = new Map<string, { at: number; results: Track[] }>();
 const byId = new Map<number, Track>();
 
-/** Tracks matching `q`, instrumental only when asked, cached for ten minutes. */
-export async function searchTracks(q: string, instrumental: boolean, page: number): Promise<{ results: Track[] }> {
-  const key = `${q.toLowerCase()}|${instrumental}|${page}`;
+/** Tracks matching the text or tag, or this month's popular ones when neither is given; instrumental only when asked. */
+export async function searchTracks(
+  { q, tag }: { q: string; tag?: MusicTag },
+  instrumental: boolean,
+  page: number,
+): Promise<{ results: Track[] }> {
+  const key = `${q.toLowerCase()}|${tag ?? ''}|${instrumental}|${page}`;
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < MUSIC.cacheMs) return { results: hit.results };
+  if (hit && Date.now() - hit.at < (q ? MUSIC.cacheMs : MUSIC.browseCacheMs)) return { results: hit.results };
   const raw = await call({
-    search: q,
+    ...(q && { search: q }),
+    // Few tracks are tagged "focus" alone (3 instrumental on 6 Dec 2026); a space means either tag.
+    ...(tag && { fuzzytags: tag === 'focus' ? 'focus meditation' : tag }),
+    ...(!q && { order: tag ? 'popularity_total' : 'popularity_month' }),
     limit: String(MUSIC.perPage),
     offset: String((page - 1) * MUSIC.perPage),
     ...(instrumental && { vocalinstrumental: 'instrumental' }),

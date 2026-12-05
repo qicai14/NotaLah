@@ -64,6 +64,7 @@ gantt
   deployed copy (deployed 3-4 Dec, ADR 0116) and fill a short expert form; results in `testing/uat/` (#86).
 - **Feed re-measured before UAT (#197, ADR 0117):** realistic ~71-note demo seed and a held-out partition; replay
   ranked 2.27 vs newest-first 1.91 (dev), 2.39 vs 1.35 (held-out, inflated by one module, see the ADR); ranking unchanged, module-in-M left to the owner (#199).
+- **Editor UX fixes (#210, ADR 0121):** hashtag suggestions, browsable music picker, code language dropdown removed.
 - **Meeting #3** (week of 7 Dec): demo and interim UAT results; logged on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)

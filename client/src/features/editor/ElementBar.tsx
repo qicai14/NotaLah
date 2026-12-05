@@ -1,14 +1,4 @@
-import {
-  CODE_LANGS,
-  type CodeLang,
-  type El,
-  FONT_IDS,
-  FONT_NAMES,
-  type FontId,
-  LIMITS,
-  round1,
-  type SlideElement,
-} from '@notalah/shared';
+import { type El, FONT_IDS, FONT_NAMES, type FontId, LIMITS, round1, type SlideElement } from '@notalah/shared';
 import {
   AlignCenter,
   AlignCenterHorizontal,
@@ -55,7 +45,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { arrange, selectedElements } from './arrange';
 import { type BoxList, type BoxMark, styleWholeBox, wholeBoxHas } from './wholeBox';
-import { CODE_LANG_NAMES, resizeTable } from './elements';
+import { resizeTable } from './elements';
 import { offsetCopy, patchElement, useEditor } from './store';
 import { TextActions } from './TextActions';
 
@@ -608,18 +598,6 @@ export function ElementBar() {
       )}
       {el.type === 'code' && (
         <>
-          <select
-            aria-label="Code language"
-            value={el.language}
-            onChange={(e) => update({ language: e.target.value as CodeLang })}
-            className={cn(field, 'w-32')}
-          >
-            {CODE_LANGS.map((l) => (
-              <option key={l} value={l}>
-                {CODE_LANG_NAMES[l]}
-              </option>
-            ))}
-          </select>
           <Num
             label="Size"
             value={el.size}
