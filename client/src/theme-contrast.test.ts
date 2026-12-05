@@ -72,4 +72,23 @@ describe('theme tokens', () => {
       expect(values.get('border')).not.toBe(values.get('surface'));
     }
   });
+
+  it('UI-TC10: brand text pairs on the Welcome page meet AA, and the pencil stays visible on the logo tile', () => {
+    const brand = new Map(
+      [...css.matchAll(/--color-brand-([\w-]+):\s*(#[0-9a-f]{6});/gi)].map((m) => [m[1], m[2]] as const),
+    );
+    const BRAND = [
+      ...pairs('ink', ['paper', 'fog', 'sky']),
+      ...pairs('graphite', ['paper', 'fog']),
+      ...pairs('paper', ['forest', 'plum', 'char']),
+      ...pairs('fog', ['char']),
+      ...pairs('sky', ['forest'], UI),
+    ];
+    const problems = BRAND.flatMap(([fg, bg, min]) => {
+      const [a, b] = [brand.get(fg), brand.get(bg)];
+      if (!a || !b) return [`--color-brand-${a ? bg : fg} is missing from index.css`];
+      return ratio(a, b) < min ? [`${fg} on ${bg} is ${ratio(a, b).toFixed(2)}, needs ${min}`] : [];
+    });
+    expect(problems).toEqual([]);
+  });
 });

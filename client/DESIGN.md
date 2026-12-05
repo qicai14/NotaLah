@@ -25,7 +25,7 @@ To swap the palette (for example from Google Stitch), edit only the two variable
 
 ## 2. Colour tokens
 
-Apple-neutral: one blue accent for actions and focus, grey text, soft surfaces. Validation has no colour of its own; it is the neutral `VerifiedPill`.
+Apple-neutral: one blue accent for actions and focus, grey text, soft surfaces (the brand colours are section 9, logo and Welcome only). Validation has no colour of its own; it is the neutral `VerifiedPill`.
 
 | Class suffix | Light | Dark | Use |
 |---|---|---|---|
@@ -178,3 +178,37 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
 - Targets at least 40 px (buttons) and 48 px (rail actions, tab bar).
 - A skip link ("Skip to content") jumps to `#main`; each page has one `h1` (sr-only is fine for the feed).
 - Check each new screen at 1440 px and 375 px, light and dark.
+
+## 9. Brand (logo and Welcome only)
+
+ADR 0119. The brand, after Fable's "reading nook" style, lives in two places only: `src/components/Logo.tsx` (mark and
+wordmark, so the rail, the phone header and Welcome) and `src/features/auth/Welcome.tsx`. Every other screen uses
+sections 2 to 8 and must not use these tokens.
+
+- **Mark:** an open cream book and a sky pencil on a forest tile (`LogoMark` in `Logo.tsx`, 32 px grid, `size-9`). The
+  tile is its own ground, so the same mark works in light, dark and on cream, and it reads at 16 px.
+  `public/favicon.svg` is the same drawing with hex fills; `public/apple-touch-icon.png` is a 180 px render of it.
+  Change all three together.
+- **Wordmark:** the mark, then "NotaLah" in `font-display` (Fraunces Variable, semibold, 1.5 rem, tracking -0.02em),
+  coloured by the parent's text colour. `compact` drops the word.
+- **Type:** Fable sets headlines in Heldane Display, which is paid; we use **Fraunces** (OFL, Fable's own fallback),
+  self-hosted from `@fontsource-variable/fraunces` (opsz axis). Body stays Inter.
+- **Tokens** (`--color-brand-*` in their own `@theme` block in `index.css`, the same in both themes):
+
+| Class suffix | Value | Use on Welcome |
+|---|---|---|
+| `brand-paper` | #f7f4ee | Page ground, text on forest, plum and char |
+| `brand-ink` | #161015 | Headlines, outline-pill text and border, text on sky |
+| `brand-graphite` | #3f383d | Body text on paper |
+| `brand-plum` | #292229 | Solid pill buttons |
+| `brand-forest` | #064c37 | Logo tile, full-bleed band |
+| `brand-sky` | #43a1d7 | Pencil, closing card (48 px radius) |
+| `brand-char` | #070607 | Footer |
+| `brand-fog` | #ededed | Footer text, slide-preview fills |
+
+- **Shapes:** pill buttons fully rounded (Fable's 60 px), large cards `rounded-[3rem]` (48 px), cards `rounded-xl`
+  (12 px), chips `rounded-md`.
+- **Contrast:** ink, graphite on paper and fog; paper on forest, plum and char; ink on sky all pass 4.5:1; sky on
+  forest is the pencil (3:1). UI-TC10 checks them.
+- **Dark mode:** Welcome stays cream (no dark brand); its phone preview follows the theme and the Login and Register
+  dialogs keep the app tokens.
