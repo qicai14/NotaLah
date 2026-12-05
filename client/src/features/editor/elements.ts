@@ -1,6 +1,5 @@
 import {
   BOARD_WIDTH,
-  type CodeLang,
   type El,
   type ImageSource,
   LIMITS,
@@ -84,22 +83,6 @@ export function makeLine(boardH: number, arrow = false): SlideElement {
     endCap: arrow ? 'arrow' : 'none',
   };
 }
-
-export const CODE_LANG_NAMES: Record<CodeLang, string> = {
-  plaintext: 'Plain text',
-  javascript: 'JavaScript',
-  typescript: 'TypeScript',
-  python: 'Python',
-  java: 'Java',
-  c: 'C',
-  cpp: 'C++',
-  csharp: 'C#',
-  sql: 'SQL',
-  html: 'HTML',
-  css: 'CSS',
-  json: 'JSON',
-  bash: 'Bash',
-};
 
 export function makeCode(boardH: number): El<'code'> {
   return {

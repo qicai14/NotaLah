@@ -235,6 +235,10 @@ export const deckSchema = z
   });
 
 /** Where a Jamendo track streams from, derived from its id alone so no stored or user-supplied URL is ever played. */
+/** Genre and mood chips of the music picker (#210), sent to Jamendo's tag search. */
+export const MUSIC_TAGS = ['lofi', 'chill', 'piano', 'ambient', 'acoustic', 'focus', 'electronic'] as const;
+export type MusicTag = (typeof MUSIC_TAGS)[number];
+
 export const jamendoStreamUrl = (trackId: number) =>
   `https://prod-1.storage.jamendo.com/?trackid=${trackId}&format=mp31`;
 

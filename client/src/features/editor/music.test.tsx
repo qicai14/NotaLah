@@ -82,10 +82,10 @@ describe('Music panel (R9)', () => {
     render(<MusicPanel />);
     expect((screen.getByLabelText('Instrumental only') as HTMLInputElement).checked).toBe(true);
     expect(audioSrcs).toEqual([]);
-    expect(fetchMock).not.toHaveBeenCalled();
+    await screen.findByRole('list', { name: 'Search results' });
 
     await searchFor('piano');
-    expect(urlOf()).toContain('/music/search?q=piano&instrumental=1&page=1');
+    expect(urlOf(1)).toContain('/music/search?q=piano&instrumental=1&page=1');
     expect(play).not.toHaveBeenCalled();
     expect(screen.getByRole('status').textContent).toBe('2 tracks');
 
@@ -98,9 +98,9 @@ describe('Music panel (R9)', () => {
     expect(screen.getByRole('button', { name: 'Preview Track 1' }).getAttribute('aria-pressed')).toBe('false');
 
     fireEvent.click(screen.getByLabelText('Instrumental only'));
-    fireEvent.submit(screen.getByRole('search'));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    expect(urlOf(1)).toContain('instrumental=0');
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    expect(urlOf(2)).toContain('q=piano&instrumental=0');
+    await screen.findByRole('list', { name: 'Search results' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Use Track 2' }));
     const { deck, tracks } = useEditor.getState();
@@ -160,6 +160,24 @@ describe('Music panel (R9)', () => {
     fireEvent.submit(screen.getByRole('search'));
     expect((await screen.findByRole('alert')).textContent).toContain('Music search is paused');
     expect(screen.queryByRole('list', { name: 'Search results' })).toBeNull();
+  });
+
+  it('MUS-TC23: opening the panel lists popular tracks and a chip loads its genre', async () => {
+    render(<MusicPanel />);
+    await screen.findByRole('list', { name: 'Search results' });
+    expect(urlOf()).toContain('/music/search?instrumental=1&page=1');
+    expect(screen.getByRole('button', { name: 'popular' }).getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'lofi' }));
+    await screen.findByRole('list', { name: 'Search results' });
+    expect(urlOf(1)).toContain('tag=lofi&instrumental=1&page=1');
+    expect(screen.getByRole('button', { name: 'lofi' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    await waitFor(() => expect(urlOf(2)).toContain('tag=lofi&instrumental=1&page=2'));
+
+    await searchFor('rain');
+    expect(screen.getByRole('button', { name: 'lofi' }).getAttribute('aria-pressed')).toBe('false');
+    expect(urlOf(3)).toContain('q=rain');
   });
 
   it('MUS-TC17: a quick switch is not an error, a real play failure is, and leaving the panel releases the audio', async () => {
