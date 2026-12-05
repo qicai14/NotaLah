@@ -19,12 +19,13 @@ The rest of this page covers the data the participants use.
 
 `vp run demo:reset` wipes and reseeds a separate database, `notalah_demo`, on the same local Postgres (creating it on
 first use), and `vp run demo` runs the app on it. Run the reset before each participant. Both work in PowerShell and
-need no environment variables beyond `.env`. The reset opts in to `notalah_demo` by exact name through the guard below,
+need no environment variables beyond `.env`. Run `vp run demo`, not `vp run dev`, in front of participants: `dev` serves
+the development database, which can still hold rows from older seeds (such as portrait notes titled "UAT: ..."). The reset opts in to `notalah_demo` by exact name through the guard below,
 and refuses production or a `DATABASE_URL` on another machine. Accounts and notes are those of the seed below.
 
 ## UAT seed (#82)
 
-Adds 35 UAT accounts (an admin, the lecturer, three students and 30 peer accounts that author nothing), 3 modules and 71 published notes and 1 hidden note (with valid slide decks), plus the peers' likes, comments and four Super Likes, to the database `DATABASE_URL` points at.
+Adds 39 UAT accounts (an admin, the lecturer, three students, four students from other faculties and 30 peer accounts that author nothing), 3 modules, 79 published notes and 1 hidden note (with valid slide decks; about nine in ten are 16:9), plus the peers' likes, comments and four Super Likes, to the database `DATABASE_URL` points at.
 It never truncates or deletes: existing users, modules and notes are kept, and running it twice adds nothing new. It
 does not reset the password of an account that already exists.
 
@@ -57,7 +58,10 @@ Never use `load:seed` for UAT: it wipes the database and refuses anything not na
 | Student 3 (Wei Jie Lim) | weijie@gmail.com | student123 | |
 
 To log in, start the app (`vp run dev`), open the login page and sign in with one of the emails above and its password. Seeded modules are `UAT101-3-2` (Database Systems), `UAT102-3-2` (Operating Systems and Networks) and
-`UAT103-3-2` (Agile Software Development); the 14 published showcase notes carry the hashtag `uat`; all 71 published public notes show on the feed.
+`UAT103-3-2` (Agile Software Development); the 14 published showcase notes carry the hashtag `uat`; all 79 published public notes show on the feed. Eight of them come from other faculties
+(`server/src/scripts/uat/faculty.ts`, modules from the migrated catalogue, ADR 0120); their authors are
+nurul@gmail.com, arjun@gmail.com, chloe@gmail.com and farid@gmail.com (password `student123`). The replay of ADR 0117
+leaves those eight out.
 
 The notes belong to the lecturer and the students, so they appear on those profiles and in search (try `uat`).
 

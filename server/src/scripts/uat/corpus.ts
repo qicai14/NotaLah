@@ -1,7 +1,8 @@
-import { escapeHtml, type Deck } from '@notalah/shared';
+import type { Deck } from '@notalah/shared';
+import { COVER_LOOKS, COVER_PALETTES, cover, type CoverText } from './covers';
 import type { UatRole } from './data';
 import { NOTES, type UatNote } from './notes';
-import { kit, p, type SlideSpec, ul } from './slides';
+import { type ImageName, kit, type SlideSpec, ul } from './slides';
 
 /**
  * The generated part of the UAT seed (#197): a deterministic corpus of notes and peer engagement in two partitions that
@@ -17,6 +18,8 @@ export interface Account {
   name: string;
   role: UatRole;
   staffId: string | null;
+  /** Defaults to the programme of the UAT accounts. */
+  programme?: string;
 }
 
 export interface CorpusNote extends UatNote {
@@ -176,13 +179,42 @@ function prng(seed: number) {
   return { next, int, pick, shuffle };
 }
 
-/** A title slide and one bullet slide. */
-function simpleSlides(title: string, label: string, theme: Deck['theme'], aspect: Deck['aspect']): SlideSpec[] {
+const MODULE_NAME: Record<ModuleCode, string> = {
+  'UAT101-3-2': 'Database Systems',
+  'UAT102-3-2': 'Operating Systems and Networks',
+  'UAT103-3-2': 'Agile Software Development',
+};
+/** The subjects that have artwork in `assets/`. */
+const ART: Partial<Record<string, ImageName>> = {
+  indexing: 'btree-index',
+  joins: 'join-tables',
+  erd: 'er-diagram',
+  transactions: 'transfer',
+  paging: 'paging',
+  tcp: 'handshake',
+  subnet: 'subnet',
+  threads: 'threads',
+  scheduling: 'cpu-queue',
+  scrum: 'scrum-cycle',
+  kanban: 'kanban',
+  testing: 'test-pyramid',
+  risk: 'risk-trend',
+  user_stories: 'persona',
+};
+
+/** A cover and one bullet slide; each of 64 notes in a row gets its own pair of cover look and palette. */
+function simpleSlides(
+  n: number,
+  text: CoverText,
+  label: string,
+  theme: Deck['theme'],
+  aspect: Deck['aspect'],
+): SlideSpec[] {
   const k = kit(theme, aspect);
+  const look = n % COVER_LOOKS;
+  const palette = (Math.floor(n / COVER_LOOKS) + look * 3) % COVER_PALETTES;
   return [
-    {
-      parts: [k.text(p(escapeHtml(title)), k.m, 200, k.W, 160, 54), k.shape('rect', k.m, 380, 140, 8, k.theme.accent)],
-    },
+    cover(look, palette, aspect, text),
     {
       parts: [
         ...k.title(label),
@@ -235,15 +267,25 @@ export function corpus(partition: Partition): Corpus {
     if (rng.next() < 1 / 3) tags.push(MODULE_TAG[module]);
     const title = wording(subject[1]);
     const theme = rng.pick(THEME_CHOICES);
-    const aspect: Deck['aspect'] = rng.next() < 0.8 ? '16:9' : '4:5';
+    const aspect: Deck['aspect'] = rng.next() < 0.92 ? '16:9' : '4:5';
     return {
       title,
-      author: (rng.next() < 0.2 ? lecturer : rng.pick(students)).email as UatNote['author'],
+      author: (rng.next() < 0.2 ? lecturer : rng.pick(students)).email,
       module,
       theme,
       aspect,
       tags: [...new Set(tags)],
-      slides: simpleSlides(title, subject[1], theme, aspect),
+      slides: simpleSlides(
+        i,
+        {
+          title,
+          kicker: MODULE_NAME[module],
+          ...(ART[subject[0]] ? { image: { name: ART[subject[0]]!, alt: `Diagram: ${subject[1]}` } } : {}),
+        },
+        subject[1],
+        theme,
+        aspect,
+      ),
       ageHours: rng.int(spec.minAgeHours, SPAN_DAYS * DAY),
     };
   });
