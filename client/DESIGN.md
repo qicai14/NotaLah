@@ -94,7 +94,8 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
 - Halo on media: the `media-shadow` utility (a dark `drop-shadow` from `--media-shadow`) keeps `media` readable on a white slide. It is for icons and dots over slides only; never a column, scrim or gradient behind them.
 - Shadows: `shadow-(--shadow-card)` for resting cards, `shadow-(--shadow-float)` for dialogs, sheets, popovers and the
   slide on the editor canvas (paper lifted off the desk). Both are tinted by `--shadow-color`: warm brown in light,
-  green-black in dark. No other shadows.
+  green-black in dark. No other shadows (the shadcn menu and popover bases use `--shadow-float` too).
+- Scrollbars: `html` sets `scrollbar-color: var(--input) transparent`, inherited by every scroller, so bars follow the theme.
 
 ## 5. Motion
 
@@ -138,7 +139,7 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
   count at the row's right edge.
 - **Feed card.** One per viewport, `snap-start`. Full height on phones; on desktop the card is centred and its slide box takes the note's own aspect, as large as the width and height allow (`viewerVars` in `components/board/geometry.ts`, container units, #185), rail to its right aligned to the bottom. On phones the rail floats over the card instead of taking a column: `NoteCard` mounts `NoteActions` inside the slide area (`absolute right-0.5 bottom-2`, above the footer) and the card and slide padding shrink to `px-2`, so the note gets the width. The rail never covers the dots, which sit centred at the slide's foot. Exactly one `NoteActions` is mounted (`useMediaQuery(DESKTOP)` picks the spot).
   Top row: `VerifiedPill` (or `EditedBadge`) and `AiAssistedBadge` left, "Why this note?" right. Bottom: author, time, title, module chip, hashtags on `bg-surface`.
-- **Note page.** On desktop the slide box takes the note's aspect and fits the viewport (`viewerVars`). A 16:9 note spans the page with details and comments below, and from `lg` an open annotation panel pushes it aside; portrait notes keep the right column from `lg`.
+- **Note page.** On desktop the slide box takes the note's aspect and fits the viewport (`viewerVars`). A 16:9 note spans the page with details and comments below in the same column as the slide card, and from `lg` an open annotation panel pushes it aside; portrait notes keep the right column from `lg`.
 - **Page header.** Ordinary pages start with `<h1 className="text-title font-bold">` and, if needed, actions on the
   right (`Button size="sm"`). Back navigation: ghost icon button with `ArrowLeft` and `aria-label="Back"`.
 - **Lists and grids** (Saved, Drafts, profile notes): tiles on `bg-card border rounded-xl`, title `text-title-sm

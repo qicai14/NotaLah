@@ -124,7 +124,7 @@ export function HashtagInput({
           role="listbox"
           aria-label="Existing hashtags"
           hidden={!expanded}
-          className="mt-1 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
+          className="mt-1 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-(--shadow-float)"
         >
           {options.map((h, i) => (
             <li

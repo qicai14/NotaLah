@@ -12,9 +12,9 @@ const initials = (name: string) =>
 /** Round avatar: the photo when there is one, otherwise the person's initials. Decorative: the name is always shown beside it. */
 export function UserAvatar({ name, src, className }: { name: string; src?: string | null; className?: string }) {
   return (
-    <Avatar aria-hidden="true" className={cn('size-10', className)}>
+    <Avatar aria-hidden="true" className={cn('size-10 text-caption', className)}>
       {src && <AvatarImage src={src} alt="" />}
-      <AvatarFallback className="bg-surface-strong text-caption font-bold text-foreground">
+      <AvatarFallback className="bg-surface-strong text-[length:inherit] font-bold text-foreground">
         {initials(name)}
       </AvatarFallback>
     </Avatar>

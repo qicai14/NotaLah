@@ -201,7 +201,10 @@ export default function NoteDetail() {
       <div
         className={cn(
           'flex min-h-0 flex-col border-t bg-background',
-          wide ? 'md:mx-auto md:w-full md:max-w-3xl md:border-t-0 md:pb-8' : 'lg:border-t-0 lg:border-l',
+          // Wide notes: the same column as the slide card above, so the title lines up with the card's left edge.
+          wide
+            ? 'md:mx-auto md:w-full md:max-w-[max(32rem,var(--fit-w)_+_9.625rem)] md:border-t-0 md:px-3 md:pb-8'
+            : 'lg:border-t-0 lg:border-l',
         )}
       >
         <div className="flex flex-col gap-3 px-5 pt-6 pb-4">
