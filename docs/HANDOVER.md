@@ -20,7 +20,7 @@ Ch 1-4 in the `.docx`, Ch 5-6 drafted and judged.
 - `.docx`: Ch 1-4 replaced (298719e, 8c266f5, 865d8c1, ac48165, e21a7e3); backup `backup/<docx name>_pre-1204.docx`.
 
 ## User steps
-1. `vp run demo:reset` (seed is 72 notes; restart Docker first if Postgres is slow).
+1. `vp run demo:reset` (seed is 80 notes; restart Docker first if Postgres is slow).
 2. Expert form: delete the old form, re-run `buildExpertForm` from `docs/testing/uat/form.gs` on main; preview each form
    as student, lecturer and admin.
 3. In Word: select all, F9 (TOC, lists, SEQ captions); render the 64 Ch 4 activity/sequence diagrams from

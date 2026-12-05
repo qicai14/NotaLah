@@ -41,7 +41,7 @@ describe('admin modules', () => {
     const res = await request(app).get('/api/admin/modules').set(admin);
     expect(res.status).toBe(200);
     const codes: string[] = res.body.modules.map((m: { code: string }) => m.code);
-    expect(codes).toHaveLength(12);
+    expect(codes).toHaveLength(24);
     expect(codes).toEqual([...codes].sort());
     const counts = res.body.modules.filter((m: { noteCount: number }) => m.noteCount > 0);
     expect(counts).toHaveLength(1);

@@ -7,7 +7,8 @@ import { assetRefs } from '../../src/features/notes/assetRefs';
 import { pool } from '../../src/lib/pool';
 import { corpus, SHOWCASE } from '../../src/scripts/uat/corpus';
 import { NOTES, USERS, toDeck, uatPassword } from '../../src/scripts/uat/data';
-import { seedUat } from '../../src/scripts/uat/seed';
+import { FACULTY_AUTHORS, FACULTY_NOTES, facultyEngagement } from '../../src/scripts/uat/faculty';
+import { seedDevPartition, seedUat } from '../../src/scripts/uat/seed';
 import { CSRF, insertUser, truncateAll } from '../helpers';
 
 // truncateAll keeps MODULE_T, so the UAT modules are removed here (after the notes that use them) to leave the shared test DB as found.
@@ -29,11 +30,11 @@ const counts = async () => {
 };
 
 const dev = corpus('dev');
-/** Every note the UAT seed stores: the showcase notes, then the generated dev corpus. */
-const ALL = [...SHOWCASE, ...dev.notes];
-const NEW_USERS = 1 + dev.authors.length + dev.peers.length;
+/** Every note the UAT seed stores: the showcase notes, the generated dev corpus and the other faculties' notes. */
+const ALL = [...SHOWCASE, ...dev.notes, ...FACULTY_NOTES];
+const NEW_USERS = 1 + dev.authors.length + dev.peers.length + FACULTY_AUTHORS.length;
 
-// The seed now stores 72 notes with their engagement, so a test that seeds twice needs more than the default 5 s.
+// The seed now stores 80 notes with their engagement, so a test that seeds twice needs more than the default 5 s.
 describe('UAT seed', { timeout: 60_000 }, () => {
   it('OPS-TC21: running the UAT seed twice adds nothing the second time and keeps unrelated rows', async () => {
     const otherUser = await insertUser({ email: 'other@mail.apu.edu.my' });
@@ -64,7 +65,7 @@ describe('UAT seed', { timeout: 60_000 }, () => {
   });
 
   it('OPS-TC22: the UAT seed never wipes data or resets an existing password', async () => {
-    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts', 'corpus.ts']) {
+    for (const f of ['seed.ts', 'data.ts', 'notes.ts', 'slides.ts', 'corpus.ts', 'covers.ts', 'faculty.ts']) {
       const src = readFileSync(new URL(`../../src/scripts/uat/${f}`, import.meta.url), 'utf8');
       expect(src, f).not.toMatch(/TRUNCATE|DELETE|DROP\s/i);
       expect(src, f).not.toMatch(/UPDATE\s+"(USER_T|MODULE_T)"|SET\s+usr_password_hash/i);
@@ -163,6 +164,38 @@ describe('UAT seed', { timeout: 60_000 }, () => {
         expect(file.headers['content-type']).toBe('image/webp');
       }
     }
+  });
+
+  it('OPS-TC38: the seeded feed is nine in ten landscape, every note opens differently and covers many faculties', async () => {
+    const published = ALL.filter((n) => !n.hidden);
+    const landscape = published.filter((n) => n.aspect === '16:9').length / published.length;
+    expect(landscape).toBeGreaterThanOrEqual(0.87);
+    expect(landscape).toBeLessThanOrEqual(0.93);
+    const openings = ALL.map((n) => toDeck(n).slides[0]);
+    expect(new Set(openings.map((s) => JSON.stringify(s))).size).toBe(ALL.length);
+    // Generated and faculty notes: no shared background either, and plenty of drawn diagrams.
+    const generated = [...dev.notes, ...FACULTY_NOTES].map((n) => toDeck(n).slides[0]);
+    expect(new Set(generated.map((s) => JSON.stringify(s.background))).size).toBe(generated.length);
+    expect(generated.filter((s) => s.elements.some((e) => e.type === 'line')).length).toBeGreaterThan(20);
+
+    await seedUat(pool);
+    const { rows } = await pool.query<{ programme: string; n: number }>(
+      `SELECT m.mod_programme AS programme, COUNT(*)::INT AS n FROM "POST_T" p JOIN "MODULE_T" m ON m.mod_id = p.pst_mod_id
+       GROUP BY 1`,
+    );
+    expect(rows.length).toBeGreaterThanOrEqual(8);
+    const { rows: catalogue } = await pool.query<{ n: number }>(
+      `SELECT COUNT(*)::INT AS n FROM "MODULE_T" WHERE mod_code NOT LIKE 'UAT%' AND mod_code NOT LIKE 'TST%'`,
+    );
+    expect(catalogue[0].n).toBeGreaterThanOrEqual(20);
+
+    // Likes on the faculty notes are spread over each note's life, not all at seed time.
+    expect(facultyEngagement(dev.peers).every((e) => e.likes.every((l) => l.agoMin > 0))).toBe(true);
+
+    // The replay's partition leaves the other faculties out, so ADR 0117's figures still describe it.
+    await clean();
+    const partition = await seedDevPartition(pool);
+    expect(partition.inserted.notes).toBe(ALL.length - FACULTY_NOTES.length);
   });
 
   it('OPS-TC26: the default UAT password is refused in production', () => {
