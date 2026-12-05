@@ -12,7 +12,7 @@ import Register from './Register';
 function PhonePreview() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-[17.5rem] select-none lg:w-[19rem]">
-      <div className="rounded-[2.75rem] border-[10px] border-foreground bg-background p-2 shadow-(--shadow-float)">
+      <div className="rounded-[2.75rem] border-[10px] border-foreground bg-background p-2 text-foreground shadow-(--shadow-float)">
         <div className="flex items-center justify-center gap-5 pt-3 pb-2 text-caption font-bold">
           <span className="border-b-2 border-foreground pb-1">Feed</span>
           <span className="pb-1 text-muted-foreground">Following</span>
