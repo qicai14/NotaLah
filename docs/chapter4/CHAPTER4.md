@@ -2345,6 +2345,7 @@ The schema table is also rendered as high-resolution images for the report: `dia
 | UI-TC7 | Editor content sits inside landmarks | axe-core 4.14.0 on the editor at 1440 and 375 px, light and dark | No `region` violation | | |
 | UI-TC8 | Verified pill legible | The Doto "Verified" pill on a verified note at 1440 and 375 px, light and dark | Text readable in all four; `foreground` on `surface` at least 4.5:1 | | |
 | UI-TC9 | Note page and editor axe-clean | axe-core 4.14.0, all rules, note page and editor at 1440 and 375 px, light and dark | Zero violations | | |
+| UI-TC10 | Brand colours readable on the Welcome page | The `--color-brand-*` tokens in `index.css`: ink and graphite on paper and fog, paper on forest, plum and char, fog on char, ink on sky; sky on forest | Text pairs at least 4.5:1; the pencil (sky on forest) at least 3:1; a missing token fails naming it | | |
 
 *Table 4.58: End-to-end UAT task test cases (E2E, NFR2)*
 

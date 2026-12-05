@@ -32,4 +32,5 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0116](0116-expert-deployment-free-tier.md) free timeboxed expert deployment (changes D82),
 [0117](0117-ranked-feed-remeasured-held-out.md) ranked feed re-measured on a realistic seed with a held-out partition,
 [0118](0118-uat-analysis-descriptive-comparison.md) UAT ranked-feed comparison reported as measured, no significance test,
+[0119](0119-brand-scope-landing-and-logo.md) brand mark and Fable-style landing, scoped to Welcome and the logo,
 [0120](0120-faculty-catalogue-and-varied-seed.md) module catalogue across faculties and a varied seed.
