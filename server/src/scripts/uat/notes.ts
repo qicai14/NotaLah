@@ -1,4 +1,5 @@
 import type { Deck } from '@notalah/shared';
+import { cover, type CoverText } from './covers';
 import { b, c, gradient, i, kit, mono, ol, p, quote, s, type SlideSpec, solid, tinted, u, ul } from './slides';
 
 /**
@@ -16,8 +17,8 @@ const INK = '#111827';
 
 export interface UatNote {
   title: string;
-  author: typeof L | typeof S1 | typeof S2 | typeof S3;
-  module: typeof DB | typeof OS | typeof AG;
+  author: string;
+  module: string;
   theme: Deck['theme'];
   aspect: Deck['aspect'];
   tags: string[];
@@ -1045,21 +1046,27 @@ function copiedAnswers(): UatNote {
   };
 }
 
+/** Puts a title slide in one of the cover looks before the note's own slides (#211). */
+const withCover = (note: UatNote, look: number, palette: number, text: Omit<CoverText, 'title'>): UatNote => ({
+  ...note,
+  slides: [cover(look, palette, note.aspect, { title: note.title, ...text }), ...note.slides],
+});
+
 /** Oldest first. Modules take turns, so a newest-first list is not one topic (#86, ADR 0115). */
 export const NOTES: UatNote[] = [
   normalisation(),
   scheduling(),
-  scrum(),
-  joins(),
-  paging(),
-  stories(),
-  acid(),
-  tcpUdp(),
-  sprintPlanning(),
-  indexes(),
-  subnetting(),
-  testingLevels(),
-  threads(),
-  risk(),
+  withCover(scrum(), 3, 5, { kicker: 'Agile · Scrum', steps: ['Roles', 'Events', 'Artefacts'] }),
+  withCover(joins(), 2, 1, { kicker: 'Database systems · SQL', steps: ['Match', 'Keep', 'Filter'] }),
+  withCover(paging(), 2, 2, { kicker: 'Operating systems', steps: ['Page', 'Table', 'Frame'] }),
+  withCover(stories(), 4, 1, { kicker: 'Requirements', steps: ['Role', 'Goal', 'Benefit'] }),
+  withCover(acid(), 4, 6, { kicker: 'Transactions', steps: ['All or nothing', 'Isolate', 'Persist'] }),
+  withCover(tcpUdp(), 7, 4, { kicker: 'Computer networks', steps: ['SYN', 'SYN-ACK', 'ACK'] }),
+  withCover(sprintPlanning(), 0, 5, { kicker: 'Agile', steps: ['Goal', 'Capacity', 'Plan'] }),
+  withCover(indexes(), 6, 4, { kicker: 'Query speed', steps: ['scan', 'seek', 'explain'] }),
+  withCover(subnetting(), 1, 3, { kicker: 'IP addressing', steps: ['prefix', 'mask', 'hosts'] }),
+  withCover(testingLevels(), 5, 1, { kicker: 'Software quality' }),
+  withCover(threads(), 0, 3, { kicker: 'Concurrency', steps: ['Share', 'Race', 'Lock'] }),
+  withCover(risk(), 7, 7, { kicker: 'Project management', steps: ['Identify', 'Rate', 'Respond'] }),
   copiedAnswers(),
 ];

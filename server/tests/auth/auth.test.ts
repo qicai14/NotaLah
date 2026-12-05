@@ -126,9 +126,20 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).get('/api/programmes');
     expect(res.status).toBe(200);
     expect(res.body.items).toEqual([
+      'BA (Hons) Accounting and Finance',
+      'BA (Hons) Business Management',
+      'BA (Hons) Marketing Management',
+      'BA (Hons) Media and Communication',
+      'BA (Hons) Tourism Management',
+      'BA (Hons) Visual Communication Design',
+      'BEng (Hons) Electrical and Electronic Engineering',
+      'BEng (Hons) Mechatronic Engineering',
+      'BSc (Hons) Biotechnology',
       'BSc (Hons) Computer Science',
       'BSc (Hons) Information Technology',
+      'BSc (Hons) Psychology',
       'BSc (Hons) Software Engineering',
+      'LLB (Hons) Law',
     ]);
     await pool.query(`DELETE FROM "MODULE_T" WHERE mod_code = 'TST-ZZ1'`);
   });

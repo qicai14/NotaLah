@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vite-
 import { pool } from '../../src/lib/pool';
 import { corpus, SHOWCASE } from '../../src/scripts/uat/corpus';
 import { toDeck } from '../../src/scripts/uat/data';
+import { FACULTY_AUTHORS } from '../../src/scripts/uat/faculty';
 import { guardedDatabase, pairMetrics, runReplay, summarise, type PairRow } from '../../src/scripts/uat/replay';
 import { seedHeldOut, seedUat } from '../../src/scripts/uat/seed';
 import { truncateAll } from '../helpers';
@@ -126,7 +127,9 @@ describe('held-out seed (#197)', () => {
 
     // The dev seed then adds its own on top.
     const dev = await seedUat(pool);
-    expect(dev.inserted.users).toBe(1 + corpus('dev').authors.length + corpus('dev').peers.length);
+    expect(dev.inserted.users).toBe(
+      1 + corpus('dev').authors.length + corpus('dev').peers.length + FACULTY_AUTHORS.length,
+    );
   }, 60_000);
 
   it('OPS-TC37: a capped replay seeds the partition, scores each pair in range and removes its viewers', async () => {

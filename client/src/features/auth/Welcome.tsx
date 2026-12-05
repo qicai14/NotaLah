@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import { markGuest } from './guest';
 import Login from './Login';
 import Register from './Register';
@@ -11,7 +12,7 @@ import Register from './Register';
 function PhonePreview() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-[17.5rem] select-none lg:w-[19rem]">
-      <div className="rounded-[2.75rem] border-[10px] border-foreground bg-background p-2 shadow-(--shadow-float)">
+      <div className="rounded-[2.75rem] border-[10px] border-foreground bg-background p-2 text-foreground shadow-(--shadow-float)">
         <div className="flex items-center justify-center gap-5 pt-3 pb-2 text-caption font-bold">
           <span className="border-b-2 border-foreground pb-1">Feed</span>
           <span className="pb-1 text-muted-foreground">Following</span>
@@ -76,7 +77,45 @@ const POINTS = [
   'Notes are slides, so a whole topic fits in a minute of scrolling.',
 ];
 
-/** First screen for signed-out visitors (R31, wireframe 01). `/login` and `/register` open their dialog on top. */
+/** A fanned stack of slide notes in the brand colours. Decorative. */
+function SlideStack() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-[4/3] w-full max-w-[30rem] select-none">
+      <div className="absolute inset-x-[6%] top-[4%] aspect-video rotate-[-7deg] rounded-xl bg-brand-sky" />
+      <div className="absolute inset-x-[3%] top-[12%] aspect-video rotate-[4deg] rounded-xl bg-brand-forest" />
+      <div className="absolute inset-x-0 top-[22%] flex aspect-video flex-col rounded-xl bg-brand-paper p-[6%] text-brand-ink shadow-(--shadow-float) ring-1 ring-brand-ink/10">
+        <p className="text-[clamp(0.625rem,1.6vw,0.8125rem)] font-semibold text-brand-graphite">CT030-3-2</p>
+        <p className="mt-1 font-display text-[clamp(1.125rem,3.4vw,1.75rem)] leading-tight font-semibold">
+          Normalisation, 1NF to 3NF
+        </p>
+        <div className="mt-[5%] flex flex-col gap-2">
+          <span className="h-2 w-full rounded-full bg-brand-fog" />
+          <span className="h-2 w-4/5 rounded-full bg-brand-fog" />
+        </div>
+        <div className="mt-auto grid grid-cols-3 gap-1.5 text-[clamp(0.5625rem,1.4vw,0.75rem)] font-semibold">
+          {['StudentID', 'Module', 'Grade'].map((h, i) => (
+            <span
+              key={h}
+              className={
+                i === 2
+                  ? 'rounded-md bg-brand-forest px-2 py-2.5 text-brand-paper'
+                  : 'rounded-md bg-brand-fog px-2 py-2.5'
+              }
+            >
+              {h}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const pill = 'h-12 rounded-full px-7 text-body';
+const solid = cn(pill, 'bg-brand-plum text-brand-paper hover:bg-brand-plum/85');
+const ghost = cn(pill, 'border border-brand-ink bg-transparent text-brand-ink hover:bg-brand-plum/85/5');
+
+/** First screen for signed-out visitors (R31, wireframe 01), in the brand style (ADR 0119). `/login` and `/register` open their dialog on top. */
 export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
   const navigate = useNavigate();
   const close = () => ((window.history.state?.idx ?? 0) > 0 ? navigate(-1) : navigate('/welcome'));
@@ -86,56 +125,86 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="flex h-16 items-center justify-between border-b px-4 md:px-10">
-        <Logo to="/welcome" />
+    <div className="flex min-h-dvh flex-col bg-brand-paper text-brand-graphite">
+      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 md:px-10">
+        <Logo to="/welcome" className="text-brand-ink" />
         <nav aria-label="Account" className="flex items-center gap-2">
-          <Button asChild variant="secondary">
+          <Button asChild className={cn(solid, 'h-10 px-5 text-body-sm')}>
             <Link to="/login">Log in</Link>
           </Button>
-          <Button asChild variant="outline" className="max-sm:hidden">
+          <Button asChild className={cn(ghost, 'h-10 px-5 text-body-sm max-sm:hidden')}>
             <Link to="/register">Register</Link>
           </Button>
         </nav>
       </header>
 
-      <main
-        id="main"
-        className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-5 py-12 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:py-16"
-      >
-        <div className="max-w-xl">
-          <h1 className="text-display font-extrabold text-balance">Welcome to NotaLah</h1>
-          <p className="mt-6 max-w-[34rem] text-title-sm text-muted-foreground md:text-[1.25rem] md:leading-8">
-            Lecture notes from students in your modules, one card at a time. Scroll, like what helps, and see which
-            notes your lecturers trust.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" onClick={browse}>
-              Browse as guest
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link to="/login">Log in</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
+      <main id="main" className="flex-1">
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-8 pb-16 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:pt-14 lg:pb-24">
+          <div>
+            <h1 className="font-display text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] font-medium tracking-[-0.03em] text-balance text-brand-ink">
+              Welcome to NotaLah
+            </h1>
+            <p className="mt-7 max-w-[32rem] text-[1.125rem] leading-8 md:text-[1.25rem]">
+              Lecture notes from students in your modules, one card at a time. Scroll, like what helps, and see which
+              notes your lecturers trust.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button className={solid} onClick={browse}>
+                Browse as guest
+              </Button>
+              <Button asChild className={ghost}>
+                <Link to="/login">Log in</Link>
+              </Button>
+              <Button asChild className={ghost}>
+                <Link to="/register">Register</Link>
+              </Button>
+            </div>
+            <p className="mt-5 max-w-[32rem] text-body-sm">
+              Guests can read public notes and comments. Log in with your APU email to like, save and comment.
+            </p>
+          </div>
+          <SlideStack />
+        </section>
+
+        <section aria-labelledby="how" className="bg-brand-forest text-brand-paper">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 md:px-10 lg:grid-cols-[1fr_auto] lg:gap-20 lg:py-24">
+            <div>
+              <h2
+                id="how"
+                className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.02em] text-balance"
+              >
+                A whole topic in a minute of scrolling
+              </h2>
+              <ul className="mt-10 flex flex-col">
+                {POINTS.map((p) => (
+                  <li key={p} className="border-t border-brand-paper/25 py-5 text-[1.0625rem] leading-7 last:border-b">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <PhonePreview />
+          </div>
+        </section>
+
+        <section aria-labelledby="start" className="px-5 py-16 md:px-10 lg:py-24">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 rounded-[3rem] bg-brand-sky px-8 py-12 text-brand-ink md:flex-row md:items-center md:justify-between md:px-14">
+            <h2
+              id="start"
+              className="max-w-[34rem] font-display text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-medium tracking-[-0.02em] text-balance"
+            >
+              Your modules already have notes. Start reading.
+            </h2>
+            <Button asChild className={cn(solid, 'shrink-0')}>
               <Link to="/register">Register</Link>
             </Button>
           </div>
-          <p className="mt-4 text-body-sm text-muted-foreground">
-            Guests can read public notes and comments. Log in with your APU email to like, save and comment.
-          </p>
-          <ul className="mt-10 flex flex-col gap-3 border-t pt-8">
-            {POINTS.map((p) => (
-              <li key={p} className="flex gap-3 text-body">
-                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <PhonePreview />
+        </section>
       </main>
 
-      <footer className="px-5 pb-6 text-caption text-muted-foreground md:px-10">&copy; 2026 NotaLah</footer>
+      <footer className="bg-brand-char px-5 py-8 text-caption text-brand-fog md:px-10">
+        <div className="mx-auto max-w-6xl">&copy; 2026 NotaLah</div>
+      </footer>
 
       <Dialog open={dialog !== undefined} onOpenChange={(o) => !o && close()}>
         <DialogContent className="max-h-[92dvh] gap-0 overflow-y-auto p-6 sm:max-w-[28rem] sm:p-8">

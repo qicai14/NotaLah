@@ -26,7 +26,7 @@ Not measured in this round: task times (including the UAT-S4 30 second target an
 
 ## The chronological baseline
 
-For a new account that follows the four seeded authors, the **Following** tab lists the seeded published notes newest
+For a new account that follows the eight seeded authors, the **Following** tab lists the seeded published notes newest
 first, and the **Feed** tab ranks the same notes with the heuristic. The seed already has likes, comments and four Super Likes
 from 30 peer accounts, but none from the respondent, so each respondent first likes two notes on one topic; the ranked list then has an interest history to use. In each list respondents skip the
 two liked notes and judge the first five others; more than three notes of the topic remain, so all five can match.
