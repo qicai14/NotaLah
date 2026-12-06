@@ -64,7 +64,8 @@ async function cast(status = 'draft', visibility = 'public') {
   return { owner, editor, viewer, stranger, note };
 }
 
-describe('Collaboration (R30)', () => {
+// COL-TC18 seeds four users and makes ~10 requests; the 5 s default timed out on loaded CI (#200).
+describe('Collaboration (R30)', { timeout: 20_000 }, () => {
   it('COL-TC1: a draft or friends-only note is readable by owner, editor and viewer only', async () => {
     for (const [status, visibility] of [
       ['draft', 'public'],

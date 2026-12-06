@@ -10,6 +10,8 @@ export default defineConfig({
   fmt: { singleQuote: true, printWidth: 120, ignorePatterns: ['docs/**', 'load/k6/**', '**/*.md', 'pnpm-lock.yaml'] },
   // TEST_JUNIT=1 also writes JUnit XML for the 4.5 evidence script (#83).
   test: {
+    // Other worktrees under .claude/ hold copies of these tests; the `scripts` filter would match them too.
+    exclude: ['**/node_modules/**', '.claude/**'],
     reporters: process.env.TEST_JUNIT ? ['default', ['junit', { outputFile: 'test-results/junit.xml' }]] : ['default'],
   },
   run: {
