@@ -31,7 +31,8 @@ Free-tier limits to tell the experts: the service sleeps after 15 idle minutes a
 first page load is slow); the disk is wiped on every restart, so uploads live in R2, not on the service; 750 instance
 hours a month; the free Postgres is 1 GB with no backups and **expires 30 days after creation** (14 more days to
 upgrade, then it is deleted), one free database per workspace. There is no pre-deploy command on the free plan, so the
-image's CMD (not a Render `dockerCommand`, whose quotes are not stripped) runs `dbmate up` before the server.
+image's CMD (not a Render `dockerCommand`, whose quotes are not stripped) runs `dbmate up` before the server. The
+dashboard Docker Command field must be empty.
 
 Owner steps (the agent did none of them):
 1. Create a Render account, connect the GitHub repo `qicai14/NotaLah`, and create a Blueprint from `render.yaml` on
@@ -54,11 +55,18 @@ Owner steps (the agent did none of them):
    Give the password without leaving it in shell history: set `HISTCONTROL=ignorespace` and start the line with a
    space, or `read -s ADMIN_PASSWORD` first and export it. Render's web Shell (Shell tab) would avoid the IP entry, but
    it was not confirmed for free web services, so check the tab first. The command, with the three `ADMIN_*` values and
-   `DATABASE_URL` set in the environment:
-   `vp run server#admin:create`.
-   Each expert registers on the deployed site as a lecturer with a staff ID; sign in as the admin and approve them.
-   Never run `uat:seed`, `demo` or `demo:reset` against the Render database.
+   `DATABASE_URL` set in the environment (the external URL needs `?sslmode=require`; the admin password needs 12+
+   characters with upper case, lower case and a digit): `vp run server#admin:create`.
+   The researcher creates each expert's lecturer account: register it on the deployed site with a staff ID, then
+   sign in as the admin and approve it. Send the login to the expert separately; the expert does not self-register
+   (see `docs/testing/uat/cards/expert.md`).
+   Seed content (ADR 0124): the feed starts empty, so run `uat:seed` once with the same temporary IP entry. The seeded
+   accounts cannot be logged into, and your admin and expert accounts are left alone. In PowerShell:
+   `$env:DATABASE_URL = (Read-Host -MaskInput 'External DB URL') + '?sslmode=require'; $env:UAT_PASSWORD = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(24)); $env:STORAGE_DRIVER = 'r2'`,
+   then `vp run server#uat:seed`, then `Remove-Item Env:DATABASE_URL, Env:UAT_PASSWORD, Env:STORAGE_DRIVER`. Seeded
+   images land under `i/` in the R2 bucket. The seed adds 3 open reports and one hidden note, visible in admin views.
+   Never run `demo` or `demo:reset` against the Render database.
 5. Send the experts the URL with the consent text and form from the UAT pack; warn them about the first-load delay.
 6. Tear down right after UAT: delete the web service and the database in the dashboard (it holds expert data), delete
-   the R2 objects the round created, rotate or delete the AI and R2 keys entered, and record the date in
+   the R2 objects the round created (including the seeded images under `i/`), rotate or delete the AI and R2 keys entered, and record the date in
    `docs/HANDOVER.md`.

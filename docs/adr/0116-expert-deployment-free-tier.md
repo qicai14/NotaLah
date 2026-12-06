@@ -29,3 +29,4 @@
 - **Reversibility:** High: delete the Render service and database; revert `render.yaml`; the flag is off by default.
 - **Tests:** DEP-TC24 (env guards for `SINGLE_ORIGIN`), DEP-TC25 (static client served with its headers, `/api`
   untouched).
+- **Amended 6 Dec (ADR 0124):** `uat:seed` is now allowed against the Render database, by the runbook procedure.
