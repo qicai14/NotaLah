@@ -3,7 +3,7 @@ import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 // Same repo-root env file the server loads (shell vars win), so passwordFor() sees the seeded UAT_PASSWORD; workers inherit it.
-const envFile = path.resolve(import.meta.dirname, '../.env');
+const envFile = path.resolve(__dirname, '../.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 // `vp run db:up` first (and create the notalah_test_81 database once). globalSetup migrates and reseeds that database,
