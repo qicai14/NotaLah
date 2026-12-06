@@ -1,6 +1,9 @@
 # FYP Part II roadmap: 2 Dec to submission
 
 Submission: **Wed 16 Dec 2026, before 11:59 pm**: the Word document, a zip of the source code, and at least 6 meeting log sheets. Presentation: in person, from the week of 4 Jan 2027. Live state and the session ledger: [STATE.md](STATE.md).
+
+**Where we are (6 Dec 2026):** Phase 1 done; Phase 2 (UAT, #86) and the expert review pending; Phase 3 (report) in progress; `v1.0-uat` marks Phase 1 (da7c06c); a `v1.1-uat` tag for the themed build awaits the owner. Handover: [HANDOVER.md](HANDOVER.md).
+
 Requirements and scope changes: [SPEC.md](SPEC.md). Work items are GitHub issues; this file holds phases, gates and
 dates. History: `sprints/`, `DECISIONS.md`, `adr/`.
 
@@ -41,7 +44,7 @@ gantt
   - run the spec audit against the IR
   - file a Phase 1 issue for each gap
 
-## Phase 1: Code complete (3-4 Dec)
+## Phase 1: Code complete (3-4 Dec) - done
 - **Gate:** the following all pass on `main`:
   - `vp run check`
   - the shared, client and server tests
@@ -58,7 +61,7 @@ gantt
   - Filed issues: #145, #175, #173, #176, #177.
 - **Out:** new features. Housekeeping such as stale branches, worktrees and #110 is a short orchestrator task.
 
-## Phase 2: UAT and meeting #3 (5-9 Dec)
+## Phase 2: UAT and meeting #3 (5-9 Dec) - pending (#86)
 - **Gate:** 20+ anonymous UAT responses (students and 1 lecturer; 5-10 min hands-on on the owner's localhost, then
   one short Google Form with SUS and ranked vs chronological relevancy and satisfaction); up to 3 named experts test a
   deployed copy (deployed 3-4 Dec, ADR 0116) and fill a short expert form; results in `testing/uat/` (#86).
@@ -67,7 +70,7 @@ gantt
 - **Editor UX fixes (#210, ADR 0121):** hashtag suggestions, browsable music picker, code language dropdown removed.
 - **Meeting #3** (week of 7 Dec): demo and interim UAT results; logged on PG Bank.
 
-## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2)
+## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2) - in progress
 All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project's `writer` agent with `fyp-standards`.
 - **3a, Ch 1-3:**
   - #106: meeting #1 feedback (Ch 2 technology appraisal, Ch 3 survey analysis, APA)

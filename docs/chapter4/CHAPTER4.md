@@ -1332,7 +1332,9 @@ The schema table is also rendered as high-resolution images for the report: `dia
 
 *Figure 4.96: Editor: background music*
 
-	The Music panel lets the author attach one background track to the whole note (UC05, FR17). Search results list title, artist and a 30-second preview with Use or Added, and the track on the note has a volume slider and a delete control. A small player on the slide shows the current track; the catalogue source is shown next to the results heading.
+	The Music panel lets the author attach one background track to the whole note (UC05, UC29, FR17). The panel opens on popular Jamendo tracks, with genre and mood chips above the list and a search box for a typed query (MUS-TC22, MUS-TC23). Each track lists title, artist and a 30-second preview with Use or Chosen, and the track on the note has a volume slider and a delete control. A small player on the slide shows the current track; the catalogue source is shown next to the results heading.
+
+	The hashtag input sits in the Details panel of the editor (UC05, FR8). Typing a prefix lists existing hashtags, most used first, up to 8 (SRCH-TC24, CLI-TC123); the author picks one with the arrow keys and Enter or a click, or types a new tag (CLI-TC124). The input shows the count against the limit of five hashtags per note.
 
 ![Editor: elements, shapes and slide size](../../../FYP_Submissions/wireframes/png/23_editor-elements.png)
 
