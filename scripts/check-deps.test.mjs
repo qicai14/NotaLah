@@ -32,7 +32,8 @@ afterEach(() => {
   while (temps.length) rmSync(temps.pop(), { recursive: true, force: true });
 });
 
-describe('dependency rules (ADR 0102, #153)', () => {
+// Each case spawns depcruise, which takes several seconds when the whole suite shares the CPU (#200).
+describe('dependency rules (ADR 0102, #153)', { timeout: 20_000 }, () => {
   it('resolves the client @/ alias, so violations behind it are seen', () => {
     const dir = project({
       'server/src/c.ts': 'export const c = 1;',

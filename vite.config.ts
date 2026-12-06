@@ -10,6 +10,8 @@ export default defineConfig({
   fmt: { singleQuote: true, printWidth: 120, ignorePatterns: ['docs/**', 'load/k6/**', '**/*.md', 'pnpm-lock.yaml'] },
   // TEST_JUNIT=1 also writes JUnit XML for the 4.5 evidence script (#83).
   test: {
+    // Other worktrees under .claude/ hold copies of these tests; the `scripts` filter would match them too.
+    exclude: ['**/node_modules/**', '.claude/**'],
     reporters: process.env.TEST_JUNIT ? ['default', ['junit', { outputFile: 'test-results/junit.xml' }]] : ['default'],
   },
   run: {
@@ -20,7 +22,8 @@ export default defineConfig({
           'vp check && node scripts/check-agents.mjs && node scripts/check-schema-docs.mjs && node scripts/check-chapter4.mjs && depcruise client/src server/src shared/src --config .dependency-cruiser.cjs --ignore-known .dependency-cruiser-known-violations.json',
         dependsOn: ['@notalah/shared#build'],
       },
-      test: { command: 'vp test run scripts', cache: false },
+      // scripts/ tests import server code that imports @notalah/shared, whose build empties dist first (#200).
+      test: { command: 'vp test run scripts', dependsOn: ['@notalah/shared#build'], cache: false },
       dev: { command: 'vp run -r --parallel dev', dependsOn: ['@notalah/shared#build'], cache: false },
     },
   },
