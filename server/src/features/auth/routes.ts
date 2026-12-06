@@ -1,3 +1,4 @@
+import { FACULTIES } from '@notalah/shared';
 import { Router } from 'express';
 import { z } from 'zod';
 import { AUTH_COOKIE, authCookieOptions, hashPassword, type LoginInfo, passport, setAuthCookie } from './passport';
@@ -9,8 +10,6 @@ import { isUniqueViolation } from '../../lib/pool';
 import { bodyOrEmpty, issueMap } from '../../lib/validation';
 
 export const authRouter = Router();
-
-const PROGRAMME_ERROR = 'Choose a programme from the list';
 
 const required = (label: string) =>
   z
@@ -47,8 +46,12 @@ authRouter.post('/register', authLimiter, async (req, res) => {
   if (body.role === 'lecturer' && !errors.staffId && !(typeof body.staffId === 'string' && body.staffId.trim())) {
     errors.staffId = 'Staff ID is required for lecturers';
   }
-  if (typeof body.programme === 'string' && !errors.programme && !(await programmeExists(body.programme.trim()))) {
-    errors.programme = PROGRAMME_ERROR;
+  if (typeof body.programme === 'string' && !errors.programme) {
+    const value = body.programme.trim();
+    const lecturer = body.role === 'lecturer'; // lecturers store a faculty in the same column (ADR 0123)
+    if (lecturer ? !(FACULTIES as readonly string[]).includes(value) : !(await programmeExists(value))) {
+      errors.programme = `Choose a ${lecturer ? 'faculty' : 'programme'} from the list`;
+    }
   }
   if (!parsed.success || Object.keys(errors).length > 0) {
     return res.status(400).json({ error: 'Validation failed', errors });

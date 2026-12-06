@@ -36,3 +36,4 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0120](0120-faculty-catalogue-and-varied-seed.md) module catalogue across faculties and a varied seed,
 [0121](0121-editor-hashtag-suggestions-music-browse.md) editor hashtag suggestions, music browsing, no code language picker,
 [0122](0122-app-wide-fable-theme.md) app-wide Fable theme, cream light and forest-green dark (changes 0095, widens 0119).
+[0123](0123-plain-email-and-lecturer-faculty.md) plain Email labels; lecturers choose a faculty (FR34).

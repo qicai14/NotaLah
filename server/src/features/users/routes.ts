@@ -1,3 +1,4 @@
+import { FACULTIES } from '@notalah/shared';
 import { Router } from 'express';
 import { z } from 'zod';
 import { optionalAuth, requireActive, requireAuth, me, viewerId } from '../auth/middleware';
@@ -47,10 +48,15 @@ usersRouter.put('/me', requireAuth, requireActive, async (req, res) => {
   if (!parsed.success)
     return res.status(400).json({ error: 'Validation failed', errors: issueMap(parsed.error.issues) });
   const { displayName, programme, bio } = parsed.data;
-  if (programme && !(await programmeExists(programme, me(req).id))) {
-    return res
-      .status(400)
-      .json({ error: 'Validation failed', errors: { programme: 'Choose a programme from the list' } });
+  const lecturer = me(req).lecturerStatus !== null; // pending, approved or rejected lecturers pick a faculty (ADR 0123)
+  if (
+    programme &&
+    !(lecturer ? (FACULTIES as readonly string[]).includes(programme) : await programmeExists(programme, me(req).id))
+  ) {
+    return res.status(400).json({
+      error: 'Validation failed',
+      errors: { programme: `Choose a ${lecturer ? 'faculty' : 'programme'} from the list` },
+    });
   }
   // omitted fields keep their value; an empty string clears to NULL (D22)
   const user = await updateProfile(me(req).id, {

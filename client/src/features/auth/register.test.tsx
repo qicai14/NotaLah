@@ -58,6 +58,24 @@ describe('programme select', () => {
     expect(register.mock.calls[0][0].programme).toBe('Software Engineering');
   });
 
+  it('CLI-TC126: choosing Lecturer swaps the programme select for a Faculty select', async () => {
+    register.mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <Register />
+      </MemoryRouter>,
+    );
+    expect(screen.getByLabelText('Email')).toBeTruthy();
+    await user.click(screen.getByLabelText('Lecturer'));
+    expect(screen.queryByLabelText('Programme')).toBeNull();
+    await user.selectOptions(screen.getByLabelText('Faculty'), 'Faculty of Law');
+    await user.type(screen.getByLabelText('Staff ID'), 'S1');
+    await user.click(screen.getByRole('button', { name: 'Register' }));
+    await waitFor(() => expect(register).toHaveBeenCalled());
+    expect(register.mock.calls[0][0]).toMatchObject({ role: 'lecturer', programme: 'Faculty of Law' });
+  });
+
   it('CLI-TC18: shows an alert and Retry when the programme list fails to load', async () => {
     vi.stubGlobal(
       'fetch',

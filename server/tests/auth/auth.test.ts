@@ -25,6 +25,7 @@ const student = {
   role: 'student',
 };
 
+const FACULTY = 'Faculty of Law';
 const register = (body: object) => request(app).post('/api/auth/register').set(CSRF).send(body);
 const login = (email: string, password: string) =>
   request(app).post('/api/auth/login').set(CSRF).send({ email, password });
@@ -101,7 +102,13 @@ describe('POST /api/auth/register', () => {
   });
 
   it('AUTH-TC7: registers a lecturer as a pending student who cannot use lecturer-only routes', async () => {
-    const res = await register({ ...student, email: 'lect@apu.edu.my', role: 'lecturer', staffId: 'S1234' });
+    const res = await register({
+      ...student,
+      email: 'lect@apu.edu.my',
+      role: 'lecturer',
+      staffId: 'S1234',
+      programme: FACULTY,
+    });
     expect(res.status).toBe(201);
     expect(res.body.user).toMatchObject({ role: 'student', lecturerStatus: 'pending' });
     const { rows } = await pool.query('SELECT usr_staff_id FROM "USER_T" WHERE usr_id = $1', [res.body.user.id]);
@@ -111,6 +118,19 @@ describe('POST /api/auth/register', () => {
     const liked = await request(app).post(`/api/notes/${note}/verify`).set(asUser(res.body.user.id));
     expect(liked.status).toBe(403);
     expect(liked.body).toEqual({ error: 'Forbidden' });
+  });
+
+  it('AUTH-TC25: a lecturer registers with a faculty, not a programme; a student cannot use a faculty', async () => {
+    const lecturer = { ...student, email: 'fac@gmail.com', role: 'lecturer', staffId: 'S1' };
+    const asProgramme = await register(lecturer);
+    expect(asProgramme.status).toBe(400);
+    expect(asProgramme.body.errors.programme).toBe('Choose a faculty from the list');
+    const ok = await register({ ...lecturer, programme: FACULTY });
+    expect(ok.status).toBe(201);
+    expect(ok.body.user.programme).toBe(FACULTY);
+    const asStudent = await register({ ...student, email: 'stu@gmail.com', programme: FACULTY });
+    expect(asStudent.status).toBe(400);
+    expect(asStudent.body.errors.programme).toBe('Choose a programme from the list');
   });
 
   it('AUTH-TC7: requires a staff ID when registering as a lecturer', async () => {

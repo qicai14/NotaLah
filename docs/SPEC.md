@@ -76,6 +76,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | FR31 | Admins maintain the module, programme and academic-term catalogues | D7 modify, D37, D47, D48 (R4, R5) | built | `moderation/` (`/api/admin/modules`, `/api/admin/terms`), route `/admin/modules`; ADM-TC21, ADM-TC22, ADM-TC23 | Not in Table 33; supports FR4 and FR15. |
 | FR32 | "Why this note?" shows each ranking score times its weight | D24 modify (R6) | built | `client/src/features/feed/WhyThisNote.tsx`; score components from `/api/feed`; panel on the feed card: CLI-TC104 | Not in Table 33. Answers IR §3.3.3.3 (show the ranking through its effects). |
 | FR33 | Users report notes and annotations; admins resolve reports and restrict, suspend, reinstate or delete accounts | IR §1.5 scope text, D26 | built | `engagement/` (report), `moderation/` (`/api/admin/reports`, `/api/admin/users/:userId/:action`), routes `/admin/reports`, `/admin/users`; ADM-TC2, ADM-TC3, ADM-TC4, E2E-TC6 | IR §1.5 names admin moderation but Table 14 has no FR for it. Not in Table 33. |
+| FR34 | Registration and login take any email; lecturers choose a faculty instead of a programme | ADR 0123 (owner, 6 Dec) | built | `auth/`, `users/`, `shared/src/faculties.ts`; AUTH-TC25, USR-TC30, CLI-TC126 | Addition after Table 33. The faculty is stored in the programme column. |
 | R41 | Import a .pptx into the AI outline pipeline | D83, ADR 0085 | cut | AI-TC43 asserts .pptx is refused (`importFile.ts`) | ADR 0085 kept it "only if time remains". Cut by the owner on 2 Dec; listed as future work. |
 | R35 | AI photo or handwritten page import | ADR 0085 | cut | none | Moved to Chapter 6 future work (29 Oct): no survey finding backs it. |
 | R36 | AI dictation to slides | ADR 0085 | cut | none | Moved to Chapter 6 future work (29 Oct): no survey finding backs it. |
@@ -94,7 +95,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | FR16 as comments with one-level replies | Narrowed form | Deep threads hide replies (Lieu, 2024) | D5 review |
 | Ranking weights w1 0.30 to 0.24, w4 0.15 to 0.21 | Changed target (IR §2.3.4.7) | NFR5 asks for this re-evaluation; at the IR weights a relevant note with V = 0 reached no viewer's top 5 (RANK-TC34) | ADR 0089 (user, 29 Oct) |
 | FR19 lecturer approval | Addition | Protects the lecturer-validation signal | ADR 0092 (user, 1 Nov) |
-| FR20 to FR27, FR31 to FR33 | Additions | Each serves an IR objective (see Table 33) | ADR 0092; D-entries in the table above |
+| FR20 to FR27, FR31 to FR34 | Additions | Each serves an IR objective (see Table 33) | ADR 0092; D-entries in the table above |
 | FR28 to FR30 AI assistant | Addition that reverses IR §1.5 ("artificial intelligence components are completely out of scope") | Serves Objective 3 and FR8; kept out of ranking, search and moderation; labelled; capped; optional | D33, ADR 0085, 0107 (user, 29 Oct); verbal supervisor agreement to additions (owner's account, 2 Dec; no written record) |
 | R35, R36 AI photo import and dictation | Cut to future work | No survey finding; each adds a provider, a key and cost-guard work | ADR 0085 |
 | R41 .pptx import | Cut to future work | Kept only "if time remains"; scope frozen on 2 Dec | ADR 0085; owner decision 2 Dec |

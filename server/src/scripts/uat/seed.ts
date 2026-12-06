@@ -1,4 +1,4 @@
-import { deckSchema } from '@notalah/shared';
+import { deckSchema, FACULTIES } from '@notalah/shared';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -136,7 +136,14 @@ async function seedPlan(pool: Pool, plan: Plan, password?: string): Promise<UatR
         `INSERT INTO "USER_T" (usr_email, usr_password_hash, usr_display_name, usr_role, usr_lecturer_status, usr_staff_id, usr_programme)
          VALUES ($1, $2, $3, $4::VARCHAR, CASE WHEN $4::VARCHAR = 'lecturer' THEN 'approved' END, $5, $6)
          ON CONFLICT (usr_email) DO NOTHING`,
-        [u.email, hashes.get(u.role), u.name, u.role, u.staffId, u.programme ?? USER_PROGRAMME],
+        [
+          u.email,
+          hashes.get(u.role),
+          u.name,
+          u.role,
+          u.staffId,
+          u.programme ?? (u.role === 'lecturer' ? FACULTIES[0] : USER_PROGRAMME),
+        ],
       );
       inserted.users += r.rowCount ?? 0;
     }

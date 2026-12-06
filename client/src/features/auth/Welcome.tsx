@@ -160,7 +160,7 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
               </Button>
             </div>
             <p className="mt-5 max-w-[32rem] text-body-sm text-muted-foreground">
-              Guests can read public notes and comments. Log in with your APU email to like, save and comment.
+              Guests can read public notes and comments. Log in with your email to like, save and comment.
             </p>
           </div>
           <SlideStack />
@@ -212,7 +212,7 @@ export default function Welcome({ dialog }: { dialog?: 'login' | 'register' }) {
             {dialog === 'register' ? 'Create your NotaLah account' : 'Log in to NotaLah'}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            {dialog === 'register' ? 'Register with your APU email.' : 'Log in with your APU email and password.'}
+            {dialog === 'register' ? 'Register with your email.' : 'Log in with your email and password.'}
           </DialogDescription>
           {dialog === 'register' ? <Register /> : dialog === 'login' ? <Login /> : null}
         </DialogContent>
