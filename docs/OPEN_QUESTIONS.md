@@ -60,7 +60,7 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
 - Phone note page: the tall black box. E2E-TC9 pins the current look. **Answered (owner, 6 Dec):** "Keep it."
 - Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **Answered (owner, 6 Dec):** "Tag v1.1-uat on main". Done, on 7b7e4ab.
 - Showcase count: settled at 15 (ADR 0117, OPS-TC21, `server/src/scripts/uat/notes.ts`); the PR #214 body said 11. **CLOSED.**
-- Table 5-1: recount against the current tests. **Answered (owner, 6 Dec):** "yes recount the tests". Done on report branch `drafts-1206-facts`: 720 IDs.
+- Table 5-1: recount against the current tests. **Answered (owner, 6 Dec):** "yes recount the tests". Done (7 Dec): 724 IDs, 709 pass, 1 fail, 14 not run, merged on `report-lane-1203`.
 - Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, and the UC29 PNGs. **Answered (owner, 6 Dec):** "yes retake". In progress.
 
 ## Open for the user (6 Nov)

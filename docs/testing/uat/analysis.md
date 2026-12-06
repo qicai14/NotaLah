@@ -10,7 +10,7 @@ Do these once, after collection closes. Report n with every figure; report what 
    a few cells against the form before saving. The three task grids fill `C_*` columns by role.
 3. Delete rows without consent and your own test rows. Note how many were removed and why.
 4. For experts who chose "role only", clear `B1_name` before committing. Check comments for names and remove them.
-5. Commit the cleaned files.
+5. The owner reviews and commits the cleaned files.
 
 ## 2. SUS
 
@@ -50,7 +50,9 @@ Use student and lecturer rows with both counts.
 ## 4. Task completion
 
 Per task: without help, with help, not done, not tried. Rate = without help / (all tried). Overall rate = all
-without-help answers / all tried answers; compare with 90%. These are self-reported.
+without-help answers / all tried answers; compare with 90%. These are self-reported. Match each response to its row in [results/sessions.csv](results/sessions.csv) by order and
+by the form timestamp against `end_time` (the form has no respondent number). Where the facilitator's observed "with
+help" and the self-report disagree, report both counts and overwrite neither.
 
 ## 5. Acceptance items, NFR4, NFR5
 
