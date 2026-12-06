@@ -26,7 +26,7 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
 ## Owner decisions pending
 - Phone note page shows a tall black box (E2E-TC9 pins it): keep or fix.
 - Tag `v1.1-uat` on the themed build (`v1.0-uat` already marks da7c06c, before #213-#220; do not move it).
-- Showcase count 11 or 14 (PR #214 says one, ADR 0117 the other).
+- Showcase notes: 15 (ADR 0117, OPS-TC21, `notes.ts`); the PR #214 body says 11, so drafts should use 15.
 - Table 5-1 recount.
 - Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, UC29 PNGs.
 

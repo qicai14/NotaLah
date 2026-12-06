@@ -53,7 +53,7 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
 ## Open for the user (6 Dec)
 - Phone note page: the tall black box. E2E-TC9 pins the current look. **OPEN:** keep it or fix it?
 - Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **OPEN.**
-- Showcase count: 11 (PR #214) or 14 (ADR 0117)? **OPEN.**
+- Showcase count: settled at 15 (ADR 0117, OPS-TC21, `server/src/scripts/uat/notes.ts`); the PR #214 body said 11. **CLOSED.**
 - Table 5-1: recount against the current tests. **OPEN.**
 - Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, and the UC29 PNGs. **OPEN.**
 
