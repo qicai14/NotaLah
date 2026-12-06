@@ -11,6 +11,9 @@
 - **Risk handling:** the seeded accounts have an unknown bcrypt password, so nobody can log into them. The
   owner-created admin and expert accounts were untouched (`ON CONFLICT DO NOTHING`). The seed also adds 3 open reports
   and one hidden note, which show only in admin views.
+  The seed also inserts `admin@gmail.com` with the throwaway password, which applies to every seeded role. If the
+  owner's admin uses that email (it does on this deployment), `ON CONFLICT DO NOTHING` keeps the owner's account.
+  Otherwise the seed adds an extra admin that nobody can log into.
 - **Alternatives:** leave the feed empty (experts see nothing on first load); add a content-only seed mode (needs
   code, and the existing seed already gives the varied content of ADR 0120).
 - **Consequences:** seeded images live in R2 under `i/`. Teardown deletes the R2 objects the round created, so it

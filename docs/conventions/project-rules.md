@@ -65,8 +65,11 @@ Owner steps (the agent did none of them):
    `$env:DATABASE_URL = (Read-Host -MaskInput 'External DB URL') + '?sslmode=require'; $env:UAT_PASSWORD = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(24)); $env:STORAGE_DRIVER = 'r2'`,
    then `vp run server#uat:seed`, then `Remove-Item Env:DATABASE_URL, Env:UAT_PASSWORD, Env:STORAGE_DRIVER`. Seeded
    images land under `i/` in the R2 bucket. The seed adds 3 open reports and one hidden note, visible in admin views.
+   The R2 bucket and keys come from the root env file (`server/src/lib/env.ts` loads it with `process.loadEnvFile`;
+   shell variables win). That file must hold the same R2 bucket and keys as the Render service, or the seed fails at
+   env validation.
    Never run `demo` or `demo:reset` against the Render database.
 5. Send the experts the URL with the consent text and form from the UAT pack; warn them about the first-load delay.
 6. Tear down right after UAT: delete the web service and the database in the dashboard (it holds expert data), delete
-   the R2 objects the round created (including the seeded images under `i/`), rotate or delete the AI and R2 keys entered, and record the date in
-   `docs/HANDOVER.md`.
+   the R2 objects the round created (including the seeded images under `i/`),
+   rotate or delete the AI and R2 keys entered, and record the date in `docs/HANDOVER.md`.
