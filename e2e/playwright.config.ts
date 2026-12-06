@@ -1,4 +1,10 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
+
+// Same repo-root env file the server loads (shell vars win), so passwordFor() sees the seeded UAT_PASSWORD; workers inherit it.
+const envFile = path.resolve(import.meta.dirname, '../.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 // `vp run db:up` first (and create the notalah_test_81 database once). globalSetup migrates and reseeds that database,
 // and the dev server is started against it, so a dev server already running on 5173/4000 is an error, not reused.
