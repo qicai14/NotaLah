@@ -31,7 +31,7 @@ Free-tier limits to tell the experts: the service sleeps after 15 idle minutes a
 first page load is slow); the disk is wiped on every restart, so uploads live in R2, not on the service; 750 instance
 hours a month; the free Postgres is 1 GB with no backups and **expires 30 days after creation** (14 more days to
 upgrade, then it is deleted), one free database per workspace. There is no pre-deploy command on the free plan, so the
-start command runs `dbmate up` before the server.
+image's CMD (not a Render `dockerCommand`, whose quotes are not stripped) runs `dbmate up` before the server.
 
 Owner steps (the agent did none of them):
 1. Create a Render account, connect the GitHub repo `qicai14/NotaLah`, and create a Blueprint from `render.yaml` on

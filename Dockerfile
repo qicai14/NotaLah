@@ -54,4 +54,6 @@ EXPOSE 4000
 # Liveness only (D81): /api/health never queries Postgres.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
-CMD ["node", "dist/server.js"]
+# Migrations first (dbmate reads DATABASE_URL, skips applied ones, ./db/migrations from this workdir), then `exec` so
+# node is PID 1's replacement and Render's SIGTERM reaches the graceful shutdown. Exec form: no quoting for Render to mangle.
+CMD ["sh", "-c", "dbmate --no-dump-schema up && exec node dist/server.js"]
