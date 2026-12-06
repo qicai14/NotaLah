@@ -37,4 +37,5 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0121](0121-editor-hashtag-suggestions-music-browse.md) editor hashtag suggestions, music browsing, no code language picker,
 [0122](0122-app-wide-fable-theme.md) app-wide Fable theme, cream light and forest-green dark (changes 0095, widens 0119),
 [0123](0123-plain-email-and-lecturer-faculty.md) plain Email labels; lecturers choose a faculty (FR34),
-[0124](0124-seed-demo-content-on-expert-deployment.md) seed demo content on the expert deployment (amends 0116).
+[0124](0124-seed-demo-content-on-expert-deployment.md) seed demo content on the expert deployment (amends 0116),
+[0125](0125-one-standard-demo-uat-password.md) one standard demo and UAT password (extends 0124).
