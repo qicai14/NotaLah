@@ -35,8 +35,8 @@ vp run server#uat:seed
 
 It prints the database name and how many rows were inserted and how many were skipped because they already existed.
 `UAT_PASSWORD` sets the password of newly created accounts (at least 8 characters, at most 72 bytes; the seed stops
-with an error otherwise). It sets one password for every role. Without it each role gets `${role}123` (see the table). Use it only for UAT,
-never as a real credential. With `NODE_ENV=production` the seed refuses to run without `UAT_PASSWORD`, because the defaults are public.
+with an error otherwise). It sets one password for every role, and the demo uses `UAT_PASSWORD` from `.env` for every role. Without it the seed falls back to the per-role default
+(`${role}123`) outside production. Use it only for UAT, never as a real credential. With `NODE_ENV=production` the seed refuses to run without `UAT_PASSWORD`, because the default passwords are public.
 
 To wipe and reseed a local dev database (the one `vp run db:up` creates, `notalah`), opt in by naming it exactly:
 
@@ -51,16 +51,16 @@ Never use `load:seed` for UAT: it wipes the database and refuses anything not na
 
 | Role | Email | Password | Notes |
 |---|---|---|---|
-| Admin (NotaLah Admin) | admin@gmail.com | admin123 | Moderation and lecturer approval; owns no notes |
-| Lecturer (Dr Aisha Rahman, approved) | aisha@gmail.com | lecturer123 | Can verify notes |
-| Student 1 (Daniel Tan) | daniel@gmail.com | student123 | Author of the hidden note, the target of the admin's suspend step |
-| Student 2 (Priya Nair) | priya@gmail.com | student123 | |
-| Student 3 (Wei Jie Lim) | weijie@gmail.com | student123 | |
+| Admin (NotaLah Admin) | admin@gmail.com | `UAT_PASSWORD` | Moderation and lecturer approval; owns no notes |
+| Lecturer (Dr Aisha Rahman, approved) | aisha@gmail.com | `UAT_PASSWORD` | Can verify notes |
+| Student 1 (Daniel Tan) | daniel@gmail.com | `UAT_PASSWORD` | Author of the hidden note, the target of the admin's suspend step |
+| Student 2 (Priya Nair) | priya@gmail.com | `UAT_PASSWORD` | |
+| Student 3 (Wei Jie Lim) | weijie@gmail.com | `UAT_PASSWORD` | |
 
 To log in, start the app (`vp run dev`), open the login page and sign in with one of the emails above and its password. Seeded modules are `UAT101-3-2` (Database Systems), `UAT102-3-2` (Operating Systems and Networks) and
 `UAT103-3-2` (Agile Software Development); the 14 published showcase notes carry the hashtag `uat`; all 79 published public notes show on the feed. Eight of them come from other faculties
 (`server/src/scripts/uat/faculty.ts`, modules from the migrated catalogue, ADR 0120); their authors are
-nurul@gmail.com, arjun@gmail.com, chloe@gmail.com and farid@gmail.com (password `student123`). The replay of ADR 0117
+nurul@gmail.com, arjun@gmail.com, chloe@gmail.com and farid@gmail.com (password: `UAT_PASSWORD` from `.env`, or the per-role default `${role}123` without it, outside production). The replay of ADR 0117
 leaves those eight out.
 
 The notes belong to the lecturer and the students, so they appear on those profiles and in search (try `uat`).
