@@ -13,4 +13,4 @@
 - **Alternatives:** #0071e3 for the accent (4.7:1 on white, less margin than #0066cc). Pure black for the dark
   background (the user chose #1c1c1e). Inter semibold only for "Verified" (the brief's fallback if Doto were illegible).
 - **Reversibility:** High. Colours and fonts are tokens in `client/src/index.css`; the pill is one component.
-- **Tests:** UI-TC1 to UI-TC3 (`docs/testing/theme_2026-11-01.md`).
+- **Tests:** UI-TC1 to UI-TC3 (`docs/testing/theme_2026-11-01.md`; contrast table for the Fable tokens: `docs/testing/theme_2026-12-06.md`).

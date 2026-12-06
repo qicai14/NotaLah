@@ -5,7 +5,7 @@ import { likeNote, logView } from '../../features/engagement/repository';
 import { follow } from '../../features/users/repository';
 import { assertTestDatabase } from './guard';
 import { corpus, type Partition } from './corpus';
-import { seedHeldOut, seedUat } from './seed';
+import { seedHeldOut, seedDevPartition } from './seed';
 
 /**
  * Replay of the feed over every pair of liked notes (#197, ADR 0115). A fresh student follows the partition's authors,
@@ -154,7 +154,7 @@ export async function runReplay(
      WHERE schemaname = 'public' AND tablename NOT IN ('schema_migrations', 'MODULE_T')`,
   );
   if (tables.length) await pool.query(`TRUNCATE ${tables.map((r) => r.t).join(', ')} RESTART IDENTITY CASCADE`);
-  await (partition === 'dev' ? seedUat(pool) : seedHeldOut(pool));
+  await (partition === 'dev' ? seedDevPartition(pool) : seedHeldOut(pool));
   const asOf = (await pool.query<{ t: Date }>('SELECT NOW() AS t')).rows[0].t;
 
   const authors = corpus(partition).authors.map((a) => a.email);

@@ -54,7 +54,7 @@ export function Chip({ children, tone }: { children: ReactNode; tone?: 'warn' })
   return (
     <span
       className={cn(
-        'rounded-sm px-2 text-caption font-semibold',
+        'inline-block rounded-sm px-2 text-caption font-semibold first-letter:uppercase',
         tone === 'warn' ? 'bg-destructive/10 text-destructive' : 'bg-surface-strong text-foreground',
       )}
     >

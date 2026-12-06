@@ -78,7 +78,7 @@ export default function Register() {
                   name="role"
                   value={r}
                   checked={form.role === r}
-                  onChange={set('role')}
+                  onChange={() => setForm((f) => ({ ...f, role: r, programme: '' }))} // the lists differ per role
                   className="sr-only"
                 />
                 {r === 'student' ? 'Student' : 'Lecturer'}
@@ -101,7 +101,7 @@ export default function Register() {
           error={errors.displayName}
         />
         <Field
-          label="APU email"
+          label="Email"
           name="email"
           type="email"
           autoComplete="email"
@@ -135,7 +135,12 @@ export default function Register() {
           onChange={set('confirmPassword')}
           error={errors.confirmPassword}
         />
-        <ProgrammeSelect value={form.programme} onChange={set('programme')} error={errors.programme} />
+        <ProgrammeSelect
+          faculty={isLecturer}
+          value={form.programme}
+          onChange={set('programme')}
+          error={errors.programme}
+        />
 
         {isLecturer && (
           <Field

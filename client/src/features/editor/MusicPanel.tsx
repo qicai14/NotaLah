@@ -1,4 +1,4 @@
-import { MUSIC_VIDEO_CONFLICT } from '@notalah/shared';
+import { MUSIC_TAGS, MUSIC_VIDEO_CONFLICT, type MusicTag } from '@notalah/shared';
 import { Music, Pause, Play, Search } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,8 @@ import type { MusicTrack } from '@/types';
 import { useEditor } from './store';
 
 const DEFAULT_VOLUME = 60;
+/** What the list shows: typed text, a genre or mood chip, or (neither) popular tracks. */
+type Source = { q?: string; tag?: MusicTag };
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** Who made the track and under which Creative Commons licence; Jamendo's licences all require this credit. */
@@ -38,7 +40,7 @@ export function MusicCredit({ track }: { track: Pick<MusicTrack, 'title' | 'arti
 export const removeMusic = () => useEditor.getState().apply((d) => ({ ...d, music: null }));
 
 /**
- * Wireframe-style Music panel (R9, FR17): search Jamendo through the server proxy, preview a track on tap, pick it, set
+ * Wireframe-style Music panel (R9, FR17): browse or search Jamendo through the server proxy, preview a track on tap, pick it, set
  * the volume. Nothing plays until a play button is pressed. A deck with a video cannot have music, so the panel is
  * disabled and says why.
  */
@@ -47,7 +49,7 @@ export function MusicPanel() {
   const music = useEditor((s) => s.deck.music);
   const picked = useEditor((s) => (s.deck.music ? s.tracks[s.deck.music.trackId] : undefined));
   const [q, setQ] = useState('');
-  const [query, setQuery] = useState('');
+  const [source, setSource] = useState<Source>({});
   const [instrumental, setInstrumental] = useState(true);
   const [results, setResults] = useState<MusicTrack[] | null>(null);
   const [page, setPage] = useState(1);
@@ -63,7 +65,7 @@ export function MusicPanel() {
     : results && !error
       ? results.length
         ? `${results.length} ${results.length === 1 ? 'track' : 'tracks'}`
-        : 'No tracks found. Try another word.'
+        : 'No tracks found. Try another word or genre.'
       : '';
 
   useEffect(
@@ -80,18 +82,24 @@ export function MusicPanel() {
     if (audio.current) audio.current.volume = volume / 100;
   }, [volume]);
 
-  async function search(text: string, p: number) {
+  async function load(next: Source, p: number) {
     const ticket = ++latest.current;
+    setSource(next);
+    if (p === 1) {
+      // A new list: the old rows go, so their preview stops and their paging is forgotten.
+      setResults(null);
+      setMore(false);
+      audio.current?.pause();
+      setPlaying(null);
+    }
     setBusy(true);
     setError(null);
     try {
-      const r = await api<{ results: MusicTrack[] }>(
-        `/music/search?q=${encodeURIComponent(text)}&instrumental=${instrumental ? 1 : 0}&page=${p}`,
-      );
+      const params = new URLSearchParams({ ...next, instrumental: instrumental ? '1' : '0', page: String(p) });
+      const r = await api<{ results: MusicTrack[] }>(`/music/search?${params}`);
       if (ticket !== latest.current) return;
       setResults((prev) => (p === 1 || !prev ? r.results : [...prev, ...r.results]));
       setPage(p);
-      setQuery(text);
       setMore(r.results.length > 0);
     } catch (e) {
       if (ticket !== latest.current) return;
@@ -101,9 +109,19 @@ export function MusicPanel() {
     }
   }
 
+  // Tracks show as soon as the panel opens, and the current list reloads when the instrumental filter changes.
+  useEffect(() => {
+    if (!hasVideo) void load(source, 1);
+  }, [hasVideo, instrumental]);
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (q.trim() && !hasVideo) void search(q.trim(), 1);
+    if (q.trim() && !hasVideo) void load({ q: q.trim() }, 1);
+  }
+
+  function browse(tag?: MusicTag) {
+    setQ('');
+    void load(tag ? { tag } : {}, 1);
   }
 
   function toggle(t: MusicTrack) {
@@ -202,6 +220,21 @@ export function MusicPanel() {
             className="h-10 w-full rounded-full border border-input bg-surface pr-3 pl-9 text-body-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/25"
           />
         </form>
+        <div role="group" aria-label="Genre or mood" className="flex flex-wrap gap-2">
+          {[undefined, ...MUSIC_TAGS].map((tag) => (
+            <Button
+              key={tag ?? 'popular'}
+              type="button"
+              size="sm"
+              variant={!source.q && source.tag === tag ? 'default' : 'secondary'}
+              aria-pressed={!source.q && source.tag === tag}
+              onClick={() => browse(tag)}
+              className="capitalize"
+            >
+              {tag ?? 'popular'}
+            </Button>
+          ))}
+        </div>
         <label className="flex min-h-8 items-center gap-3 text-body-sm">
           <input
             type="checkbox"
@@ -269,7 +302,7 @@ export function MusicPanel() {
           </ul>
         )}
         {more && (
-          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void search(query, page + 1)}>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void load(source, page + 1)}>
             {busy ? 'Loading…' : 'Show more'}
           </Button>
         )}

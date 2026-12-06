@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { optionalAuth, viewerId } from '../auth/middleware';
+import { optionalAuth, requireAuth, viewerId } from '../auth/middleware';
 import { parseKeyset } from '../../lib/keyset';
 import { invalidId } from '../../lib/validation';
 import { getTerm } from '../modules/repository';
-import { searchHashtags, searchModules, searchPeople } from './repository';
+import { searchHashtags, searchModules, searchPeople, suggestHashtags } from './repository';
 import { searchNotes } from './service';
 
 export const searchRouter = Router();
@@ -71,4 +71,20 @@ searchRouter.get('/', optionalAuth, async (req, res) => {
       ])
     : [empty, empty, empty];
   res.json({ ...notes, people: people.items, hashtags: hashtags.items, modules: modules.items });
+});
+
+const prefixSchema = z.object({
+  q: z
+    .string({ error: 'Query is required' })
+    .trim()
+    .toLowerCase()
+    .transform((q) => q.replace(/^#+/, ''))
+    .pipe(z.string().regex(/^[a-z0-9_]{1,50}$/, 'Invalid hashtag')),
+});
+
+// Editor autofill (#210). Counted by the global read limit, like the search above.
+searchRouter.get('/hashtags', requireAuth, async (req, res) => {
+  const parsed = prefixSchema.safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0].message });
+  res.json({ hashtags: await suggestHashtags(viewerId(req), parsed.data.q) });
 });

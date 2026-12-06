@@ -75,6 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <main
             id="main"
             tabIndex={-1}
+            data-gutter={bleed ? undefined : ''}
             className={cn(
               'min-w-0 flex-1 outline-none',
               !bleed && 'mx-auto w-full max-w-3xl px-4 py-6 md:px-8 md:py-10',

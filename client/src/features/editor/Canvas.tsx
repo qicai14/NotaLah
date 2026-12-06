@@ -462,7 +462,7 @@ export function Canvas({ compact, readOnly = false }: { compact: boolean; readOn
     return (
       <div
         className={cn(
-          'relative size-full [&_[aria-roledescription=slide]]:shadow-(--shadow-card)',
+          'relative size-full [&_[aria-roledescription=slide]]:shadow-(--shadow-float)',
           compact ? 'px-6 py-12' : 'p-12',
         )}
       >
@@ -489,7 +489,7 @@ export function Canvas({ compact, readOnly = false }: { compact: boolean; readOn
       <div
         ref={frame}
         aria-label={multi ? `${picked.length} elements selected` : undefined}
-        className="size-full outline-none [&_[aria-roledescription=slide]]:shadow-(--shadow-card)"
+        className="size-full outline-none [&_[aria-roledescription=slide]]:shadow-(--shadow-float)"
         tabIndex={-1}
       >
         <SlideBoard

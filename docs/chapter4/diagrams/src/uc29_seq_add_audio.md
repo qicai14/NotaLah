@@ -15,15 +15,16 @@ sequenceDiagram
   alt deck contains a video
     C-->>U: Panel disabled with the reason
   else no video
-    U->>C: Search for a track
-    C->>MR: GET /api/music/search?q=&instrumental=&page=
+    Note over C: Popular tracks are requested as soon as the panel opens
+    U->>C: Pick a genre or mood, or search for a track
+    C->>MR: GET /api/music/search?q=&tag=&instrumental=&page=
     MR->>MR: requireAuth, minute and daily limits, validate
     alt signed out, over a limit or bad query
       MR-->>C: 400, 401 or 429
       C-->>U: Show the error
     else accepted
-      MR->>MS: searchTracks(q, instrumental, page)
-      opt search not cached
+      MR->>MS: searchTracks({q, tag}, instrumental, page)
+      opt list not cached
         MS->>DB: Count the call in "USAGE_COUNTER_T" under the cap
         MS->>J: Search tracks
       end

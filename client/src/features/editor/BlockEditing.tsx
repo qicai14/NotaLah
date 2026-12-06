@@ -8,10 +8,7 @@ function useCommitOnClose() {
   useEffect(() => () => useEditor.getState().commit(), []);
 }
 
-/**
- * Plain-text code typed straight into the block (monospace, no highlighting; the language is a label for readers and
- * for search). Escape closes it, as for text boxes.
- */
+/** Plain-text code typed straight into the block (monospace, no highlighting). Escape closes it, as for text boxes. */
 export function CodeEditing({ el, slide }: { el: El<'code'>; slide: number }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useCommitOnClose();

@@ -50,6 +50,13 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
 6. Confirm the AI addition (R28 and R41 in scope; R35 and R36 to future work) as overdelivery beyond the IR 1.5 Scope.
    User decision 29 Oct; ADR 0085; nothing waits on it.
 
+## Open for the user (6 Dec)
+- Phone note page: the tall black box. E2E-TC9 pins the current look. **OPEN:** keep it or fix it?
+- Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **OPEN.**
+- Showcase count: settled at 15 (ADR 0117, OPS-TC21, `server/src/scripts/uat/notes.ts`); the PR #214 body said 11. **CLOSED.**
+- Table 5-1: recount against the current tests. **OPEN.**
+- Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, and the UC29 PNGs. **OPEN.**
+
 ## Open for the user (6 Nov)
 - Meeting #2 outcome: not yet recorded. Which of items 1-6 above did the supervisor answer, and Plan A or B?
 - impeccable skill (restored in `FYP/.claude/skills`, helper agents in `FYP/.claude/agents`): keep it, or move it back

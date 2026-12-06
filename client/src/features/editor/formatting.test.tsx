@@ -4,7 +4,7 @@ import { Editor } from '@tiptap/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import { deckSchema, type El, LIMITS, type SlideElement } from '@notalah/shared';
 import { ElementBar } from './ElementBar';
-import { makeImage, makeShape, makeText, TEXT_EXTENSIONS } from './elements';
+import { makeCode, makeImage, makeShape, makeText, TEXT_EXTENSIONS } from './elements';
 import { PhotosPanel, UploadsPanel } from './MediaPanels';
 import { PanelBody, type Details } from './Panels';
 import { emptyDeck, useEditor } from './store';
@@ -244,6 +244,17 @@ describe('image insertion', () => {
     });
     const report = fetch.mock.calls.find(([url]) => url === '/api/unsplash/abc123/download');
     expect(report?.[1]?.method).toBe('POST');
+    expect(valid()).toBe(true);
+  });
+});
+
+describe('code block toolbar', () => {
+  it('CLI-TC122: a code block offers no language picker and keeps its stored language', () => {
+    s().addElement(makeCode(1250));
+    render(<ElementBar />);
+    expect(screen.queryByLabelText('Code language')).toBeNull();
+    fireEvent.click(button('Light code theme'));
+    expect(first<'code'>()).toMatchObject({ language: 'sql', theme: 'light' });
     expect(valid()).toBe(true);
   });
 });

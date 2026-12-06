@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 PARTS = ["4.1_introduction.md", "4.2.1_use_cases.md", "4.2.3_class_activity_sequence.md",
-         "4.3_database_design.md", "4.4_interface_design.md", "4.5_test_cases.md"]
+         "4.3_database_design.md", "4.4_interface_design.md", "4.5_test_cases.md", "4.7_references.md"]
 
 
 def build() -> str:

@@ -1,4 +1,4 @@
-import { deckSchema } from '@notalah/shared';
+import { deckSchema, FACULTIES } from '@notalah/shared';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -10,6 +10,7 @@ import { SEARCH_DOC } from '../../features/notes/repository';
 import { storage } from '../../lib/storage';
 import { MODULES, REPORTS, USER_PROGRAMME, toDeck, uatPassword, type UatReport } from './data';
 import { corpus, SHOWCASE, type Account, type CorpusNote, type NoteEngagement } from './corpus';
+import { FACULTY_AUTHORS, FACULTY_NOTES, facultyEngagement } from './faculty';
 import type { ImageName } from './slides';
 
 export interface UatCounts {
@@ -85,13 +86,13 @@ interface Plan {
 
 const ADMIN: Account = { email: 'admin@gmail.com', name: 'NotaLah Admin', role: 'admin', staffId: null };
 
-/** The demo and UAT seed: the admin, the four showcase authors, the showcase notes, the dev corpus and its peers. */
-function devPlan(): Plan {
+/** The admin, the showcase authors and notes, the dev corpus and its peers; `faculty` adds the other faculties. */
+function devPlan(faculty: boolean): Plan {
   const c = corpus('dev');
   return {
-    users: [ADMIN, ...c.authors, ...c.peers],
-    notes: [...SHOWCASE, ...c.notes],
-    engagement: c.engagement,
+    users: [ADMIN, ...c.authors, ...c.peers, ...(faculty ? FACULTY_AUTHORS : [])],
+    notes: [...SHOWCASE, ...c.notes, ...(faculty ? FACULTY_NOTES : [])],
+    engagement: [...c.engagement, ...(faculty ? facultyEngagement(c.peers) : [])],
     reports: REPORTS,
   };
 }
@@ -103,7 +104,10 @@ function heldOutPlan(): Plan {
 }
 
 /** Adds the UAT accounts (password per role: admin123, lecturer123, student123, or UAT_PASSWORD), modules, notes and peer engagement in one transaction; rows that already exist are left as they are. */
-export const seedUat = (pool: Pool, password?: string): Promise<UatResult> => seedPlan(pool, devPlan(), password);
+export const seedUat = (pool: Pool, password?: string): Promise<UatResult> => seedPlan(pool, devPlan(true), password);
+
+/** What the replay measures (ADR 0117): the UAT seed without the other faculties' notes (ADR 0120). */
+export const seedDevPartition = (pool: Pool): Promise<UatResult> => seedPlan(pool, devPlan(false));
 
 /** Seeds only the held-out partition (#197); same rules as seedUat. */
 export const seedHeldOut = (pool: Pool, password?: string): Promise<UatResult> =>
@@ -132,7 +136,14 @@ async function seedPlan(pool: Pool, plan: Plan, password?: string): Promise<UatR
         `INSERT INTO "USER_T" (usr_email, usr_password_hash, usr_display_name, usr_role, usr_lecturer_status, usr_staff_id, usr_programme)
          VALUES ($1, $2, $3, $4::VARCHAR, CASE WHEN $4::VARCHAR = 'lecturer' THEN 'approved' END, $5, $6)
          ON CONFLICT (usr_email) DO NOTHING`,
-        [u.email, hashes.get(u.role), u.name, u.role, u.staffId, USER_PROGRAMME],
+        [
+          u.email,
+          hashes.get(u.role),
+          u.name,
+          u.role,
+          u.staffId,
+          u.programme ?? (u.role === 'lecturer' ? FACULTIES[0] : USER_PROGRAMME),
+        ],
       );
       inserted.users += r.rowCount ?? 0;
     }

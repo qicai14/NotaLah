@@ -31,4 +31,9 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0115](0115-uat-anonymous-round-and-expert-review.md) anonymous UAT round and expert review (supersedes 0111),
 [0116](0116-expert-deployment-free-tier.md) free timeboxed expert deployment (changes D82),
 [0117](0117-ranked-feed-remeasured-held-out.md) ranked feed re-measured on a realistic seed with a held-out partition,
-[0118](0118-uat-analysis-descriptive-comparison.md) UAT ranked-feed comparison reported as measured, no significance test.
+[0118](0118-uat-analysis-descriptive-comparison.md) UAT ranked-feed comparison reported as measured, no significance test,
+[0119](0119-brand-scope-landing-and-logo.md) brand mark and Fable-style landing, scoped to Welcome and the logo,
+[0120](0120-faculty-catalogue-and-varied-seed.md) module catalogue across faculties and a varied seed,
+[0121](0121-editor-hashtag-suggestions-music-browse.md) editor hashtag suggestions, music browsing, no code language picker,
+[0122](0122-app-wide-fable-theme.md) app-wide Fable theme, cream light and forest-green dark (changes 0095, widens 0119),
+[0123](0123-plain-email-and-lecturer-faculty.md) plain Email labels; lecturers choose a faculty (FR34).

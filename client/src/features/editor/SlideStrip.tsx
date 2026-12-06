@@ -74,7 +74,11 @@ export function SlideStrip({ compact, readOnly = false }: { compact: boolean; re
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <ol ref={list} aria-label="Slides" className="flex min-w-0 items-end gap-2 overflow-x-auto px-1 py-2">
+      <ol
+        ref={list}
+        aria-label="Slides"
+        className="flex min-w-0 items-end gap-2 overflow-x-auto px-1 py-2 [scrollbar-width:thin]"
+      >
         {deck.slides.map((s, i) => (
           <li
             key={i}

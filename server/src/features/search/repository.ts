@@ -150,6 +150,22 @@ export function searchHashtags(viewerId: number, text: string, page: KeysetPage)
   );
 }
 
+/** Hashtags starting with `prefix` (lowercase) on published notes the viewer can see, most used first. */
+export async function suggestHashtags(viewerId: number, prefix: string) {
+  const { rows } = await pool.query<{ name: string; noteCount: number }>(
+    `SELECT h.hsh_name AS "name", COUNT(*)::INT AS "noteCount"
+     FROM "HASHTAG_T" h
+     JOIN "POST_HASHTAG_T" ph ON ph.phs_hsh_id = h.hsh_id
+     JOIN "POST_T" p ON p.pst_id = ph.phs_pst_id
+     WHERE h.hsh_name LIKE $2 || '%' AND p.pst_status = 'published' AND ${VISIBLE}
+     GROUP BY h.hsh_id
+     ORDER BY "noteCount" DESC, h.hsh_name
+     LIMIT 8`,
+    [viewerId, literal(prefix)],
+  );
+  return rows;
+}
+
 export interface ModuleResult {
   id: number;
   code: string;

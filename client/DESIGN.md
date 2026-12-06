@@ -21,41 +21,50 @@ palette class such as `slate-500` or `indigo-600`.
 | Write state (pending + error) | `src/lib/useAction.ts` |
 | Breakpoint hook | `src/hooks/useMediaQuery.ts` (`DESKTOP` = `(min-width: 768px)`) |
 
-To swap the palette (for example from Google Stitch), edit only the two variable blocks at the top of `index.css`.
+To swap the palette (for example from Google Stitch), edit only the two variable blocks at the top of `index.css` and
+the Fable palette block (`--color-brand-*`) they point at.
 
 ## 2. Colour tokens
 
-Apple-neutral: one blue accent for actions and focus, grey text, soft surfaces. Validation has no colour of its own; it is the neutral `VerifiedPill`.
+Fable (ADR 0122, after ADR 0119's brand): cream paper in light mode, deep forest green in dark mode. Depth comes from
+layers: cards and popovers sit a step lighter than the page, inputs and chips a step darker, the rail and the editor
+desk darker still. Forest is the light primary; a light sky is the dark primary, so actions stand out from green
+surfaces. Tokens equal to a Fable colour are written as `var(--color-brand-*)` (section 9), so each value lives in one
+place. Validation has no colour of its own; it is the neutral `VerifiedPill`.
 
 | Class suffix | Light | Dark | Use |
 |---|---|---|---|
-| `background` / `foreground` | #ffffff / #1d1d1f | #1c1c1e / #f5f5f7 | Page and body text |
-| `surface` | #f5f5f7 | #2c2c2e | Inputs, chips, rail buttons, card footers, `VerifiedPill` |
-| `surface-strong` | #e8e8ed | #38383a | Active nav row, hover on surface, avatar fallback |
-| `card` / `card-foreground` | #ffffff | #232325 | Feed and note cards |
-| `popover` / `popover-foreground` | #ffffff | #242426 | Dialogs, sheets, menus, popovers |
-| `muted-foreground` | #68686d | #a1a1a6 | Secondary text (5.5:1 on white) |
-| `border`, `input` | #d2d2d7, #86868b | #48484a, #7c7c80 | Hairline dividers only; outlined control borders (3:1) |
-| `primary` / `primary-foreground` | #0066cc / #ffffff | #2997ff / #001a33 | Main action, focus ring, links, active tab icon, Super Like state |
-| `secondary`, `accent` | #f5f5f7, #eeeef1 | #2c2c2e, #323234 | Secondary buttons; hover fills |
-| `destructive` / `destructive-foreground` | #d70015 / #ffffff | #ff5b52 / #1f0301 | Errors, Delete, Report submit |
-| `success` | #1f7a38 | #30d158 | Confirmations |
-| `like` | #e5163f | #ff4d6a | Filled heart only |
-| `annotation` | accent 18 % | accent 30 % | Annotated text on a slide (`::highlight(annotation)`, with a `primary` underline) and the quote chip in the panel; `--annotation-flash` is the stronger tint when a quote is clicked |
-| `overlay` | 55 % #1d1d1f | 65 % black | Scrim behind dialogs and sheets |
-| `rail` | #fbfbfd | #18181a | Desktop left rail |
+| `background` / `foreground` | #f7f4ee Paper / #161015 Ink | #0d2c23 / #f7f4ee Paper | Page and body text |
+| `surface` | #efeae0 | #143a2e | Inputs, chips, rail buttons, card footers, `VerifiedPill` |
+| `surface-strong` | #e6dfd2 | #1c4838 | Active nav row, hover on surface, avatar fallback |
+| `card` / `card-foreground` | #fcfaf6 | #11332a | Feed and note cards, a step above the page |
+| `popover` / `popover-foreground` | #fdfbf8 | #133629 | Dialogs, sheets, menus, popovers |
+| `muted-foreground` | #5e5650 | #b7c6bc | Secondary text (5.4:1 or more on every ground) |
+| `border`, `input` | #d6ccbb, #8a8076 | #2b5646, #7a988b | Warm hairline dividers only; outlined control borders (3:1) |
+| `primary` / `primary-foreground` | #064c37 Forest / Paper | #7cc2ea / #0d2c23 | Main action, focus ring, links, active tab icon, Super Like state |
+| `secondary`, `accent` | #efeae0, #e9e3d8 | #143a2e, #18402f | Secondary buttons; hover fills |
+| `destructive` / `destructive-foreground` | #b3261e / #fdfbf8 | #ff8f80 / #2a0603 | Errors, Delete, Report submit |
+| `success` | #17703a | #6fdc8c | Confirmations |
+| `like` | #d4183d | #ff6b84 | Filled heart only |
+| `annotation` | sky 26 % | light sky 30 % | Annotated text on a slide (`::highlight(annotation)`, with a `primary` underline) and the quote chip in the panel; `--annotation-flash` is the stronger tint when a quote is clicked |
+| `overlay` | 32 % warm brown | 70 % deep green | Scrim behind dialogs and sheets (light stays warm so the cream page does not go grey) |
+| `media-backdrop` | Graphite #3f383d | #08201a | Letterbox around a slide in the phone feed and the slide box; `media` on it passes 4.5:1 |
+| `rail` | #f2eee6 | #0a251d | Desktop left rail and the editor panel rail |
+| `editor-canvas` | #e2dace | #08201a | The editor desk around the slide |
 | `media` / `media-dim` | #ffffff / 50 % white (both themes) | same | Icons, dots and text drawn straight over a slide: the phone action rail, carousel arrows and dots. `media` is the current dot; `media-dim` the others. Always paired with `media-shadow` (below) |
-| `slide` / `slide-foreground` | #ffffff | #1a1c23 | Slide content box (also `--slide-muted`, `--slide-quote`, `--slide-rule`, `--code-block*`) |
+| `slide` / `slide-foreground` | #ffffff | #1a1c23 | Slide content box (also `--slide-muted`, `--slide-quote`, `--slide-rule`, `--code-block*`). Deck-owned: never re-themed |
 
 Write them as Tailwind classes: `bg-surface`, `text-muted-foreground`, `border-border`, `ring-ring/50`,
 `bg-primary/90`. Opacity modifiers are fine; they still follow the token.
 
-Contrast: body text and `muted-foreground` pass AA (4.5:1) on `background`, `surface` and `card` in both themes;
-`primary-foreground` on `primary` passes 4.5:1 (dark text in dark mode: white on #2997ff is about 3.0:1, under 4.5:1). `muted-foreground` also passes on `surface-strong`. `input`, `ring` and icons in `primary` pass 3:1 on those grounds. In dark mode `primary` on `accent` or `surface-strong` is icons only, not text (under 4.5:1). `src/theme-contrast.test.ts` checks every pair; add new pairs there.
+Contrast: body text and `muted-foreground` pass AA (4.5:1) on every ground, `surface-strong` and the editor desk
+included, in both themes. `primary` passes 4.5:1 as text on every ground, `accent` and `surface-strong` included, and
+`primary-foreground` on `primary` passes 4.5:1 (dark green text in dark mode). `input` and `ring` pass 3:1.
+`src/theme-contrast.test.ts` checks every pair, resolving `var(--color-brand-*)`; add new pairs there.
 
 ## 3. Type
 
-One family: **Inter Variable** (self-hosted via `@fontsource-variable`), system sans as fallback. One exception: **Doto Variable** (`font-dot`, OFL) sets the word "Verified" in `VerifiedPill` and nothing else, never under 13 px; it uses 15 px at weight 900 because lighter or smaller dots wash out on a 1x screen.
+One family for the UI: **Inter Variable** (self-hosted via `@fontsource-variable`), system sans as fallback. In-app titles and headings stay Inter; **Fraunces** is only the wordmark and Welcome (section 9, ADR 0122). One exception: **Doto Variable** (`font-dot`, OFL) sets the word "Verified" in `VerifiedPill` and nothing else, never under 13 px; it uses 15 px at weight 900 because lighter or smaller dots wash out on a 1x screen.
 Tracking tightens as size grows; these are built into the classes, so do not add `tracking-*` to them.
 
 | Class | Size / line | Use |
@@ -84,8 +93,10 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
   `h-topbar`/`pt-topbar` 3.5rem, `size-action` 3rem (rail buttons). Ordinary pages: `max-w-3xl px-4 py-6 md:px-8 md:py-10`
   (the shell adds this; do not repeat it).
 - Halo on media: the `media-shadow` utility (a dark `drop-shadow` from `--media-shadow`) keeps `media` readable on a white slide. It is for icons and dots over slides only; never a column, scrim or gradient behind them.
-- Shadows: `shadow-(--shadow-card)` for resting cards, `shadow-(--shadow-float)` for dialogs, sheets and popovers.
-  No other shadows.
+- Shadows: `shadow-(--shadow-card)` for resting cards, `shadow-(--shadow-float)` for dialogs, sheets, popovers and the
+  slide on the editor canvas (paper lifted off the desk). Both are tinted by `--shadow-color`: warm brown in light,
+  green-black in dark. No other shadows (the shadcn menu and popover bases use `--shadow-float` too).
+- Scrollbars: `html` sets `scrollbar-color: var(--input) transparent`, inherited by every scroller, so bars follow the theme. Ordinary shell pages (`main[data-gutter]`) also reserve the bar's gutter, so short and long pages share one left edge; it is dropped while a dialog locks the page.
 
 ## 5. Motion
 
@@ -122,19 +133,19 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
   icons below 1280 px or when toggled; choice stored as `notalah-rail`). Phone: `BottomTabs` for signed-in users and a
   `MobileTopBar` (menu, logo, Log in for guests) on ordinary pages. The feed (`/`) and a note (`/notes/:id`) are
   full-bleed and draw their own header; add a path to `isFullBleed` in `AppShell.tsx` only for screens like them.
-- **Messaging.** `features/messaging/` (FR6, FR7, FR13, D50). `MessagingProvider` (in `main.tsx`, inside `AuthProvider`) opens one websocket-only Socket.io connection per signed-in session and closes it on logout; guests get none. It holds the inbox (`inboxReducer`) and its events; `useUnread()` feeds the nav badge. `/messages/*` is full-bleed: desktop shows the inbox pane (`md:w-[22rem]`) beside a conversation pane, phones show one pane (the chat covers the tab bar with `max-md:fixed max-md:inset-0`). Routes: `/messages`, `/messages/:id`, `/messages/new`, `/messages/new-group`, `/messages?to=<id>[&note=<id>&noteTitle=...]` (opens the existing direct chat or starts one; a non-friend's first message shows "Request sent"). Bubbles: mine `bg-primary`, theirs `bg-surface`, `rounded-xl` with a squared corner; the per-message actions (Reply, Delete via `ConfirmButton`) open from a "Message actions" button. Unread counts are `bg-primary` pills in the list and `bg-foreground` pills (rail) or `bg-primary` (tab bar) on the nav item.
+- **Messaging.** `features/messaging/` (FR6, FR7, FR13, D50). `MessagingProvider` (in `main.tsx`, inside `AuthProvider`) opens one websocket-only Socket.io connection per signed-in session and closes it on logout; guests get none. It holds the inbox (`inboxReducer`) and its events; `useUnread()` feeds the nav badge. `/messages/*` is full-bleed: desktop shows the inbox pane (`md:w-[22rem] md:bg-card`) beside a conversation pane on `background`, phones show one pane (the chat covers the tab bar with `max-md:fixed max-md:inset-0`). Routes: `/messages`, `/messages/:id`, `/messages/new`, `/messages/new-group`, `/messages?to=<id>[&note=<id>&noteTitle=...]` (opens the existing direct chat or starts one; a non-friend's first message shows "Request sent"). Bubbles: mine `bg-primary`, theirs `bg-surface`, `rounded-xl` with a squared corner; the per-message actions (Reply, Delete via `ConfirmButton`) open from a "Message actions" button. Unread counts are `bg-primary` pills in the list and `bg-foreground` pills (rail) or `bg-primary` (tab bar) on the nav item.
 - **Navigation lists.** Add a screen to `RAIL` (and `TABS` if it belongs in the phone bar) in `components/shell/nav.ts`.
   `RAIL` is Feed, Search, Following, Create, Drafts, Saved, Profile; `TABS` is Home, Search, Create, Drafts, Profile
   (Saved moved to the phone More menu, D55). Messages is in `RAIL` after Following and Inbox replaced Drafts in `TABS`; Drafts stays reachable from your profile. When Explore and Notifications land, they follow the same placement, and Discover replaces Search in `TABS` (wireframe 13). Badges: a `size-5 rounded-full bg-foreground text-background text-caption`
   count at the row's right edge.
 - **Feed card.** One per viewport, `snap-start`. Full height on phones; on desktop the card is centred and its slide box takes the note's own aspect, as large as the width and height allow (`viewerVars` in `components/board/geometry.ts`, container units, #185), rail to its right aligned to the bottom. On phones the rail floats over the card instead of taking a column: `NoteCard` mounts `NoteActions` inside the slide area (`absolute right-0.5 bottom-2`, above the footer) and the card and slide padding shrink to `px-2`, so the note gets the width. The rail never covers the dots, which sit centred at the slide's foot. Exactly one `NoteActions` is mounted (`useMediaQuery(DESKTOP)` picks the spot).
   Top row: `VerifiedPill` (or `EditedBadge`) and `AiAssistedBadge` left, "Why this note?" right. Bottom: author, time, title, module chip, hashtags on `bg-surface`.
-- **Note page.** On desktop the slide box takes the note's aspect and fits the viewport (`viewerVars`). A 16:9 note spans the page with details and comments below, and from `lg` an open annotation panel pushes it aside; portrait notes keep the right column from `lg`.
+- **Note page.** On desktop the slide box takes the note's aspect and fits the viewport (`viewerVars`). A 16:9 note spans the page with details and comments below in the same column as the slide card, and from `lg` an open annotation panel pushes it aside; portrait notes keep the right column from `lg`.
 - **Page header.** Ordinary pages start with `<h1 className="text-title font-bold">` and, if needed, actions on the
   right (`Button size="sm"`). Back navigation: ghost icon button with `ArrowLeft` and `aria-label="Back"`.
 - **Lists and grids** (Saved, Drafts, profile notes): tiles on `bg-card border rounded-xl`, title `text-title-sm
   font-semibold`, meta `text-body-sm text-muted-foreground`, module chip `rounded-sm bg-surface-strong px-2 text-caption`.
-- **Profile.** `features/users/Profile.tsx`: avatar, name with `LecturerBadge`, role and programme, `Stat` row (Following, Followers, Likes; the first two open `PeopleDialog` for signed-in users), then Follow (`default`; `secondary` when following; reads Friends when mutual), Message (`outline` link to `/messages?to=id`; guests get the guest sheet) and a More menu holding Block (`BlockDialog`). Notes are a 2 or 3 column grid of tiles with the first slide in a `SlideBoard`. On your own profile a `tablist` (Notes, Saved; arrow keys move between them) sits above the grid; Saved renders `features/feed/SavedNotes` (the same list as `/saved`, paged with `usePaged`). Saved also stays in the More menu. A blocked profile shows only name and Unblock; a blocked-from-the-other-side or missing one shows "This profile is not available". Guests may read it; Follow and Message open the guest sheet.
+- **Profile.** `features/users/Profile.tsx`: avatar, name with `LecturerBadge`, role and programme, `Stat` row (Following, Followers, Likes; the first two open `PeopleDialog` for signed-in users), then Follow (`default`; `secondary` when following; reads Friends when mutual), Message (`outline` link to `/messages?to=id`; guests get the guest sheet) and a More menu holding Block (`BlockDialog`). Notes are a 2 or 3 column grid of equal-height tiles with the first slide in a `SlideBoard`, centred in a 4:3 `bg-surface-strong` frame so portrait and landscape notes share a row. On your own profile a `tablist` (Notes, Saved; arrow keys move between them) sits above the grid; Saved renders `features/feed/SavedNotes` (the same list as `/saved`, paged with `usePaged`). Saved also stays in the More menu. A blocked profile shows only name and Unblock; a blocked-from-the-other-side or missing one shows "This profile is not available". Guests may read it; Follow and Message open the guest sheet.
 - **Annotations** (`features/annotations/`, R10). Selecting text inside one slide text element on the note page shows a floating `Button size="sm"` "Annotate" under the selection (it keeps the selection by preventing pointer-down). Highlights use the CSS Custom Highlight API, never wrapping slide text in elements. The panel is a `Sheet`: `side="right"`, `w-[26rem]`, non-modal on desktop (the slide stays usable); `side="bottom"` modal on phones. Items: `UserAvatar`, name, `LecturerBadge`, `timeAgo`, the quote as a `bg-annotation` chip button that flashes its highlight, body, then `ConfirmButton` Delete and a Report text button. An anchor that no longer resolves shows a `bg-surface-strong` "Text changed" chip and no button. The count sits on `NoteActions` (note page only); the owner switch is in its More menu.
 - **Empty state.** Centred, `text-title font-bold` line, one `text-body text-muted-foreground` sentence saying what
   to do, and at most one primary button.
@@ -178,3 +189,39 @@ everywhere; no all-caps labels. Use `tabular-nums` on counts and scores.
 - Targets at least 40 px (buttons) and 48 px (rail actions, tab bar).
 - A skip link ("Skip to content") jumps to `#main`; each page has one `h1` (sr-only is fine for the feed).
 - Check each new screen at 1440 px and 375 px, light and dark.
+
+## 9. Brand palette, logo and Welcome
+
+ADR 0119, widened by ADR 0122. The Fable palette below is the source of the app tokens in section 2, which point at it.
+Components use the `brand-*` classes directly only where a colour must not follow the theme: `src/components/Logo.tsx`
+(mark and wordmark) and the fixed bands of `src/features/auth/Welcome.tsx`. Every other screen uses sections 2 to 8.
+
+- **Mark:** an open cream book and a sky pencil on a forest tile (`LogoMark` in `Logo.tsx`, 32 px grid, `size-9`). The
+  tile is its own ground, so the same mark works in light, dark and on cream, and it reads at 16 px.
+  `public/favicon.svg` is the same drawing with hex fills; `public/apple-touch-icon.png` is a 180 px render of it.
+  Change all three together.
+- **Wordmark:** the mark, then "NotaLah" in `font-display` (Fraunces Variable, semibold, 1.5 rem, tracking -0.02em),
+  coloured by the parent's text colour. `compact` drops the word.
+- **Type:** Fable sets headlines in Heldane Display, which is paid; we use **Fraunces** (OFL, Fable's own fallback),
+  self-hosted from `@fontsource-variable/fraunces` (opsz axis). Body stays Inter.
+- **Tokens** (`--color-brand-*` in their own `@theme static` block in `index.css`, the same in both themes):
+
+| Class suffix | Value | Use |
+|---|---|---|
+| `brand-paper` | #f7f4ee | Light `background`, dark `foreground`; text on forest, plum and char; the logo's book |
+| `brand-ink` | #161015 | Light `foreground`; text on sky and on the drawn slide |
+| `brand-graphite` | #3f383d | Light `media-backdrop` (light `muted-foreground` is a lighter #5e5650 for hierarchy) |
+| `brand-plum` | #292229 | The Register pill on the sky card, the logo's pencil tip |
+| `brand-forest` | #064c37 | Light `primary` and `ring`; logo tile, full-bleed band |
+| `brand-sky` | #43a1d7 | Pencil, closing card (48 px radius) |
+| `brand-char` | #070607 | Footer |
+| `brand-fog` | #ededed | Footer text, slide-preview fills |
+
+- **Shapes:** pill buttons fully rounded (Fable's 60 px), large cards `rounded-[3rem]` (48 px), cards `rounded-xl`
+  (12 px), chips `rounded-md`.
+- **Contrast:** ink, graphite on paper and fog; paper on forest, plum and char; fog on char; ink on sky all pass 4.5:1; sky on
+  forest is the pencil (3:1). UI-TC10 checks them.
+- **Welcome and the theme:** its ground, text and header pills use the app tokens (`background`, `foreground`,
+  `muted-foreground`; solid pills `bg-foreground text-background`), so it is cream in light and forest in dark. The
+  forest band, the sky card with its plum Register pill, the char footer and the drawn slide stay fixed brand colours.
+  The phone preview and the Login and Register dialogs follow the theme.
