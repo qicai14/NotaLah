@@ -26,10 +26,8 @@ services:
     autoDeployTrigger: 'off'
     # Liveness only, no database query; /api/health/db is the readiness check.
     healthCheckPath: /api/health
-    # The free plan has no preDeployCommand, so the start command runs the migrations first (dbmate is in the image,
-    # reads DATABASE_URL and skips applied migrations), then `exec` replaces the shell with node so that Render's
-    # SIGTERM reaches the graceful shutdown in server.ts.
-    dockerCommand: sh -c "dbmate --no-dump-schema up && exec node dist/server.js"
+    # No dockerCommand on purpose: Render passes it through without shell quoting, which broke `sh -c "..."`. The
+    # image's CMD (Dockerfile) runs dbmate (free plan has no preDeployCommand), then `exec`s node for graceful SIGTERM.
     envVars:
       - key: NODE_ENV
         value: production
