@@ -1,11 +1,10 @@
-import { FACULTIES } from '@notalah/shared';
 import { Router } from 'express';
 import { z } from 'zod';
 import { AUTH_COOKIE, authCookieOptions, hashPassword, type LoginInfo, passport, setAuthCookie } from './passport';
 import { type AuthUser, createUser, findUserByEmail } from '../users/repository';
 import { requireAuth } from './middleware';
 import { authLimiter, loginFailureLimiter } from './rateLimit';
-import { programmeExists } from '../modules/repository';
+import { programmeError } from '../modules/repository';
 import { isUniqueViolation } from '../../lib/pool';
 import { bodyOrEmpty, issueMap } from '../../lib/validation';
 
@@ -46,12 +45,12 @@ authRouter.post('/register', authLimiter, async (req, res) => {
   if (body.role === 'lecturer' && !errors.staffId && !(typeof body.staffId === 'string' && body.staffId.trim())) {
     errors.staffId = 'Staff ID is required for lecturers';
   }
-  if (typeof body.programme === 'string' && !errors.programme) {
-    const value = body.programme.trim();
-    const lecturer = body.role === 'lecturer'; // lecturers store a faculty in the same column (ADR 0123)
-    if (lecturer ? !(FACULTIES as readonly string[]).includes(value) : !(await programmeExists(value))) {
-      errors.programme = `Choose a ${lecturer ? 'faculty' : 'programme'} from the list`;
-    }
+  // Lecturers store a faculty in the same column (ADR 0123); the role comes from the validated enum, not the raw body.
+  const lecturer = registerSchema.shape.role.safeParse(body.role).data === 'lecturer';
+  if (lecturer && errors.programme === 'Programme is required') errors.programme = 'Faculty is required';
+  else if (typeof body.programme === 'string' && !errors.programme) {
+    const problem = await programmeError(body.programme.trim(), lecturer);
+    if (problem) errors.programme = problem;
   }
   if (!parsed.success || Object.keys(errors).length > 0) {
     return res.status(400).json({ error: 'Validation failed', errors });

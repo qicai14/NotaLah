@@ -147,6 +147,12 @@ async function seedPlan(pool: Pool, plan: Plan, password?: string): Promise<UatR
       );
       inserted.users += r.rowCount ?? 0;
     }
+    // A DB seeded before ADR 0123 holds a programme for its lecturers; the insert above never updates them.
+    await client.query(
+      `UPDATE "USER_T" SET usr_programme = $1
+       WHERE usr_email = ANY($2::TEXT[]) AND (usr_programme IS NULL OR usr_programme <> ALL($3::TEXT[]))`,
+      [FACULTIES[0], USERS.filter((u) => u.role === 'lecturer').map((u) => u.email), [...FACULTIES]],
+    );
     for (const m of MODULES) {
       const r = await client.query(
         `INSERT INTO "MODULE_T" (mod_code, mod_name, mod_programme) VALUES ($1, $2, $3) ON CONFLICT (mod_code) DO NOTHING`,

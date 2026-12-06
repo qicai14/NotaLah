@@ -1,3 +1,4 @@
+import { FACULTIES } from '@notalah/shared';
 import { pool } from '../../lib/pool';
 
 interface AdminModule {
@@ -43,6 +44,20 @@ export async function programmeExists(programme: string, userId?: number): Promi
     [programme, userId ?? null],
   );
   return rows[0].ok;
+}
+
+/**
+ * The error for a programme-column value, or null when it is allowed. Lecturers hold a faculty (fixed list in code,
+ * ADR 0123), everyone else a catalogue programme; either may re-save the value the user already holds.
+ */
+export async function programmeError(value: string, lecturer: boolean, userId?: number): Promise<string | null> {
+  if (!lecturer) return (await programmeExists(value, userId)) ? null : 'Choose a programme from the list';
+  if ((FACULTIES as readonly string[]).includes(value)) return null;
+  const { rows } = await pool.query(`SELECT 1 FROM "USER_T" WHERE usr_id = $1 AND usr_programme = $2`, [
+    userId ?? null,
+    value,
+  ]);
+  return rows.length ? null : 'Choose a faculty from the list';
 }
 
 const MODULE_SELECT = `SELECT m.mod_id AS "id", m.mod_code AS "code", m.mod_name AS "name", m.mod_programme AS "programme",

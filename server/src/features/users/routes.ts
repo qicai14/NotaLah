@@ -1,11 +1,10 @@
-import { FACULTIES } from '@notalah/shared';
 import { Router } from 'express';
 import { z } from 'zod';
 import { optionalAuth, requireActive, requireAuth, me, viewerId } from '../auth/middleware';
 import { countDrafts, countLikesReceived, listNotesByAuthor } from '../notes/repository';
 import { bodyOrEmpty, idParam, issueMap } from '../../lib/validation';
 import { parseKeyset } from '../../lib/keyset';
-import { programmeExists } from '../modules/repository';
+import { programmeError } from '../modules/repository';
 import { notify } from '../notifications/service';
 import {
   block,
@@ -48,16 +47,10 @@ usersRouter.put('/me', requireAuth, requireActive, async (req, res) => {
   if (!parsed.success)
     return res.status(400).json({ error: 'Validation failed', errors: issueMap(parsed.error.issues) });
   const { displayName, programme, bio } = parsed.data;
-  const lecturer = me(req).lecturerStatus !== null; // pending, approved or rejected lecturers pick a faculty (ADR 0123)
-  if (
-    programme &&
-    !(lecturer ? (FACULTIES as readonly string[]).includes(programme) : await programmeExists(programme, me(req).id))
-  ) {
-    return res.status(400).json({
-      error: 'Validation failed',
-      errors: { programme: `Choose a ${lecturer ? 'faculty' : 'programme'} from the list` },
-    });
-  }
+  const status = me(req).lecturerStatus;
+  const lecturer = status === 'pending' || status === 'approved'; // they pick a faculty (ADR 0123)
+  const problem = programme ? await programmeError(programme, lecturer, me(req).id) : null;
+  if (problem) return res.status(400).json({ error: 'Validation failed', errors: { programme: problem } });
   // omitted fields keep their value; an empty string clears to NULL (D22)
   const user = await updateProfile(me(req).id, {
     displayName,

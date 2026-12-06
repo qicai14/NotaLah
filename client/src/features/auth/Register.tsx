@@ -78,7 +78,7 @@ export default function Register() {
                   name="role"
                   value={r}
                   checked={form.role === r}
-                  onChange={set('role')}
+                  onChange={() => setForm((f) => ({ ...f, role: r, programme: '' }))} // the lists differ per role
                   className="sr-only"
                 />
                 {r === 'student' ? 'Student' : 'Lecturer'}

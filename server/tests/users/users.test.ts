@@ -79,6 +79,18 @@ describe('Profiles', () => {
     expect(ok.body.user.programme).toBe('Faculty of Law');
   });
 
+  it('USR-TC30: a lecturer holding a programme can re-save it unchanged; a rejected lecturer keeps the programme select', async () => {
+    const held = await insertUser(); // insertUser stores the programme 'Software Engineering'
+    await pool.query(`UPDATE "USER_T" SET usr_lecturer_status = 'approved' WHERE usr_id = $1`, [held]);
+    const same = await putMe(held, { displayName: 'Dr Held', programme: 'Software Engineering' });
+    expect(same.status).toBe(200);
+    expect(same.body.user.programme).toBe('Software Engineering');
+    const rejected = await insertUser();
+    await pool.query(`UPDATE "USER_T" SET usr_lecturer_status = 'rejected' WHERE usr_id = $1`, [rejected]);
+    const faculty = await putMe(rejected, { displayName: 'Dr No', programme: 'Faculty of Law' });
+    expect(faculty.body.errors.programme).toBe('Choose a programme from the list');
+  });
+
   it('USR-TC6: display name over 50 and programme over 100 characters are rejected', async () => {
     const res = await putMe(await insertUser(), { displayName: 'n'.repeat(51), programme: 'p'.repeat(101) });
     expect(res.status).toBe(400);

@@ -67,7 +67,10 @@ describe('programme select', () => {
       </MemoryRouter>,
     );
     expect(screen.getByLabelText('Email')).toBeTruthy();
+    await screen.findByRole('option', { name: 'Software Engineering' });
+    await user.selectOptions(screen.getByLabelText('Programme'), 'Software Engineering');
     await user.click(screen.getByLabelText('Lecturer'));
+    expect((screen.getByLabelText('Faculty') as HTMLSelectElement).value).toBe('');
     expect(screen.queryByLabelText('Programme')).toBeNull();
     await user.selectOptions(screen.getByLabelText('Faculty'), 'Faculty of Law');
     await user.type(screen.getByLabelText('Staff ID'), 'S1');

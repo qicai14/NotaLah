@@ -87,7 +87,7 @@ export default function EditProfile() {
           {count(displayName, 50)}
         </div>
         <ProgrammeSelect
-          faculty={user?.lecturerStatus != null}
+          faculty={user?.lecturerStatus === 'pending' || user?.lecturerStatus === 'approved'}
           value={programme}
           onChange={(e) => setProgramme(e.target.value)}
           error={errors.programme}

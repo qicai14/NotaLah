@@ -128,13 +128,15 @@ describe('POST /api/auth/register', () => {
     const ok = await register({ ...lecturer, programme: FACULTY });
     expect(ok.status).toBe(201);
     expect(ok.body.user.programme).toBe(FACULTY);
+    const blank = await register({ ...lecturer, email: 'blank@gmail.com', programme: '' });
+    expect(blank.body.errors.programme).toBe('Faculty is required');
     const asStudent = await register({ ...student, email: 'stu@gmail.com', programme: FACULTY });
     expect(asStudent.status).toBe(400);
     expect(asStudent.body.errors.programme).toBe('Choose a programme from the list');
   });
 
   it('AUTH-TC7: requires a staff ID when registering as a lecturer', async () => {
-    const res = await register({ ...student, role: 'lecturer' });
+    const res = await register({ ...student, role: 'lecturer', programme: FACULTY });
     expect(res.status).toBe(400);
     expect(res.body.errors).toEqual({ staffId: 'Staff ID is required for lecturers' });
   });
