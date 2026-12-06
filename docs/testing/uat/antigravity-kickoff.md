@@ -46,8 +46,9 @@ Read first: [plan.md](plan.md), [README.md](README.md) (logins and seed), the ca
 5. Run `vp run demo:reset`, then `vp run demo`.
 6. Open http://localhost:5173.
 7. Check http://localhost:4000/api/health/db. It should return `{"status":"ok","db":"up"}`.
-8. Write the tag under test in [results-template.md](results-template.md) ("Commit or tag tested"). Use `v1.1-uat`. If
-   the owner decides to test `main`, use the output of `git rev-parse --short HEAD`.
+8. Write the tag under test in [results-template.md](results-template.md) ("Commit or tag tested"). Record `v1.1-uat` only if
+   `git rev-parse HEAD` equals `git rev-parse v1.1-uat^{commit}`. Otherwise record the output of
+   `git rev-parse --short HEAD`.
 
 ## Facilitator checklist, once
 
@@ -87,15 +88,20 @@ Then:
      respondent's window in as admin).
 6. Stay present. Do not help unless the respondent asks. Note which tasks needed help.
 7. When the card is done, open the form for the respondent and look away while it is filled in.
-8. Add one row to [results/sessions.csv](results/sessions.csv). Columns: `respondent_no`, `card`, `first_list`,
+8. Add one row to [results/sessions.csv](results/sessions.csv). Columns: `respondent_no`, `card`, `first_list` (empty for the admin card),
    `date`, `start_time`, `end_time`, `helped_tasks` (the task IDs, such as UAT-S3), `facilitator_notes`. Use no names or
-   emails. This is the observed "with help" record. The form's self-report is checked against it.
+   emails. This is the observed "with help" record. The form has no respondent number, so you match rows by order and by the form timestamp against `end_time`.
+   The form's self-report is checked against it.
 
 ## Targets and finish
 
 - At least 20 students and 1 lecturer, plus at least 1 student on the admin card (not counted in the 20).
-- After the last session, export the form responses as CSV. Fill `results/respondents.csv` and `results-template.md`
-  following [analysis.md](analysis.md). Leave anything not observed empty.
+- After the last session, the owner exports both Google Forms responses (UAT and expert) as CSV and saves the raw
+  files outside the repo in `C:\Users\reymy\Code Projects\FYP\run-logs\uat-raw\`.
+- Clean them into `results/respondents.csv` and `results/experts.csv` and fill `results-template.md` following
+  [analysis.md](analysis.md). Leave anything not observed empty. Do not commit: the owner reviews and commits.
+- Where the form's "with help" answers and `sessions.csv` disagree, report the facilitator's observation alongside
+  the self-report (both counts). Do not overwrite either.
 - Tell the owner what you filled in and what is empty. The owner then hands back to Claude for Ch 5.4 and Ch 6.
 
 ## Troubleshooting

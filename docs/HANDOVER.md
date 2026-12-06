@@ -1,4 +1,4 @@
-# Handover: 6 Dec 2026 (orchestrator -> next orchestrator)
+# Handover: 7 Dec 2026 (orchestrator -> next orchestrator)
 
 Read [STATE.md](STATE.md), [PLAN.md](PLAN.md) (gates to 16 Dec), [SPEC.md](SPEC.md). Phase 1 is done. Phase 2 (UAT, #86)
 and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Submissions`.
@@ -37,13 +37,12 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
 
 ## Owner decisions pending
 - Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, UC29 PNGs (in progress).
-- Review of report branch `drafts-1206-facts` (Table 5-1 recount, 720 IDs).
 
 ## Update, 7 Dec 2026
-- #229 and #230 merged. The e2e runner loads `.env`, so one `UAT_PASSWORD` covers the demo, UAT and local e2e. Local
+- #230 (closes #229) merged. The e2e runner loads `.env`, so one `UAT_PASSWORD` covers the demo, UAT and local e2e. Local
   e2e is 9/9 on cff12b8.
 - Table 5-1 is filled and merged on `report-lane-1203` in FYP_Submissions: 724 IDs, 709 pass, 1 fail (SRCH-TC23),
-  14 not run. This replaces the 720 IDs above.
+  14 not run.
 - The Render admin keeps a separate, stronger password (`admin:create` requires 12 or more characters, with upper
   case, lower case and a digit).
 - New [testing/uat/antigravity-kickoff.md](testing/uat/antigravity-kickoff.md): the brief for the Antigravity agent
@@ -53,10 +52,9 @@ The same items are in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
 ## Next, in order
 1. #86 UAT.
-2. Table 5-1 pass columns from a fresh full-suite run on main.
-3. Ch 5 5.4 and Ch 6 from the UAT results.
-4. The `.docx` pass for Ch 5-6.
-5. Code freeze per `docs/submission/code-freeze-checklist.md`; tag; package per `packaging.md`.
+2. Ch 5 5.4 and Ch 6 from the UAT results.
+3. The `.docx` pass for Ch 5-6.
+4. Code freeze per `docs/submission/code-freeze-checklist.md`; tag; package per `packaging.md`.
 
 ## Known limits
 - Worktree commits need `--no-verify` after a manual `vp run check` (the hook path is broken there).
