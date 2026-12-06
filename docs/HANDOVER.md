@@ -11,10 +11,10 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
   race (closes #200). Tag `v1.1-uat` is on 7b7e4ab.
 - Merged since: #225 owner answers, #226 Render start command moved into the Docker CMD, #227 demo content seeded on
   the expert deployment with a throwaway password (ADR 0124).
-- Render (https://notalah-expert.onrender.com) is live and seeded; the database is private-only. The first load after
+- Render (ADR 0116) is live and seeded; the database is private-only. The first load after
   idle took 47 s.
 - Expert card walked end to end on 6 Dec, locally and on Render (as guest and with a throwaway lecturer account). Every
-  row passes. The card and form wording is fixed in the PR `docs/expert-card-wording`.
+  row passes. The card and form wording is fixed in #228.
 - Tests: client suite green (245 pass; UI-TC1 59 contrast pairs, CLI-TC125 timeAgo); server 516 pass, 2 skipped;
   e2e 9/9 in light and dark. CI green.
 - ADRs: next free is 0125.

@@ -9,7 +9,7 @@ personal or confidential information. The first page load can take up to a minut
 | (browse) | After login you land on the **Feed** (tabs **Feed** and **Following**). On a card, open **Why this note?** to see the score |
 | UAT-L2 | Open a note by a student, for example Priya Nair, and check its content. Choose **Verify, Super Like**, add an optional **Review remark** in the "Super Like this note?" dialog and confirm. The note then shows "Verified by" and your name. The remark is stored but not shown on the note page |
 | UAT-L3 | On the same note, write a comment. It appears at the top as **Pinned lecturer comment** |
-| UAT-L5 | On a note, open **More actions** (the three dots), then **Report**. Pick a reason (Inaccurate content, Inappropriate content, Spam, Other, Plagiarism or Copyright infringement), add optional **Details** and send. Then say in your comments whether the reasons are enough. A report cannot be withdrawn |
+| UAT-L5 | On a note, open **More actions** (the three dots), then **Report**. Pick a reason (Inaccurate content, Inappropriate content, Spam, Plagiarism, Copyright infringement or Other), add optional **Details** and send. Then say in your comments whether the reasons are enough. A report cannot be withdrawn |
 | (optional) | In the create-note editor, open the Text panel and try **Draft slides from text** under **Draft with AI** |
 
 Then fill in the [expert form](../forms/expert-form.md) (the researcher sends the link).
