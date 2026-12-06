@@ -9,7 +9,8 @@ and an optional review by up to 3 disclosed experts. No results are recorded unt
 | [consent.md](consent.md) | Consent wording for respondents and experts |
 | [cards/student.md](cards/student.md), [lecturer](cards/lecturer.md), [admin](cards/admin.md), [expert](cards/expert.md) | One task card per role |
 | [forms/respondent-form.md](forms/respondent-form.md), [expert](forms/expert-form.md) | Google Form questions |
-| [results-template.md](results-template.md), `results/*.csv` | Result tables and CSV columns |
+| [results-template.md](results-template.md), `results/*.csv` | Result tables and CSV columns; `results/sessions.csv` is the facilitator's session log |
+| [antigravity-kickoff.md](antigravity-kickoff.md) | Brief for the Antigravity agent that assists the facilitator in the #86 round |
 | [analysis.md](analysis.md) | Scoring and Chapter 5 analysis |
 | [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 timing (#122), not run under ADR 0115 |
 
@@ -57,7 +58,7 @@ Never use `load:seed` for UAT: it wipes the database and refuses anything not na
 | Student 2 (Priya Nair) | priya@gmail.com | `UAT_PASSWORD` | |
 | Student 3 (Wei Jie Lim) | weijie@gmail.com | `UAT_PASSWORD` | |
 
-To log in, start the app (`vp run dev`), open the login page and sign in with one of the emails above and its password. Seeded modules are `UAT101-3-2` (Database Systems), `UAT102-3-2` (Operating Systems and Networks) and
+To log in, reset and start the demo (`vp run demo:reset`, then `vp run demo`), open the login page and sign in with one of the emails above and its password. Seeded modules are `UAT101-3-2` (Database Systems), `UAT102-3-2` (Operating Systems and Networks) and
 `UAT103-3-2` (Agile Software Development); the 14 published showcase notes carry the hashtag `uat`; all 79 published public notes show on the feed. Eight of them come from other faculties
 (`server/src/scripts/uat/faculty.ts`, modules from the migrated catalogue, ADR 0120); their authors are
 nurul@gmail.com, arjun@gmail.com, chloe@gmail.com and farid@gmail.com (password: `UAT_PASSWORD` from `.env`, or the per-role default `${role}123` without it, outside production). The replay of ADR 0117

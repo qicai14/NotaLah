@@ -39,6 +39,16 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
 - Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, UC29 PNGs (in progress).
 - Review of report branch `drafts-1206-facts` (Table 5-1 recount, 720 IDs).
 
+## Update, 7 Dec 2026
+- #229 and #230 merged. The e2e runner loads `.env`, so one `UAT_PASSWORD` covers the demo, UAT and local e2e. Local
+  e2e is 9/9 on cff12b8.
+- Table 5-1 is filled and merged on `report-lane-1203` in FYP_Submissions: 724 IDs, 709 pass, 1 fail (SRCH-TC23),
+  14 not run. This replaces the 720 IDs above.
+- The Render admin keeps a separate, stronger password (`admin:create` requires 12 or more characters, with upper
+  case, lower case and a digit).
+- New [testing/uat/antigravity-kickoff.md](testing/uat/antigravity-kickoff.md): the brief for the Antigravity agent
+  that assists the facilitator in the #86 round.
+
 The same items are in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
 ## Next, in order

@@ -2,7 +2,8 @@
 
 Template: every result cell stays empty until observed. Raw rows go in
 [results/respondents.csv](results/respondents.csv) and [results/experts.csv](results/experts.csv); the method is in the
-[analysis steps](analysis.md). Commit or tag tested: ______. Sessions from ______ to ______.
+[analysis steps](analysis.md). The facilitator's observed "with help" record is
+[results/sessions.csv](results/sessions.csv); the form's self-report is checked against it. Commit or tag tested: ______. Sessions from ______ to ______.
 
 ## Respondents
 

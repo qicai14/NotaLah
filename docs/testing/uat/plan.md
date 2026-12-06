@@ -86,5 +86,5 @@ Issue #86 also asks for the relevance seed labels used by #77; this pack does no
 
 ## Limitations to state
 
-Convenience sample; the owner is present during UAT; self-reported completion; one lecturer; seeded content of 14
-published notes; an unblinded feed comparison; one laptop, desktop browser; experts, if any, used a deployed copy.
+Convenience sample; the owner is present during UAT; self-reported completion; one lecturer; seeded content of 79
+published notes (the replay figures use about 71, which leaves out the 8 other-faculty notes); an unblinded feed comparison; one laptop, desktop browser; experts, if any, used a deployed copy.

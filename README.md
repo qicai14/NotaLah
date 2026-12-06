@@ -23,7 +23,7 @@ After `.env` and `vp install` above, with Docker Desktop running (PowerShell or 
 vp run demo:reset           # starts Postgres, then wipes and seeds the demo database notalah_demo
 vp run demo                 # the app on notalah_demo: http://localhost:5173 (stop any other vp run dev first)
 ```
-The seed gives 14 posts in the feed and these logins:
+The seed gives 79 published notes in the feed (14 showcase notes are tagged `uat`) and these logins:
 
 | Role | Email | Password |
 |---|---|---|
