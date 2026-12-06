@@ -31,7 +31,8 @@ The seed gives 14 posts in the feed and these logins:
 | Lecturer | aisha@gmail.com | `UAT_PASSWORD` |
 | Student | daniel@gmail.com, priya@gmail.com, weijie@gmail.com | `UAT_PASSWORD` |
 
-`UAT_PASSWORD` (from `.env`) is the password of every role. `vp run demo:reset` erases everything in `notalah_demo` and
+The demo uses `UAT_PASSWORD` from `.env` for every role. Without it the seed falls back to the per-role default
+(`${role}123`) outside production. `vp run demo:reset` erases everything in `notalah_demo` and
 never touches the dev database `notalah`; it refuses a `DATABASE_URL` that is not on this machine. Plain
 `vp run dev` still uses `notalah`. Details: [docs/testing/uat/README.md](docs/testing/uat/README.md).
 
