@@ -20,10 +20,10 @@ Description: the expert block of [consent.md](../consent.md).
 
 ## C. System Usability Scale
 
-Section help text (tasks to try first, from the [lecturer card](../cards/lecturer.md); no extra questions): "Lecturer card,
-about 10 minutes, made-up details. L1 Register a lecturer account and log in once it is approved. L2 Super Like a student
-note with a short remark. L3 Comment on a note and see your comment pinned. L4 Search a module and turn on Lecturer
-content only. L5 Report a note (an exercise: the note is not copied)."
+Section help text (tasks to try first, from the [expert card](../cards/expert.md); no extra questions): "Expert card,
+about 15 to 20 minutes, made-up details. L4 Search a module with Lecturer content only. Browse the Feed and open Why this
+note? on a card. L2 Super Like a student note with a short remark. L3 Comment on a note and see your comment pinned. L5 Report a
+note (an exercise: the note is not copied)."
 
 _Multiple choice grid, columns 1 to 5 (strongly disagree to strongly agree)._ Description: "Answer every row; choose 3
 if unsure."
