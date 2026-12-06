@@ -9,10 +9,10 @@
   catalogue programme. The value is stored in the existing `programme` column, so there is no migration. The server
   checks a faculty for lecturers and a catalogue programme for everyone else, and either may re-save the value the
   account already holds (as ADR 0120's catalogue change already allowed for programmes). The UAT seed gives its
-  lecturers a faculty, and re-running it updates lecturers seeded before this change. Recorded as FR34 (FR33 was the last).
+  lecturers a faculty. Recorded as FR34 (FR33 was the last).
   - The catalogue holds programmes only, so the nine faculties are a new list fixed in code, one per area of the
     catalogue. Admins can add programmes to the catalogue but not faculties; a new faculty is a code change.
 - **Alternatives:** a faculty column (rejected by the issue: no split); deriving faculties from programme names
   (rejected: names are free text).
 - **Reversibility:** High: no schema change; lecturers' stored faculty stays readable as text.
-- **Tests:** AUTH-TC25, USR-TC30, CLI-TC126 (new).
+- **Tests:** AUTH-TC25, USR-TC30, CLI-TC126, CLI-TC127 (new).

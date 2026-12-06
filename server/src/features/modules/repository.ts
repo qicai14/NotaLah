@@ -53,6 +53,7 @@ export async function programmeExists(programme: string, userId?: number): Promi
 export async function programmeError(value: string, lecturer: boolean, userId?: number): Promise<string | null> {
   if (!lecturer) return (await programmeExists(value, userId)) ? null : 'Choose a programme from the list';
   if ((FACULTIES as readonly string[]).includes(value)) return null;
+  if (userId === undefined) return 'Choose a faculty from the list';
   const { rows } = await pool.query(`SELECT 1 FROM "USER_T" WHERE usr_id = $1 AND usr_programme = $2`, [
     userId ?? null,
     value,
