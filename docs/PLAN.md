@@ -2,7 +2,7 @@
 
 Submission: **Wed 16 Dec 2026, before 11:59 pm**: the Word document, a zip of the source code, and at least 6 meeting log sheets. Presentation: in person, from the week of 4 Jan 2027. Live state and the session ledger: [STATE.md](STATE.md).
 
-**Where we are (6 Dec 2026):** Phase 1 done; Phase 2 (UAT, #86) and the expert review pending; Phase 3 (report) in progress; `v1.0-uat` marks Phase 1 (da7c06c); a `v1.1-uat` tag for the themed build awaits the owner. Handover: [HANDOVER.md](HANDOVER.md).
+**Where we are (6 Dec 2026):** Phase 1 done; Phase 2 (UAT, #86) and the expert review pending; Phase 3 (report) in progress; `v1.0-uat` marks Phase 1 (da7c06c); `v1.1-uat` marks the themed build (7b7e4ab); #200 is fixed (#224). Handover: [HANDOVER.md](HANDOVER.md).
 
 Requirements and scope changes: [SPEC.md](SPEC.md). Work items are GitHub issues; this file holds phases, gates and
 dates. History: `sprints/`, `DECISIONS.md`, `adr/`.

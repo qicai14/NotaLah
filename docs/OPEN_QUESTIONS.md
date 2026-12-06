@@ -8,7 +8,7 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
 2. Has Form 421 been emailed to the supervisor? **Answered:** yes.
 3. Has supervisor meeting #1 (9 Oct) been logged on PG Bank? **Answered (1 Nov):** yes.
 4. Meeting #2 booked? **Answered (1 Nov):** booked for 5 or 6 Nov.
-   **OPEN:** meeting #2 outcome not yet recorded (supervisor answers to the list below, Plan A or B, UAT window).
+   **Answered (owner, 6 Dec):** outcome recorded in the list below.
 5. Lecturer sign-up: an APU staff email domain? **Answered:** unknown; admin approval alone (D6) stands.
 6. Stray folder C:/Users/reymy/Code%20Projects. **Closed:** deleted by the user.
 7. Report length (questions 7, 9 and 11 merged): Chapters 1-4 hold about 39k words of prose against an 18-20k
@@ -38,32 +38,38 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
     - **Closed:** the writer applies all four entries (PLAN R15). Not independently verified by the researcher.
 11. (Merged into 7.)
 
-## To ask the supervisor at meeting #2 (5 or 6 Nov; outcome not yet recorded)
+## Asked at meeting #2 (5 or 6 Nov; outcome recorded 6 Dec)
 1. Report length: Chapters 1-4 hold about 39k words of prose against the 18-20k standard. Approve the cut plan (question 7)?
+   **Answered (owner, 6 Dec):** "no limits".
 2. Wireframes (4.4): the UI is being redesigned (TikTok-style layout). Must Chapter 4.4 wireframes match the final
    product, or may the 25 wireframes stay as the pre-coding design with differences explained in Chapter 5?
+   **Answered (owner, 6 Dec):** "doesnt have to match".
 3. Is a clickable prototype expected, or are the 25 wireframes sufficient?
+   **Answered (owner, 6 Dec):** "Clickable is not expected".
 4. FR changes: confirm the requirement additions (follows/friends, notifications). **FR19 lecturer approval closed (user, 1 Nov):** not in the IR .docx; it is the first addition, and the IR floor is FR1-FR18 (ADR 0092).
+   **Answered (owner, 6 Dec):** "add as additions for FR19 onwards". The additions now run to FR34.
 5. Restored FR15/FR17/FR18 and the additions beyond the IR (collaboration, guest browsing, blocking, Canva-style editor,
    video, cost guard): **user decision 29 Oct (ADR 0092):** FR20 onward (NFR numbers where non-functional), each with
    its justification (meeting #1, L36). Confirm with the supervisor.
+   **No question (owner, 6 Dec).**
 6. Confirm the AI addition (R28 and R41 in scope; R35 and R36 to future work) as overdelivery beyond the IR 1.5 Scope.
    User decision 29 Oct; ADR 0085; nothing waits on it.
+   **Answered (owner, 6 Dec):** "yes confirm the AI Addition as overdelivery/additional work".
 
 ## Open for the user (6 Dec)
-- Phone note page: the tall black box. E2E-TC9 pins the current look. **OPEN:** keep it or fix it?
-- Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **OPEN.**
+- Phone note page: the tall black box. E2E-TC9 pins the current look. **Answered (owner, 6 Dec):** "Keep it."
+- Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **Answered (owner, 6 Dec):** "Tag v1.1-uat on main". Done, on 7b7e4ab.
 - Showcase count: settled at 15 (ADR 0117, OPS-TC21, `server/src/scripts/uat/notes.ts`); the PR #214 body said 11. **CLOSED.**
-- Table 5-1: recount against the current tests. **OPEN.**
-- Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, and the UC29 PNGs. **OPEN.**
+- Table 5-1: recount against the current tests. **Answered (owner, 6 Dec):** "yes recount the tests". Done on report branch `drafts-1206-facts`: 720 IDs.
+- Screenshot retakes: Ch 5 Figs 5-3 to 5-29, wireframes 01, 22 and 26, and the UC29 PNGs. **Answered (owner, 6 Dec):** "yes retake". In progress.
 
 ## Open for the user (6 Nov)
-- Meeting #2 outcome: not yet recorded. Which of items 1-6 above did the supervisor answer, and Plan A or B?
+- Meeting #2 outcome: **Answered (owner, 6 Dec):** items 1-6 above carry the answers.
 - impeccable skill (restored in `FYP/.claude/skills`, helper agents in `FYP/.claude/agents`): keep it, or move it back
-  to the archive?
+  to the archive? **Answered (owner, 6 Dec):** "keep it".
 
 ## Open for the user (20 Oct)
-- FR8 survey figure: the report says 19 selections (59.4%), the IR says 20 (62%); confirm which is correct.
+- FR8 survey figure: the report says 19 selections (59.4%), the IR says 20 (62%); confirm which is correct. **Answered (owner, 6 Dec):** "20 (62%), follow the IR".
 
 ## Answered 25 Oct (D83) — was: open for the user (22 Oct autopilot run)
 - R28 spec (`docs/specs/R28_ai_assistant.md`): approve, and answer its five questions (daily limit 20, .pptx now or
