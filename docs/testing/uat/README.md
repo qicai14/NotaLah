@@ -3,6 +3,12 @@
 User acceptance testing for Chapter 5.4 (#86, ADR 0115): an anonymous round with at least 20 students and 1 lecturer,
 and an optional review by up to 3 disclosed experts. No results are recorded until it runs.
 
+## Start here
+
+To run the UAT round (as facilitator or as an assistant agent), read [facilitator-guide.md](facilitator-guide.md) first,
+then [plan.md](plan.md). An agent must follow the guide's hard rules: never read `.env`, use `vp` only, run `vp run demo`
+not `vp run dev`, make no commits, and never act as a respondent.
+
 | File | Contents |
 |---|---|
 | [plan.md](plan.md) | Method, measures, chronological baseline, facilitator checklist, limitations |
@@ -10,7 +16,7 @@ and an optional review by up to 3 disclosed experts. No results are recorded unt
 | [cards/student.md](cards/student.md), [lecturer](cards/lecturer.md), [admin](cards/admin.md), [expert](cards/expert.md) | One task card per role |
 | [forms/respondent-form.md](forms/respondent-form.md), [expert](forms/expert-form.md) | Google Form questions |
 | [results-template.md](results-template.md), `results/*.csv` | Result tables and CSV columns; `results/sessions.csv` is the facilitator's session log |
-| [antigravity-kickoff.md](antigravity-kickoff.md) | Brief for the Antigravity agent that assists the facilitator in the #86 round |
+| [facilitator-guide.md](facilitator-guide.md) | Step-by-step guide and hard rules for the facilitator or an assistant agent in the #86 round |
 | [analysis.md](analysis.md) | Scoring and Chapter 5 analysis |
 | [b3-time-saved-protocol.md](b3-time-saved-protocol.md) | B3 timing (#122), not run under ADR 0115 |
 

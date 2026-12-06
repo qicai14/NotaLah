@@ -1,15 +1,15 @@
-# Antigravity kickoff for the #86 UAT round
+# Facilitator guide for the #86 UAT round
 
-You are an AI coding agent opened at the root of the NotaLah repo. You know nothing about this project yet. This file
-tells you what to do. Read it fully before you act.
+This guide is for the facilitator and for an assistant agent (an AI coding agent opened at the root of the NotaLah
+repo). An agent knows nothing about this project yet: read this file fully before you act.
 
-## Purpose and your role
+## Purpose and the assistant agent's role
 
 NotaLah is a note-sharing web app (an APU final-year project). Issue #86 is a user acceptance test (UAT): about 20
 students, 1 lecturer and at least 1 student on the administrator card each do a short task card on the owner's Windows
-laptop, then fill in a Google Form. The owner is the facilitator. You are the facilitator's assistant.
+laptop, then fill in a Google Form. The owner is the facilitator. An assistant agent helps the facilitator.
 
-You do these things:
+The assistant agent (or the facilitator) does these things:
 - Prepare and reset the local demo between respondents.
 - Do the facilitator-side browser steps the cards require: approve the lecturer respondent's application as admin in a
   second browser profile, and the pre-steps of the [admin card](cards/admin.md).
@@ -17,7 +17,7 @@ You do these things:
 - After the round, compile the Google Forms CSV export into [results/respondents.csv](results/respondents.csv) and
   [results-template.md](results-template.md), following [analysis.md](analysis.md).
 
-You never do these things:
+The assistant agent never does these things:
 - Act as a respondent, fill in or change a respondent's answers, or help a respondent during a task.
 - Record anything that identifies a respondent: no name, email or student number ([consent.md](consent.md)).
 
@@ -41,7 +41,7 @@ Read first: [plan.md](plan.md), [README.md](README.md) (logins and seed), the ca
 1. Start Docker Desktop and wait until it is running. Its engine can hang: if commands fail, restart Docker Desktop.
 2. Make sure ports 5173 and 4000 are free. Stop anything else that uses them.
 3. Run `vp install`.
-4. Check that `.env` exists and `UAT_PASSWORD` is set. The owner sets it. Check with
+4. Check that `.env` exists (the owner creates it from `.env.example`; see [root README](../../../README.md), "Setup") and that `UAT_PASSWORD` is set. The owner sets it. Check with
    `(Select-String -Path .env -Pattern '^UAT_PASSWORD=.+').Count`.
 5. Run `vp run demo:reset`, then `vp run demo`.
 6. Open http://localhost:5173.

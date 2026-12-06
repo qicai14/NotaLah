@@ -45,8 +45,8 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
   14 not run.
 - The Render admin keeps a separate, stronger password (`admin:create` requires 12 or more characters, with upper
   case, lower case and a digit).
-- New [testing/uat/antigravity-kickoff.md](testing/uat/antigravity-kickoff.md): the brief for the Antigravity agent
-  that assists the facilitator in the #86 round.
+- New [testing/uat/facilitator-guide.md](testing/uat/facilitator-guide.md): the guide and hard rules for the
+  facilitator or an assistant agent in the #86 round.
 
 The same items are in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
