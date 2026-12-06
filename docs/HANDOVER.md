@@ -9,8 +9,8 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
   [facilitator guide](testing/uat/facilitator-guide.md); `results/sessions.csv` facilitator log).
 - Tests: CI green on 83f7780. Local run 6 Dec on 48b1ea4: shared 17, server 518 pass and 2 skipped (MSG-TC25 timing
   flake under parallel load; passes alone 5/5 and in CI), client 249, root scripts 38. Local e2e 9/9 on cff12b8.
-- Expert card walked end to end on 6 Dec, locally and on Render (guest and the throwaway lecturer
-  uat.lecturer@gmail.com, still on Render). The owner dismissed the walk-test report and reset the demo DB.
+- Expert card walked end to end on 6 Dec, locally and on Render (guest and
+  the throwaway test lecturer account, still on Render). The owner dismissed the walk-test report and reset the demo DB.
 - Table 5-1 is merged on `report-lane-1203` in FYP_Submissions (ca5237f): 724 IDs, 709 pass, 1 fail (SRCH-TC23, misses
   300 ms), 14 not run. E2E rows are from CI.
 - ADR [0125](adr/0125-one-standard-demo-uat-password.md): one standard demo and UAT password (see
@@ -20,10 +20,10 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
 None open.
 
 ## User steps
-1. Run the UAT round from [testing/uat/README.md](testing/uat/README.md).
+1. Open [testing/uat/README.md](testing/uat/README.md), "Start here", then follow facilitator-guide.md (first command: `vp run demo:reset`).
 2. Export both Google Forms to `../run-logs/uat-raw/`.
-3. Send the expert invite (`../run-logs/EXPERT_INVITE_salasiah.md`, state: ready, not yet sent) and the Teams reminder.
-4. Delete the merged local branches: `git branch -D docs/86-antigravity-kickoff fix/229-e2e-load-env worktree-agent-abcb4105186309a74 worktree-agent-ac982d293f5731897`
+3. Send the expert invite (in `../run-logs/`, state: ready, not yet sent) and the Teams reminder.
+4. After this PR merges, delete the merged local branches: `git branch -D docs/86-antigravity-kickoff fix/229-e2e-load-env worktree-agent-abcb4105186309a74 worktree-agent-ac982d293f5731897 worktree-agent-aef83231e5798b6dd docs/handover-1207`
 5. Answer the two new items in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) (slide count, Super Like remark).
 
 ## Next, in order
