@@ -56,6 +56,13 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
    User decision 29 Oct; ADR 0085; nothing waits on it.
    **Answered (owner, 6 Dec):** "yes confirm the AI Addition as overdelivery/additional work".
 
+## Open for the user (7 Dec)
+- **OPEN:** AI "Draft slides from text" has no slide-count option. The prompt asks for 1-15 slides, and text in the
+  pasted input is ignored by design. Recommendation: add no feature before the freeze and mention it as future work in
+  Ch 6.
+- **OPEN:** the Super Like remark is stored (`VERIFICATION_T.ver_remark`) but shown nowhere. Show it, or leave it?
+  Recommendation: leave it and mention it in Ch 6.
+
 ## Open for the user (6 Dec)
 - Phone note page: the tall black box. E2E-TC9 pins the current look. **Answered (owner, 6 Dec):** "Keep it."
 - Tag `v1.1-uat` on `main` for the themed UAT build (`v1.0-uat` stays at da7c06c)? **Answered (owner, 6 Dec):** "Tag v1.1-uat on main". Done, on 7b7e4ab.
