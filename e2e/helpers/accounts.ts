@@ -1,6 +1,6 @@
 import { defaultUatPassword, type UatRole } from '../../server/src/scripts/uat/data';
 
-// Seeded by server/src/scripts/uat/data.ts (#82). Password is UAT_PASSWORD, else `${role}123`.
+// Seeded by server/src/scripts/uat/data.ts (#82). Password is UAT_PASSWORD (shell, or the repo-root env file loaded by playwright.config.ts), else `${role}123`.
 export const ACCOUNTS = {
   admin: 'admin@gmail.com',
   lecturer: 'aisha@gmail.com',
