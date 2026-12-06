@@ -68,6 +68,29 @@ describe('Profiles', () => {
     expect((await request(app).put('/api/users/me').set(CSRF).send({ displayName: 'x' })).status).toBe(401);
   });
 
+  it('USR-TC30: a lecturer saves a faculty and is refused a programme', async () => {
+    const uid = await insertUser();
+    await pool.query(`UPDATE "USER_T" SET usr_lecturer_status = 'pending' WHERE usr_id = $1`, [uid]);
+    const bad = await putMe(uid, { displayName: 'Dr Ann', programme: 'BSc (Hons) Computer Science' });
+    expect(bad.status).toBe(400);
+    expect(bad.body.errors.programme).toBe('Choose a faculty from the list');
+    const ok = await putMe(uid, { displayName: 'Dr Ann', programme: 'Faculty of Law' });
+    expect(ok.status).toBe(200);
+    expect(ok.body.user.programme).toBe('Faculty of Law');
+  });
+
+  it('USR-TC30: a lecturer holding a programme can re-save it unchanged; a rejected lecturer keeps the programme select', async () => {
+    const held = await insertUser(); // insertUser stores the programme 'Software Engineering'
+    await pool.query(`UPDATE "USER_T" SET usr_lecturer_status = 'approved' WHERE usr_id = $1`, [held]);
+    const same = await putMe(held, { displayName: 'Dr Held', programme: 'Software Engineering' });
+    expect(same.status).toBe(200);
+    expect(same.body.user.programme).toBe('Software Engineering');
+    const rejected = await insertUser();
+    await pool.query(`UPDATE "USER_T" SET usr_lecturer_status = 'rejected' WHERE usr_id = $1`, [rejected]);
+    const faculty = await putMe(rejected, { displayName: 'Dr No', programme: 'Faculty of Law' });
+    expect(faculty.body.errors.programme).toBe('Choose a programme from the list');
+  });
+
   it('USR-TC6: display name over 50 and programme over 100 characters are rejected', async () => {
     const res = await putMe(await insertUser(), { displayName: 'n'.repeat(51), programme: 'p'.repeat(101) });
     expect(res.status).toBe(400);

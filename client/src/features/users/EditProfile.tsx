@@ -86,7 +86,12 @@ export default function EditProfile() {
           />
           {count(displayName, 50)}
         </div>
-        <ProgrammeSelect value={programme} onChange={(e) => setProgramme(e.target.value)} error={errors.programme} />
+        <ProgrammeSelect
+          faculty={user?.lecturerStatus === 'pending' || user?.lecturerStatus === 'approved'}
+          value={programme}
+          onChange={(e) => setProgramme(e.target.value)}
+          error={errors.programme}
+        />
         <div className="flex flex-col gap-1.5">
           <label htmlFor="field-bio" className="text-body-sm font-semibold">
             Bio

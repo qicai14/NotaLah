@@ -61,7 +61,7 @@ export default function GuestPromptSheet({ ask, open, onClose }: { ask: Ask; ope
       </Button>
     </div>
   );
-  const description = 'Guests can read public notes and comments. An APU account lets you like, save and comment.';
+  const description = 'Guests can read public notes and comments. An account lets you like, save and comment.';
   const onOpenChange = (o: boolean) => !o && onClose();
 
   return desktop ? (

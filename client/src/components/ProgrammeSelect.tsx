@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react';
+import { FACULTIES } from '@notalah/shared';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFetch } from '../lib/useFetch';
@@ -8,17 +9,20 @@ interface Props {
   value: string;
   onChange: (e: ChangeEvent<HTMLSelectElement>) => void;
   error?: string;
+  /** Lecturers pick a faculty (fixed list) instead of a catalogue programme (ADR 0123). */
+  faculty?: boolean;
 }
 
 /** Programme picker fed by the public catalogue; a stored value missing from it stays selectable so it is not silently changed. */
-export function ProgrammeSelect({ value, onChange, error }: Props) {
-  const { data, error: loadError, reload } = useFetch<{ items: string[] }>('/programmes');
-  const items = data?.items ?? [];
+export function ProgrammeSelect({ value, onChange, error, faculty }: Props) {
+  const { data, error: loadError, reload } = useFetch<{ items: string[] }>(faculty ? null : '/programmes');
+  const noun = faculty ? 'faculty' : 'programme';
+  const items = faculty ? [...FACULTIES] : (data?.items ?? []);
   const options = value && !items.includes(value) ? [value, ...items] : items;
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor="field-programme" className="text-body-sm font-semibold">
-        Programme
+        {faculty ? 'Faculty' : 'Programme'}
       </label>
       <div className="relative">
         <select
@@ -30,7 +34,7 @@ export function ProgrammeSelect({ value, onChange, error }: Props) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'field-programme-error' : undefined}
         >
-          <option value="">Choose a programme</option>
+          <option value="">Choose a {noun}</option>
           {options.map((p) => (
             <option key={p} value={p}>
               {p}

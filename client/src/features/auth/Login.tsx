@@ -40,11 +40,11 @@ export default function Login() {
       )}
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <Field
-          label="APU email"
+          label="Email"
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="tp000000@mail.apu.edu.my"
+          placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
