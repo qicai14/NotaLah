@@ -235,7 +235,7 @@ def report(rows, d, experts):
             tot_w += c["Done without help"]
             tot_t += tried
             print(f"  {code:4s} n={sum(c.values())} without={c['Done without help']} with={c['Done with help']} not_done={c['Not done']} "
-                  f"not_tried={c['Not tried']} tried={tried} rate={rate:.1f}% {'PASS' if rate >= TASK_TARGET else 'FAIL'}")
+                  f"not_tried={c['Not tried']} tried={tried} rate={'n/a' if tried == 0 else f'{rate:.1f}%'} {'n/a' if tried == 0 else 'PASS' if rate >= TASK_TARGET else 'FAIL'}")
     print(f"Overall: {tot_w} without help / {tot_t} tried = {pct(tot_w, tot_t):.1f}% (target {TASK_TARGET}%): "
           f"{'MET' if pct(tot_w, tot_t) >= TASK_TARGET else 'NOT MET'}")
     sw = st_ = 0
@@ -324,7 +324,8 @@ def report(rows, d, experts):
     print("\n== Data checks ==")
     stamps = sorted(d["ts"])
     gaps = [(b - a).total_seconds() for a, b in zip(stamps, stamps[1:])]
-    print(f"Submissions span {(stamps[-1] - stamps[0]).total_seconds():.0f} s for {len(stamps)} forms; gaps min {min(gaps):.0f} s, max {max(gaps):.0f} s, median {st.median(gaps):.0f} s")
+    if len(stamps) > 1:
+        print(f"Submissions span {(stamps[-1] - stamps[0]).total_seconds():.0f} s for {len(stamps)} forms; gaps min {min(gaps):.0f} s, max {max(gaps):.0f} s, median {st.median(gaps):.0f} s")
     cm = Counter(r["H1_comment"].strip() for r in rows if r["H1_comment"].strip())
     print(f"H1 comments: {sum(cm.values())} non-empty of {n}; {len(cm)} distinct; repeated verbatim: {sum(1 for v in cm.values() if v > 1)} texts "
           f"(max {max(cm.values())} times)")

@@ -5,9 +5,8 @@
 `--charts` writes the PNGs outside the repo). The [template](../results-template.md) is unchanged. Self-reported,
 convenience sample, owner present and facilitating the whole class at once (a rundown, then answers to questions about
 navigation and what some buttons do; no count kept). The database was reset between testers; some respondents shared one
-UAT account and run, but each filled in their own form. Testers filled in paper copies of the form during the 8 Dec class session, and the owner
-then typed them into the Google Form. `sessions.csv` is empty by design (no per-person log), so the
-session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; local and deployed copies).
+UAT account and run, but each filled in their own form. Respondents completed paper copies of the form during the session; the researcher transcribed them into the Google Form afterwards, and the 26 paper originals are retained and submitted with the project as evidence. `sessions.csv` is empty by design (no per-person log), so the
+session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; the class ran on the researcher's laptop at localhost, the expert used the deployed copy).
 Sessions: 8 Dec 2026, form submissions 15:26:05 to 15:30:09 (GMT+8). Expert form: 7 Dec 2026.
 
 ## Respondents
@@ -63,6 +62,8 @@ No difference is statistically significant (two-sided sign test, small sample). 
 | Feed first | 12 | 2.25 / 2.00 | 4.50 / 4.17 | 4.17 / 4.33 |
 | Following first | 11 | 2.27 / 1.82 | 4.55 / 4.27 | 4.36 / 4.36 |
 
+Every Feed-first respondent used the OS topic and every Following-first respondent used Agile, so the order split cannot separate order effects from topic effects.
+
 For comparison only, the replay gave 2.27 against 1.91 (analysis.md).
 
 ## Acceptance ratings (1 to 5)
@@ -115,12 +116,11 @@ future work, to be tested with a fresh round.
 
 ## Experts
 
-One expert (X1), a senior lecturer with over 10 years of teaching, tested the deployed copy on 7 Dec 2026, 11.15am to
-11.30am, and chose role only. Kept separate from the UAT figures; no mean.
+One expert (X1), a senior lecturer with over 10 years of teaching, tested the deployed copy on 7 Dec 2026, and chose role only. Kept separate from the UAT figures; no mean.
 
-| Expert | Position | Date and time tested | SUS | D1 useful | D2 accuracy | D3 verification | D4 ranking | E1 Objectives | E2 Performance | E3 Security | E4 Error-free | Main comments |
+| Expert | Position | Date tested | SUS | D1 useful | D2 accuracy | D3 verification | D4 ranking | E1 Objectives | E2 Performance | E3 Security | E4 Error-free | Main comments |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| X1 | Senior Lecturer | 7 Dec 2026, 11.15am to 11.30am | 60.0 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 4 | Universities prefer to run their own note platforms, which gives control of quality and access; worried about the sources the AI refers to; would show the reference list too; sees strong potential if search, filtering and moderation are efficient. |
+| X1 | Senior Lecturer | 7 Dec 2026 | 60.0 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 4 | Universities prefer to run their own note platforms, which gives control of quality and access; worried about the sources the AI refers to; would show the reference list too; sees strong potential if search, filtering and moderation are efficient. |
 | X2 | | | | | | | | | | | | |
 | X3 | | | | | | | | | | | | |
 
@@ -147,7 +147,7 @@ Developer responses and re-tests are for the owner.
 | At least 20 students | 21 students | Met |
 | At least 1 lecturer | 0 lecturers in the class round; 2 educators (tutors) used the lecturer card; 1 senior lecturer completed the expert review | Partly met |
 | Administrator card done, at least 1 response | 3 | Met |
-| Tasks done without help at least 90% | 95.2% (120/126), self-reported; L1, A2, A3 are below 90% on n of 2 to 3 | Met |
+| Tasks done without help at least 90% | 95.2% (120/126), self-reported; L1, A2, A3 are below 90% on n of 2 to 3 | Met overall (self-reported); L1, A2, A3 below 90% on n of 2 to 3 |
 | Ranked relevancy and satisfaction reported against chronological | Reported side by side; relevancy +7.0 points, satisfaction -0.09, neither significant | Met (report both) |
 | Mean SUS at least 80 | 89.9 (n=26) | Met |
 | Fewer than three apps with NotaLah (NFR4) | median 2; 92.3% would use 1 or 2 | Met (expectation only) |
@@ -157,13 +157,14 @@ Developer responses and re-tests are for the owner.
 ## Gaps and data issues
 
 - **Submission timing reflects transcription.** All 26 forms arrived within 244 seconds, each 8 to 10 seconds after the
-  last, because the owner typed paper forms into the Google Form; this is not completion time. The ranked relevancy mean (2.26) and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS
+  last, because the researcher transcribed the paper forms into the Google Form afterwards; the timestamps reflect transcription, not completion time. The ranked relevancy mean (2.26) and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS
   clusters tightly (15 of 21 student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses, one
-  repeated 7 times. The class filled in forms together, which can explain this clustering and repetition; it limits how far the scores
+  repeated 7 times. These are reported as recorded on the paper forms; this limits how far the scores
   generalise. Nothing was changed.
 - No lecturer took part in the class round; lecturer-card figures rest on n=2 educators (tutors), and the expert
   evidence rests on n=1 senior lecturer, a stated weakness.
 - Administrator results rest on 3 respondents.
+- Both lecturer-card respondents ticked "Lecturer" on the form; they are reported as educators (tutors) on the researcher's knowledge from the session.
 - sessions.csv is empty, so self-reported "with help" is not checked against a facilitator record. Respondents shared
   accounts and runs and the owner answered questions during the test, so "without help" may be overstated.
 - The share of the three findable topic notes is not defined in analysis.md and was not computed.
