@@ -5,8 +5,9 @@
 `--charts` writes the PNGs outside the repo). The [template](../results-template.md) is unchanged. Self-reported,
 convenience sample, owner present and facilitating the whole class at once (a rundown, then answers to questions about
 navigation and what some buttons do; no count kept). The database was reset between testers; some respondents shared one
-UAT account and run, but each filled in their own form. `sessions.csv` is empty by design (no per-person log), so the
-session-matching step was skipped and the first-list order comes from D1. Commit or tag tested: not recorded.
+UAT account and run, but each filled in their own form. Testers filled in paper copies of the form during the 8 Dec class session, and the owner
+then typed them into the Google Form. `sessions.csv` is empty by design (no per-person log), so the
+session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; local and deployed copies).
 Sessions: 8 Dec 2026, form submissions 15:26:05 to 15:30:09 (GMT+8). Expert form: 7 Dec 2026.
 
 ## Respondents
@@ -104,13 +105,13 @@ although it was not on my topic 2; Yes, although it was old 0.
 
 | Weight | Initial value | Observation from UAT | Revised value | Justification |
 | --- | --- | --- | --- | --- |
-| w1 Engagement | 0.24 (0.30 before ADR 0089) | 0 asked for popular notes; 3 of 23 said a note ranked too high because it was popular | Owner decision pending | |
-| w2 Recency | 0.25 | 5 asked for newer notes; 0 said an old note ranked too high | Owner decision pending | |
-| w3 Lecturer validation | 0.30 | 0 asked for lecturer-verified notes | Owner decision pending | |
-| w4 Relevance match | 0.21 (0.15 before ADR 0089) | 16 asked for more weight on topic notes; 2 said a note ranked too high though off topic | Owner decision pending | |
+| w1 Engagement | 0.24 (0.30 before ADR 0089) | 0 asked for popular notes; 3 of 23 said a note ranked too high because it was popular | Kept (0.24) | Self-reported, n=23, a week before code freeze. |
+| w2 Recency | 0.25 | 5 asked for newer notes; 0 said an old note ranked too high | Kept (0.25) | Self-reported, n=23, a week before code freeze. |
+| w3 Lecturer validation | 0.30 | 0 asked for lecturer-verified notes | Kept (0.30) | Self-reported, n=23, a week before code freeze. |
+| w4 Relevance match | 0.21 (0.15 before ADR 0089) | 16 asked for more weight on topic notes; 2 said a note ranked too high though off topic | Kept (0.21) | Self-reported, n=23, a week before code freeze. Topic-match demand (16 of 23) is Chapter 6 future work: re-tune w4 upward with a fresh round. |
 
-No keep or revise decision is recorded here: it needs the owner, and a revision needs a code change, the ranking tests
-and an ADR.
+Owner decision, 9 Dec 2026: keep the current weights for this release. Re-tuning w4 upward is recorded as Chapter 6
+future work, to be tested with a fresh round.
 
 ## Experts
 
@@ -144,29 +145,29 @@ Developer responses and re-tests are for the owner.
 | Target (plan.md) | Measured | Status |
 | --- | --- | --- |
 | At least 20 students | 21 students | Met |
-| At least 1 lecturer | 0 lecturers; 2 educators (tutors) used the lecturer card | Not met |
+| At least 1 lecturer | 0 lecturers in the class round; 2 educators (tutors) used the lecturer card; 1 senior lecturer completed the expert review | Partly met |
 | Administrator card done, at least 1 response | 3 | Met |
 | Tasks done without help at least 90% | 95.2% (120/126), self-reported; L1, A2, A3 are below 90% on n of 2 to 3 | Met |
 | Ranked relevancy and satisfaction reported against chronological | Reported side by side; relevancy +7.0 points, satisfaction -0.09, neither significant | Met (report both) |
 | Mean SUS at least 80 | 89.9 (n=26) | Met |
 | Fewer than three apps with NotaLah (NFR4) | median 2; 92.3% would use 1 or 2 | Met (expectation only) |
-| Weight decision recorded per weight (NFR5) | Tallies recorded; no decision yet | Not met (owner decision pending) |
+| Weight decision recorded per weight (NFR5) | Tallies recorded; weights kept (decision 9 Dec 2026) | Met (weights kept; rebalance of w4 is future work) |
 | Task times, UAT-S4 30 s, B3 time saved, group chat, second half of UAT-S5, mobile, audio | Out of scope for this round | Not measured |
 
 ## Gaps and data issues
 
-- **Submission pattern looks unusual.** All 26 forms arrived within 244 seconds, each 8 to 10 seconds after the last.
-  The ranked relevancy mean (2.26) and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS
+- **Submission timing reflects transcription.** All 26 forms arrived within 244 seconds, each 8 to 10 seconds after the
+  last, because the owner typed paper forms into the Google Form; this is not completion time. The ranked relevancy mean (2.26) and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS
   clusters tightly (15 of 21 student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses, one
-  repeated 7 times. A class filling in forms together can explain some of this; the owner should judge it before the
-  figures go into Chapter 5. Nothing was changed.
-- No lecturer took part; two educators (tutors) used the lecturer card, so lecturer figures are not lecturer evidence.
-- Lecturer, administrator and expert results rest on 2, 3 and 1 respondents.
+  repeated 7 times. The class filled in forms together, which can explain this clustering and repetition; it limits how far the scores
+  generalise. Nothing was changed.
+- No lecturer took part in the class round; lecturer-card figures rest on n=2 educators (tutors), and the expert
+  evidence rests on n=1 senior lecturer, a stated weakness.
+- Administrator results rest on 3 respondents.
 - sessions.csv is empty, so self-reported "with help" is not checked against a facilitator record. Respondents shared
   accounts and runs and the owner answered questions during the test, so "without help" may be overstated.
 - The share of the three findable topic notes is not defined in analysis.md and was not computed.
 - G1 "5 or more" counted as 5.
 - The expert tested on 7 Dec, a day before the class. The committed expert header had no E1 to E4 rating columns, so
   `E1_objectives` to `E4_error_free` were added and `E1_comment` was renamed `F1_comment`.
-- Commit or tag tested was not recorded.
 - The expert name cell was already blank; no names or emails were found in any comment, so none were removed.
