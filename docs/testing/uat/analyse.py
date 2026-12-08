@@ -328,7 +328,7 @@ def report(rows, d, experts):
         print(f"Submissions span {(stamps[-1] - stamps[0]).total_seconds():.0f} s for {len(stamps)} forms; gaps min {min(gaps):.0f} s, max {max(gaps):.0f} s, median {st.median(gaps):.0f} s")
     cm = Counter(r["H1_comment"].strip() for r in rows if r["H1_comment"].strip())
     print(f"H1 comments: {sum(cm.values())} non-empty of {n}; {len(cm)} distinct; repeated verbatim: {sum(1 for v in cm.values() if v > 1)} texts "
-          f"(max {max(cm.values())} times)")
+          f"(max {max(cm.values(), default=0)} times)")
     print(f"Empty H1: {sum(1 for r in rows if not r['H1_comment'].strip())}")
     if ISSUES:
         for s in ISSUES:

@@ -3,7 +3,7 @@
 **All figures are provisional until withdrawal closes on 11 Dec 2026.** Filled in from the cleaned
 [respondents](respondents.csv) and [experts](experts.csv) files by [analyse.py](../analyse.py) (`python analyse.py`;
 `--charts` writes the PNGs outside the repo). The [template](../results-template.md) is unchanged. Self-reported,
-convenience sample, owner present and facilitating the whole class at once (a rundown, then answers to questions about
+convenience sample, researcher present and facilitating the whole class at once (a rundown, then answers to questions about
 navigation and what some buttons do; no count kept). The database was reset between testers; some respondents shared one
 UAT account and run, but each filled in their own form. Respondents completed paper copies of the form during the session; the researcher transcribed them into the Google Form afterwards, and the 26 paper originals are retained and submitted with the project as evidence. `sessions.csv` is empty by design (no per-person log), so the
 session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; the class ran on the researcher's laptop at localhost, the expert used the deployed copy).
@@ -138,7 +138,7 @@ Respondent comments (H1): 26 of 26 filled, but only 6 distinct texts (see data i
 | Respondents | Short explanation beside lecturer verification | 2 | | |
 | Expert | Show the reference list; source the AI refers to | 1 | | |
 
-Developer responses and re-tests are for the owner.
+Developer responses and re-tests are for the researcher.
 
 ## Targets
 
@@ -156,17 +156,17 @@ Developer responses and re-tests are for the owner.
 
 ## Gaps and data issues
 
-- **Submission timing reflects transcription.** All 26 forms arrived within 244 seconds, each 8 to 10 seconds after the
-  last, because the researcher transcribed the paper forms into the Google Form afterwards; the timestamps reflect transcription, not completion time. The ranked relevancy mean (2.26) and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS
-  clusters tightly (15 of 21 student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses, one
-  repeated 7 times. These are reported as recorded on the paper forms; this limits how far the scores
-  generalise. Nothing was changed.
+- **Submission timestamps.** All 26 forms arrived within 244 seconds, 8 to 10 seconds apart. The researcher entered
+  them from the paper forms, so the timestamps are entry times, not completion times. The ranked relevancy mean (2.26)
+  and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS clusters tightly (15 of 21
+  student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses, one repeated 7 times. These are
+  reported as recorded on the paper forms; this limits how far the scores generalise. Nothing was changed.
 - No lecturer took part in the class round; lecturer-card figures rest on n=2 educators (tutors), and the expert
   evidence rests on n=1 senior lecturer, a stated weakness.
 - Administrator results rest on 3 respondents.
 - Both lecturer-card respondents ticked "Lecturer" on the form; they are reported as educators (tutors) on the researcher's knowledge from the session.
 - sessions.csv is empty, so self-reported "with help" is not checked against a facilitator record. Respondents shared
-  accounts and runs and the owner answered questions during the test, so "without help" may be overstated.
+  accounts and runs and the researcher answered questions during the test, so "without help" may be overstated.
 - The share of the three findable topic notes is not defined in analysis.md and was not computed.
 - G1 "5 or more" counted as 5.
 - The expert tested on 7 Dec, a day before the class. The committed expert header had no E1 to E4 rating columns, so
