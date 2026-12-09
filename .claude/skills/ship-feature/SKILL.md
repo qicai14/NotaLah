@@ -51,7 +51,7 @@ line is missing, add it to the issue yourself (records below included). A ticket
 - Every leftover becomes an issue with `Traceability:`, `Blocked by:` and `Touches:` lines
   ([issue-tracker.md](../../../docs/agents/issue-tracker.md)).
 - Merge `origin/main` into the branch right before the PR; resolve conflicts there. Body from
-  `mattpocock-skills:pr`, with the ADR number and `Closes #<issue>`. No AI attribution lines.
+  `mattpocock-skills:pr`, with the ADR number and `Closes #<issue>`.
 - Before the five-field report: stop what you started. Close every browser (`agent-browser close`, preview tabs and
   servers) and free ports 4000 and 5173 (`netstat -ano | grep -E ':(4000|5173) .*LISTENING'`, then
   `taskkill //F //T //PID <pid>` for your own processes). Leave Docker Postgres up.

@@ -6,8 +6,10 @@ Index of everything under `docs/`. Linked from the repo `AGENTS.md`; read only t
 |---|---|
 | Current state and next steps | [HANDOVER.md](HANDOVER.md) |
 | Conventions read on demand (project rules, delivery, testing, agent workflow) | [conventions/](conventions/) |
-| How to start sessions and run the mattpocock workflow | [guides/working-with-agents.md](guides/working-with-agents.md) |
+| Owner steps: starting sessions and the user-invoked commands | [guides/working-with-agents.md](guides/working-with-agents.md) |
+| Render expert deployment runbook (history after 12 Dec 2026) | [guides/render-expert-deploy.md](guides/render-expert-deploy.md) |
 | Milestones and dates (work items are GitHub issues) | [PLAN.md](PLAN.md) |
+| Requirement trace (IR FR1-18, additions, NFRs) | [SPEC.md](SPEC.md) |
 | Decisions from 0084 on, one file each | [adr/](adr/) |
 | Decisions D1-D83 (frozen history) | [DECISIONS.md](DECISIONS.md) |
 | Questions only the user can answer, and the supervisor list | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) |

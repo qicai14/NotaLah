@@ -4,7 +4,7 @@
   On 6 Dec the owner decided: "i would like the seeded data to be here, so that first time user can see content upon
   trying". The runbook had forbidden `uat:seed` against the Render database.
 - **Decision:** run `uat:seed` once against the Render database from the owner's machine, with the procedure in the
-  runbook (`docs/conventions/project-rules.md`). It uses a temporary IP allow entry that is removed afterwards, the
+  runbook (`docs/conventions/project-rules.md`, since moved to `docs/guides/render-expert-deploy.md`). It uses a temporary IP allow entry that is removed afterwards, the
   external URL with `?sslmode=require`, and `STORAGE_DRIVER=r2` with the service's R2 keys, so seeded images land in
   the service's bucket. `UAT_PASSWORD` is a random throwaway value generated in the shell, never shown or kept. Done
   on 6 Dec. `demo` and `demo:reset` stay forbidden against Render.

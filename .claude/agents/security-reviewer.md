@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Security-only review of a NotaLah branch whose diff touches auth, cookies, sessions, CSRF, sharing or share tokens, uploads, the Pages proxy, CI secrets or Docker. Reports findings without editing. Use alongside reviewer, not instead of it.
+description: Specialist security pass, Opus by exception (auth, cookies, sharing, uploads, proxy). Security-only review of a NotaLah branch whose diff touches auth, cookies, sessions, CSRF, sharing or share tokens, uploads, the Pages proxy, CI secrets or Docker. Reports findings without editing. Use alongside reviewer, not instead of it.
 model: opus
 effort: medium
 tools: Read, Grep, Glob, Bash, Skill
@@ -16,5 +16,3 @@ Say plainly what you checked and found fine.
 
 When the diff adds a timer, poll, socket or token renewal, list every path in the app that keeps a session
 alive and check each one against the idle limit, not only the path in the diff.
-
-Never read or print `.env` files (a hook blocks it): check a key with `grep -c '^KEY=' .env`.

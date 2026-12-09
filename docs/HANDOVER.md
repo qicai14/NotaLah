@@ -1,6 +1,6 @@
 # Handover: 7 Dec 2026 (orchestrator -> next orchestrator)
 
-Read [STATE.md](STATE.md), [PLAN.md](PLAN.md) (gates to 16 Dec), [SPEC.md](SPEC.md). Phase 1 is done. Phase 2 (UAT, #86)
+Read [PLAN.md](PLAN.md) (gates to 16 Dec), [SPEC.md](SPEC.md). Phase 1 is done. Phase 2 (UAT, #86)
 and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Submissions`.
 
 ## State of `main` (83f7780)
@@ -25,6 +25,7 @@ None open.
 3. Send the expert invite (in `../run-logs/`, state: ready, not yet sent) and the Teams reminder.
 4. After this PR merges, delete the merged local branches: `git branch -D docs/86-antigravity-kickoff fix/229-e2e-load-env worktree-agent-abcb4105186309a74 worktree-agent-ac982d293f5731897 worktree-agent-aef83231e5798b6dd docs/handover-1207`
 5. Answer the two new items in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) (slide count, Super Like remark).
+6. Owner to-do, 12 Dec 2026: tear down the Render expert deployment: delete the web service and the database, delete the R2 `i/` objects, rotate the keys. Record the date here. The runbook ([guides/render-expert-deploy.md](guides/render-expert-deploy.md)) is then history.
 
 ## Next, in order
 1. Ch 4.5.2 rewrite to ADR 0115 (can start now; it still describes the earlier moderated UAT plan).

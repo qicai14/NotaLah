@@ -19,5 +19,3 @@ Flake check when asked: run `vp run --no-cache -r test` five times (the client t
 is needed). Report each run's counts and every failure verbatim, with the run number.
 
 On demand: `agent-browser` for a quick look at the running app.
-
-Never read or print `.env` files (a hook blocks it): check a key with `grep -c '^KEY=' .env`.

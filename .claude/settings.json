@@ -19,7 +19,6 @@
       }
     ]
   },
-  "model": "opusplan",
   "effortLevel": "medium",
   "askUserQuestionTimeout": "5m",
   "enabledPlugins": {

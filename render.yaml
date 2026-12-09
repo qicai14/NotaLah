@@ -1,7 +1,7 @@
 # Render Blueprint for the expert deployment (ADR 0116, supersedes the Pages-proxy layout of D74/D77 for this round).
 # One free Docker web service serves the API, Socket.io and the built client from a single origin, with a free
 # Postgres. No Cloudflare Pages, Neon or GitHub deploy secrets are needed. `sync: false` values are typed in the Render
-# dashboard when the Blueprint is first applied; no secret lives in this file. Runbook: docs/conventions/project-rules.md (Expert deployment runbook).
+# dashboard when the Blueprint is first applied; no secret lives in this file. Runbook: docs/guides/render-expert-deploy.md.
 # Free-tier limits: the service sleeps after 15 idle minutes (about a minute to wake), the disk is wiped on every
 # restart, and the free Postgres expires 30 days after creation (1 GB, no backups).
 databases:

@@ -1,6 +1,6 @@
 # FYP Part II roadmap: 2 Dec to submission
 
-Submission: **Wed 16 Dec 2026, before 11:59 pm**: the Word document, a zip of the source code, and at least 6 meeting log sheets. Presentation: in person, from the week of 4 Jan 2027. Live state and the session ledger: [STATE.md](STATE.md).
+Submission: **Wed 16 Dec 2026, before 11:59 pm**: the Word document, a zip of the source code, and at least 6 meeting log sheets (3 IR meetings last semester and 3 FYP meetings this semester). Presentation: in person, from the week of 4 Jan 2027. Live state: [HANDOVER.md](HANDOVER.md).
 
 **Where we are (7 Dec 2026):** Phase 1 done; Phase 2 (UAT, #86) and the expert review pending; Phase 3 (report) in progress; `v1.0-uat` marks Phase 1 (da7c06c); `v1.1-uat` marks the themed build (7b7e4ab); #200 is fixed (#224). Handover: [HANDOVER.md](HANDOVER.md).
 
@@ -25,7 +25,7 @@ gantt
   P1 Code complete + freeze       :p1, 2026-12-03, 2d
   section UAT
   P2 UAT round and experts             :p2, 2026-12-05, 5d
-  Meeting 3 (interim UAT results) :milestone, 2026-12-08, 0d
+  Meeting 3 (interim UAT results) :milestone, 2026-12-11, 0d
   section Report
   P3a Ch 1-3 fixes                :r1, 2026-12-03, 4d
   P3b Ch 4 diagrams + text        :r2, 2026-12-03, 5d
@@ -37,7 +37,7 @@ gantt
 ```
 
 ## Phase 0: Realign (2 Dec)
-- **Gate:** STATE.md, SPEC.md, tech-stack.md and this roadmap are merged, and the user's open decisions are answered.
+- **Gate:** HANDOVER.md, SPEC.md, tech-stack.md and this roadmap are merged, and the user's open decisions are answered.
 - **Steps:**
   - mine past decisions (`../run-logs/realign_2026-12-02/decisions_digest.md`)
   - get a test baseline on `main`
@@ -68,7 +68,7 @@ gantt
 - **Feed re-measured before UAT (#197, ADR 0117):** realistic ~71-note demo seed and a held-out partition; replay
   ranked 2.27 vs newest-first 1.91 (dev), 2.39 vs 1.35 (held-out, inflated by one module, see the ADR); ranking unchanged, module-in-M left to the owner (#199).
 - **Editor UX fixes (#210, ADR 0121):** hashtag suggestions, browsable music picker, code language dropdown removed.
-- **Meeting #3** (week of 7 Dec): demo and interim UAT results; logged on PG Bank.
+- **Meeting #3** (11 Dec, the 3rd FYP meeting and the 6th overall): demo and interim UAT results; logged on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2) - in progress
 All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project's `writer` agent with `fyp-standards`.
@@ -99,7 +99,7 @@ All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project'
 - **Gate:** the deliverables are named and checked against `fyp-standards`:
   - cover page fields
   - the source zip without `node_modules` or `.env`
-  - at least 6 meeting log sheets
+  - at least 6 meeting log sheets (3 IR, 3 FYP)
   - the poster and video only if still required
   
   Submit before 16 Dec, 11:59 pm; the 15th-16th is buffer.
@@ -109,6 +109,6 @@ All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project'
 |---|---|
 | Answer the Phase 0 decisions | 2 Dec |
 | Recruit 4 peers, book the lecturer | 4 Dec |
-| Book meeting #3; log meetings #2 and #3 on PG Bank | 8 Dec |
+| Book meeting #3; log meetings #2 and #3 on PG Bank | 11 Dec |
 | Render the Mermaid PNGs | 10 Dec |
 | Final read of the `.docx`; submit | 15-16 Dec |
