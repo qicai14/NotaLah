@@ -76,7 +76,7 @@ Reviewed with the user on 14 Oct 2026. Answers are recorded under each question;
   to the archive? **Answered (owner, 6 Dec):** "keep it".
 
 ## Open for the user (20 Oct)
-- FR8 survey figure: the report says 19 selections (59.4%), the IR says 20 (62%); confirm which is correct. **Answered (owner, 6 Dec):** "20 (62%), follow the IR".
+- FR8 survey figure: the report says 19 selections (59.4%), the IR says 20 (62%); confirm which is correct. **Answered (owner, 6 Dec, superseded):** "20 (62%), follow the IR". Re-decided (owner, 10 Dec): 19 (59.4%), from the raw survey export.
 
 ## Answered 25 Oct (D83) — was: open for the user (22 Oct autopilot run)
 - R28 spec (`docs/specs/R28_ai_assistant.md`): approve, and answer its five questions (daily limit 20, .pptx now or
