@@ -21,6 +21,8 @@ HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
 DEFAULT_OUT = HERE.parents[3] / "run-logs" / "uat-analysis" / "charts"
 
+# SUS_AVG: Lewis, J. R., & Sauro, J. (2018). Item benchmarks for the System Usability Scale. Journal of Usability
+# Studies, 13(3), 158-167: "a SUS score of 68 (an average overall system score)".
 SUS_TARGET, SUS_AVG = 80, 68
 TASK_TARGET = 90
 ISSUES = []  # data problems, printed at the end
@@ -39,7 +41,7 @@ CATS = ["Done without help", "Done with help", "Not done", "Not tried"]
 D8_OPTS = ["Notes on my topics", "Newer notes", "Lecturer-verified notes", "Popular notes", "Nothing, it is about right"]
 D9_OPTS = ["Yes, mainly because it was popular", "Yes, although it was old", "Yes, although it was not on my topic", "No"]
 E_ITEMS = [("E1_objectives", "E1 Objectives met"), ("E2_performance", "E2 Performance"), ("E3_security", "E3 Security"),
-           ("E4_error_free", "E4 Error-free"), ("E5_slide_feed", "E5 Slide feed useful"),
+           ("E4_error_free", "E4 Error-free"), ("E5_slide_feed", "E5 Short slide notes are useful"),
            ("E6_trust", "E6 Verification and explanation help trust")]
 SUS_COLS = [f"SUS{i}" for i in range(1, 11)]
 G_MAP = {"1": 1, "2": 2, "3": 3, "4": 4, "5 or more": 5}  # "5 or more" counted as 5 (a lower bound)
@@ -368,7 +370,7 @@ def charts(rows, d, out):
     ax.hist(sus, bins=bins, color=BLUE, edgecolor="white")
     ax.axvline(mean(sus), color=BLACK, lw=2, label=f"Mean {mean(sus):.1f}")
     ax.axvline(SUS_TARGET, color=ORANGE, lw=2, ls="--", label=f"Target {SUS_TARGET}")
-    ax.axvline(SUS_AVG, color=GREY, lw=2, ls=":", label=f"Average {SUS_AVG}")
+    ax.axvline(SUS_AVG, color=GREY, lw=2, ls=":", label=f"Average {SUS_AVG} (Lewis & Sauro, 2018)")
     ax.set_xlabel("SUS score (0 to 100)")
     ax.set_ylabel("Respondents")
     ax.set_title(f"SUS scores (n={len(sus)}, SD {sd(sus):.1f}, range {min(sus):g} to {max(sus):g})")
@@ -412,7 +414,7 @@ def charts(rows, d, out):
     ax.set_title(f"Paired comparison per respondent (n={len(dr)})")
     ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     ax.set_xlim(-12, 22)
-    fig.text(0.01, -0.12, prov, ha="left", fontsize=8, color=GREY)
+    fig.text(0.99, -0.3, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "03_ranked_vs_newest_paired.png")
 
     # 4 E1 to E6 stacked Likert

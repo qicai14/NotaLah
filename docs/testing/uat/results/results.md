@@ -5,7 +5,7 @@
 `--charts` writes the PNGs outside the repo). The [template](../results-template.md) is unchanged. Self-reported,
 convenience sample, researcher present and facilitating the whole class at once (a rundown, then answers to questions about
 navigation and what some buttons do; no count kept). The database was reset between testers; some respondents shared one
-UAT account and run, but each filled in their own form. Respondents completed paper copies of the form during the session; the researcher transcribed them into the Google Form afterwards, and the 26 paper originals are retained and submitted with the project as evidence. `sessions.csv` is empty by design (no per-person log), so the
+UAT account and run, but each filled in their own form. Each respondent filled in the Google Form themselves, on their own device, during the session. `sessions.csv` is empty by design (no per-person log), so the
 session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; the class ran on the researcher's laptop at localhost, the expert used the deployed copy).
 Sessions: 8 Dec 2026, form submissions 15:26:05 to 15:30:09 (GMT+8). Expert form: 7 Dec 2026.
 
@@ -81,7 +81,7 @@ For comparison only, the replay gave 2.27 against 1.91 (analysis.md).
 
 | Group | n | Mean | Standard deviation | Minimum | Maximum | Target |
 | --- | --- | --- | --- | --- | --- | --- |
-| UAT respondents | 26 | 89.9 | 3.97 | 80 | 100 | Mean at least 80: met; 21.9 above the 68 average |
+| UAT respondents | 26 | 89.9 | 3.97 | 80 | 100 | Mean at least 80: met; 21.9 above the 68 average (Lewis & Sauro, 2018) |
 | Experts | 1 | 60.0 | not defined (n=1) | 60 | 60 | reported separately |
 
 Students only: n=21, mean 90.0, SD 3.62. Sample SD. All 26 scored 80 or more.
@@ -156,11 +156,11 @@ Developer responses and re-tests are for the researcher.
 
 ## Gaps and data issues
 
-- **Submission timestamps.** All 26 forms arrived within 244 seconds, 8 to 10 seconds apart. The researcher entered
-  them from the paper forms, so the timestamps are entry times, not completion times. The ranked relevancy mean (2.26)
+- **Submission timestamps.** All 26 forms arrived within 244 seconds, 8 to 10 seconds apart. They are the form's own
+  submission times, filled in by the respondents themselves. The ranked relevancy mean (2.26)
   and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS clusters tightly (15 of 21
-  student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses, one repeated 7 times. These are
-  reported as recorded on the paper forms; this limits how far the scores generalise. Nothing was changed.
+  student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses; two of them appear 7 times each
+  (counts 7, 7, 4, 3, 3, 2). This limits how far the scores generalise. Nothing was changed.
 - No lecturer took part in the class round; lecturer-card figures rest on n=2 educators (tutors), and the expert
   evidence rests on n=1 senior lecturer, a stated weakness.
 - Administrator results rest on 3 respondents.
@@ -172,3 +172,5 @@ Developer responses and re-tests are for the researcher.
 - The expert tested on 7 Dec, a day before the class. The committed expert header had no E1 to E4 rating columns, so
   `E1_objectives` to `E4_error_free` were added and `E1_comment` was renamed `F1_comment`.
 - The expert name cell was already blank; no names or emails were found in any comment, so none were removed.
+
+SUS average of 68: Lewis, J. R., & Sauro, J. (2018). Item benchmarks for the System Usability Scale. *Journal of Usability Studies*, 13(3), 158-167 ("a SUS score of 68 (an average overall system score)").
