@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Security-only review of a NotaLah branch whose diff touches auth, cookies, sessions, CSRF, sharing or share tokens, uploads, the Pages proxy, CI secrets or Docker. Reports findings without editing. Use alongside reviewer, not instead of it.
+description: Specialist security pass, Opus by exception (auth, cookies, sharing, uploads, proxy). Security-only review of a NotaLah branch whose diff touches auth, cookies, sessions, CSRF, sharing or share tokens, uploads, the Pages proxy, CI secrets or Docker. Reports findings without editing. Use alongside reviewer, not instead of it.
 model: opus
 effort: medium
 tools: Read, Grep, Glob, Bash, Skill

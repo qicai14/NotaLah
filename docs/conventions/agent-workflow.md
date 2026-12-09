@@ -17,7 +17,7 @@ Antigravity) follow the same `AGENTS.md` files and these conventions.
 | `cai:implementer` | sonnet (opus for shared/, migrations, auth, ranking, real-time) | server and logic tickets |
 | `frontend` | sonnet | UI issues on the design system |
 | `cai:reviewer` | sonnet | every PR: objectives met, tasks finished |
-| `security-reviewer` | opus | PRs touching auth, cookies, sharing, uploads, the proxy or CI secrets |
+| `security-reviewer` | opus (by exception) | specialist security pass on PRs touching auth, cookies, sharing, uploads, the proxy or CI secrets |
 | `reviewer` | sonnet | milestone review of a commit range with `thermo-nuclear-code-quality-review` |
 | `writer` | sonnet (opus for .docx syncs) | the dissertation |
 | `cai:escalator` | opus | the same test failed twice, or a ticket labelled hard; diagnoses, never edits |
@@ -43,6 +43,7 @@ Rules:
 - Ponytail reaches coding subagents through `PONYTAIL_SUBAGENT_MATCHER` in `.claude/settings.json`; never also preload
   it with `skills:` (it would inject twice).
 - Add a rule only after an agent repeats a mistake, in the narrowest file that covers it.
+- Write rules with their reason in plain words, not emphatic caps or MUST/NEVER shouting.
 - Context (500k window): the orchestrator keeps the run log current and switches to a fresh session at about 350k.
   Ticket and report sessions past about 300k commit at a clean point, write `HANDOFF.md` and stop. Scope each subagent
   brief to finish within about 100k (Haiku) or 150k (Sonnet). One handoff file and one kickoff prompt.

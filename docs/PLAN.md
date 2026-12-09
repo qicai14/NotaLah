@@ -25,7 +25,7 @@ gantt
   P1 Code complete + freeze       :p1, 2026-12-03, 2d
   section UAT
   P2 UAT round and experts             :p2, 2026-12-05, 5d
-  Meeting 3 (interim UAT results) :milestone, 2026-12-08, 0d
+  Meeting 3 (interim UAT results) :milestone, 2026-12-11, 0d
   section Report
   P3a Ch 1-3 fixes                :r1, 2026-12-03, 4d
   P3b Ch 4 diagrams + text        :r2, 2026-12-03, 5d
@@ -109,6 +109,6 @@ All drafts are Markdown in `../FYP_Submissions/drafts/`, written by the project'
 |---|---|
 | Answer the Phase 0 decisions | 2 Dec |
 | Recruit 4 peers, book the lecturer | 4 Dec |
-| Book meeting #3; log meetings #2 and #3 on PG Bank | 8 Dec |
+| Book meeting #3; log meetings #2 and #3 on PG Bank | 11 Dec |
 | Render the Mermaid PNGs | 10 Dec |
 | Final read of the `.docx`; submit | 15-16 Dec |

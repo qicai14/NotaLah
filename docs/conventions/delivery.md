@@ -13,7 +13,9 @@
 - Merging: ticket sessions stop at an open PR. The orchestrator squash-merges (`gh pr merge <n> --squash`) when CI is
   green, a fresh Sonnet reviewer (`gh pr diff` only) passes, and the owner or the run's kickoff allowed merging;
   otherwise it hands the owner that command. The reviewer checks that the objectives were met and the tasks finished.
-  An Opus judge grades quality only where the owner asks for it.
+  An Opus judge grades quality only where the owner asks for it. If `gh pr diff` exceeds GitHub's 20,000-line limit,
+  the reviewer reads `gh api repos/qicai14/NotaLah/pulls/<n>/files --paginate` or a read-only
+  `git diff origin/main...<branch>`, still with no checkout.
 - Decisions: one file per decision in [`../adr/`](../adr/README.md) (D1-D83 are in `../DECISIONS.md`, frozen).
 - In the same PR: test-case rows for new tests ([testing.md](testing.md)), the Chapter 4.3 data dictionary for schema
   changes, and a Mermaid source update when a documented flow changes.
