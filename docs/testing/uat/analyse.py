@@ -22,7 +22,7 @@ RES = HERE / "results"
 DEFAULT_OUT = HERE.parents[3] / "run-logs" / "uat-analysis" / "charts"
 
 # SUS_AVG: Lewis, J. R., & Sauro, J. (2018). Item benchmarks for the System Usability Scale. Journal of Usability
-# Studies, 13(3), 158-167: "a SUS score of 68 (an average overall system score)".
+# Studies, 13(3), 158-167, p. 162 (PDF page 5): "a SUS score of 68 (an average overall system score)".
 SUS_TARGET, SUS_AVG = 80, 68
 TASK_TARGET = 90
 ISSUES = []  # data problems, printed at the end
