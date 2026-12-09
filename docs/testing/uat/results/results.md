@@ -7,16 +7,16 @@ convenience sample, researcher present and facilitating the whole class at once 
 navigation and what some buttons do; no count kept). The database was reset between testers; some respondents shared one
 UAT account and run, but each filled in their own form. Each respondent filled in the Google Form themselves, on their own device, during the session. `sessions.csv` is empty by design (no per-person log), so the
 session-matching step was skipped and the first-list order comes from D1. Commit tested: ba21123 (main on 8 Dec; the class ran on the researcher's laptop at localhost, the expert used the deployed copy).
-Sessions: 8 Dec 2026, form submissions 15:26:05 to 15:30:09 (GMT+8). Expert form: 7 Dec 2026.
+Sessions: 8 Dec 2026, 26 form submissions, 2:46:05 pm to 3:47:09 pm (GMT+8). Expert form: 7 Dec 2026.
 
 ## Respondents
 
 | Role | Count | First and last submission | Programmes and years | Age groups | Gender |
 | --- | --- | --- | --- | --- | --- |
-| Student | 21 | 15:26:05 to 15:29:23 | CS 5, IT 5, Cyber Security 4, SE 3, AI 3, Data Science 1; Year 1 7, Year 2 7, Year 3 or above 7 | 18 to 22: 20; 23 to 28: 1 | Female 9, Male 6, Prefer not to say 6 |
+| Student | 21 | 14:46:05 to 15:37:23 | CS 5, IT 5, Cyber Security 4, SE 3, AI 3, Data Science 1; Year 1 7, Year 2 7, Year 3 or above 7 | 18 to 22: 20; 23 to 28: 1 | Female 9, Male 6, Prefer not to say 6 |
 | Lecturer | 0 | not applicable | not applicable | not applicable | not applicable |
-| Educators (tutors) using the lecturer card | 2 | 15:29:33 to 15:29:43 | Computing 2; Postgraduate 1, Not a student 1 | 23 to 28: 2 | Female 1, Prefer not to say 1 |
-| Student acting as administrator | 3 | 15:29:51 to 15:30:09 | IT 3; Postgraduate 2, Year 3 or above 1 | 23 to 28: 3 | Female 1, Prefer not to say 2 |
+| Educators (tutors) using the lecturer card | 2 | 15:40:33 to 15:41:43 | Computing 2; Postgraduate 1, Not a student 1 | 23 to 28: 2 | Female 1, Prefer not to say 1 |
+| Student acting as administrator | 3 | 15:42:51 to 15:47:09 | IT 3; Postgraduate 2, Year 3 or above 1 | 23 to 28: 3 | Female 1, Prefer not to say 2 |
 | All | 26 | | | 18 to 22: 20; 23 to 28: 6 | Female 11, Male 6, Prefer not to say 9 |
 
 ## Task completion (self-reported)
@@ -156,8 +156,8 @@ Developer responses and re-tests are for the researcher.
 
 ## Gaps and data issues
 
-- **Submission timestamps.** All 26 forms arrived within 244 seconds, 8 to 10 seconds apart. They are the form's own
-  submission times, filled in by the respondents themselves. The ranked relevancy mean (2.26)
+- **Submission timestamps.** The 26 submissions run from 2:46:05 pm to 3:47:09 pm (GMT+8) on 8 Dec 2026; they are the
+  form's own submission times, filled in by the respondents themselves. The ranked relevancy mean (2.26)
   and newest-first mean (1.91) are almost identical to the replay's 2.27 and 1.91. SUS clusters tightly (15 of 21
   student scores are exactly 90). Only 6 distinct H1 comments occur across 26 responses; two of them appear 7 times each
   (counts 7, 7, 4, 3, 3, 2). This limits how far the scores generalise. Nothing was changed.

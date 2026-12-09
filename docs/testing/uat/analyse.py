@@ -42,7 +42,7 @@ D8_OPTS = ["Notes on my topics", "Newer notes", "Lecturer-verified notes", "Popu
 D9_OPTS = ["Yes, mainly because it was popular", "Yes, although it was old", "Yes, although it was not on my topic", "No"]
 E_ITEMS = [("E1_objectives", "E1 Objectives met"), ("E2_performance", "E2 Performance"), ("E3_security", "E3 Security"),
            ("E4_error_free", "E4 Error-free"), ("E5_slide_feed", "E5 Short slide notes are useful"),
-           ("E6_trust", "E6 Verification and explanation help trust")]
+           ("E6_trust", "E6 Verification and \"Why this note?\" help trust")]
 SUS_COLS = [f"SUS{i}" for i in range(1, 11)]
 G_MAP = {"1": 1, "2": 2, "3": 3, "4": 4, "5 or more": 5}  # "5 or more" counted as 5 (a lower bound)
 
