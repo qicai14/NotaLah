@@ -127,5 +127,5 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 - [`chapter4/4.5_test_cases.md`](chapter4/4.5_test_cases.md) and [`testing/traceability.md`](testing/traceability.md)
   (generated from `testing/traceability-map.json`).
 - [`../GLOSSARY.md`](../GLOSSARY.md) (Module vs Subject) and [`../client/DESIGN.md`](../client/DESIGN.md) (design system).
-- [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md), [`STATE.md`](STATE.md), [`PLAN.md`](PLAN.md).
+- [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md), [`HANDOVER.md`](HANDOVER.md), [`PLAN.md`](PLAN.md).
 - Requirement changes for the report: `../../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md` (Table 33).

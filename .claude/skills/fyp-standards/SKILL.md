@@ -25,8 +25,8 @@ Read only the file that matches the task:
 - **Screenshots (Ch 5.1):** at least 25 real post-coding screens, 4-5 lines each.
 - **IR reuse (Ch 1-3):** reuse is allowed, but examiners reward refined and expanded text over
   copy-paste.
-- **Supervisor meetings:** 3 meetings, 2-3 weeks apart, logged on PG Bank right after; the 3
-  log screenshots go in the report (5 marks).
+- **Supervisor meetings:** 6 in total (3 IR meetings last semester, 3 FYP meetings this semester), 2-3 weeks
+  apart, logged on PG Bank right after; the log screenshots go in the report (5 marks).
 - **Cover page year:** 2026 only, no month.
 
 ## Deliverables (uploaded to Moodle in this order)

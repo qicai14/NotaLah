@@ -16,5 +16,3 @@ Say plainly what you checked and found fine.
 
 When the diff adds a timer, poll, socket or token renewal, list every path in the app that keeps a session
 alive and check each one against the idle limit, not only the path in the diff.
-
-Never read or print `.env` files (a hook blocks it): check a key with `grep -c '^KEY=' .env`.

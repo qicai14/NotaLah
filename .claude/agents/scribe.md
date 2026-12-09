@@ -14,5 +14,3 @@ You make the text change you are given and nothing more. Plain, short sentences 
 missing or contradict each other, say so instead of filling the gap.
 
 Finish with the files you changed and a one-line summary of each change.
-
-Never read or print `.env` files (a hook blocks it).

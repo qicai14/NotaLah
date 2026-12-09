@@ -24,4 +24,7 @@ the Step 0 facts and the queue. Make sure it starts: "Continue NotaLah from the 
 from files only: docs/HANDOVER.md, docs/PLAN.md, the ADRs since <n>, and the open issues." and ends with: "Ask me before
 anything that needs a key, a cost, or a scope change."
 
+Also publish the kickoff and the switch steps as an Artifact page and give the owner its link. Start the next
+orchestrator on a user turn: start_session fails on automated turns.
+
 Reply with the user steps and the kickoff path.

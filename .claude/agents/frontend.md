@@ -16,8 +16,6 @@ them: tokens only, no raw colours, no one-off components. Ponytail (lean code) i
 - Check every changed screen at 1440 and 375 px, light and dark, with `agent-browser` (skill on demand); save a few
   screenshots under `docs/screenshots/<issue>/`.
 - Work only on your branch; merge `origin/main` in before finishing; `vp run check`, client tests, `vp run -r build`.
-- Short commit subjects, no AI attribution lines.
+- Short commit subjects.
 
 Finish with: screens changed, screenshot paths, test counts, anything not verified.
-
-Never read or print `.env` files (a hook blocks it): check a key with `grep -c '^KEY=' .env`, change one line with `sed -i`.

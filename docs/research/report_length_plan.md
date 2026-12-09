@@ -16,8 +16,8 @@ includes list items; a word is a whitespace-separated token (Word's counter read
 | 5-6 (placeholders now) | 109 | 6,000-7,000 |
 | **Ch 1-6** | | **about 25,000** |
 
-**Ask at the meeting:** the brief's standard is 18,000-20,000 words excluding appendices; 25,000 for Chapters 1-6 is
-above it. Confirm which limit applies before cutting.
+**Word count:** there is no hard word limit; the soft target is about 30,000 words, and 25,000 for Chapters 1-6 is
+under it.
 
 ## Section plan
 Keep = leave; Condense = rewrite shorter; Move = detail to an appendix with a summary and cross-reference; Expand = add.

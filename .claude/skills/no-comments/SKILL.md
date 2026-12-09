@@ -1,6 +1,6 @@
 ---
 name: no-comments
-description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+description: "Strip needless comments from a diff with the Comment Sicko subagent, then offer encodings for constraints the comments claimed. Used in ship-feature reviews."
 disable-model-invocation: false
 ---
 

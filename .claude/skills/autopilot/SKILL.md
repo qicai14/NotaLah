@@ -22,12 +22,14 @@ The user is away. Work the queue on safe defaults, never stop abruptly, and leav
   `ship-feature` adapter; its brief repeats "never `--merge`". Code tickets run one at a time (one cai test gate per checkout);
   non-code items may run beside them when they share no files. If a session cannot invoke `/cai:ticket`, list the
   item under "Needs you".
+- Concurrency: the kickoff's limit; default at most 2 sessions or subagents at once. Approvals given for one run
+  cover that run only.
 - No AskUserQuestion or plan mode. A choice that is the user's: take the safest reversible option, log it under
   "Decisions made without you" with the alternative. Critical or hard-to-reverse calls (scope cuts, schema
   deletes, paid services, secrets, deleting user files, force-push) wait in "Needs you"; skip to the next item.
 - Never exceed a free tier, never add payment details, never touch the dev DB or the .docx (writer only), never
   print `.env`.
-- Ticket sessions stop at an open PR; the orchestrator merges it only when CI is green and the reviewer has no blockers.
+- Ticket sessions stop at an open PR; the orchestrator merges it only when CI is green and the Sonnet reviewer has no blockers.
 - Append one line to the Log per finished step (time, item, PR, result).
 
 ## Usage window (always)
