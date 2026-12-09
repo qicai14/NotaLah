@@ -113,7 +113,7 @@ order of Table 33 in `../FYP_Submissions/drafts/3.3.3.4_requirement_changes.md`,
 | NFR4 and NFR5 wait on UAT, which has not run: one anonymous round of 20+ students and 1 lecturer plus an optional review by up to 3 experts, 5 to 9 Dec | `docs/testing/traceability.md` (all UAT cells pending) | ADR 0115 (supersedes 0111), #86 |
 | At 50 virtual users search p95 was 4,727 ms, over the 3 s of FR5 and NFR1. Recorded as beyond UAT scale | SRCH-TC10 | `docs/testing/load/2026-10-22_local.md` |
 | Feed reported empty when run locally; `db:up` and `UAT_RESET_DATABASE` reported failing in PowerShell. Not reproduced in this audit, so **unverified** | none | `run-logs/realign_2026-12-02/decisions_digest.md` (30 Nov, user) |
-| FR8 survey figure: 62% (20 selections) is correct, as in the IR (owner, 2 Dec). The report's 19 (59.4%) is wrong and must be fixed in the report lane | IR Table 14; report draft Table 33 | `docs/OPEN_QUESTIONS.md` (20 Oct) |
+| FR8 survey figure: 19 of 32 (59.4%), per the raw survey export (owner, 10 Dec). The IR's 20 (62%) does not match the export; the discrepancy is noted in the report | IR Table 14; report draft Table 33 | `docs/OPEN_QUESTIONS.md` (20 Oct) |
 | FR17 needs a Jamendo key and FR28 to FR30 an AI key; without them the features are hidden or answer 503 | `music/service.ts`, ADR 0107 | by design |
 | Three N/A TCs: NOTE-TC47 and NOTE-TC48 (retired with the old editor adapter), STO-TC12 (opt-in live R2 smoke) | 4.5 results column | D56 |
 
