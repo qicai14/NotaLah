@@ -69,7 +69,6 @@ export async function postFile<T>(path: string, file: File): Promise<T> {
   return data.asset as T;
 }
 
-/** The server's 503 for an optional service (Unsplash, music) with no key; "paused" and "busy" 503s differ by message. */
 export const NOT_CONFIGURED = 'Not configured in this build';
 export const isNotConfigured = (e: unknown) =>
   e instanceof ApiError && e.status === 503 && /not configured/i.test(e.message);

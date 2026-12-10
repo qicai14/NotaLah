@@ -192,13 +192,8 @@ export function PhotosPanel({ onAdd }: { onAdd?: () => void }) {
       setPage(p);
     } catch (e) {
       if (ticket !== latest.current) return;
-      setError(
-        isNotConfigured(e)
-          ? NOT_CONFIGURED
-          : e instanceof ApiError && e.status === 503
-            ? 'Photo search is not available right now.'
-            : errorText(e),
-      );
+      if (isNotConfigured(e)) return setError(NOT_CONFIGURED);
+      setError(e instanceof ApiError && e.status === 503 ? 'Photo search is not available right now.' : errorText(e));
     } finally {
       if (ticket === latest.current) setBusy(false);
     }

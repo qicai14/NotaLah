@@ -103,13 +103,8 @@ export function MusicPanel() {
       setMore(r.results.length > 0);
     } catch (e) {
       if (ticket !== latest.current) return;
-      setError(
-        isNotConfigured(e)
-          ? NOT_CONFIGURED
-          : e instanceof ApiError && e.status === 503
-            ? `${e.message}. Try again later.`
-            : errorText(e),
-      );
+      if (isNotConfigured(e)) return setError(NOT_CONFIGURED);
+      setError(e instanceof ApiError && e.status === 503 ? `${e.message}. Try again later.` : errorText(e));
     } finally {
       if (ticket === latest.current) setBusy(false);
     }
