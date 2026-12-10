@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ConfirmButton } from '@/components/ConfirmButton';
-import { api, ApiError, errorText } from '@/lib/api';
+import { api, ApiError, errorText, isNotConfigured, NOT_CONFIGURED } from '@/lib/api';
 import type { MusicTrack } from '@/types';
 import { useEditor } from './store';
 
@@ -103,7 +103,13 @@ export function MusicPanel() {
       setMore(r.results.length > 0);
     } catch (e) {
       if (ticket !== latest.current) return;
-      setError(e instanceof ApiError && e.status === 503 ? `${e.message}. Try again later.` : errorText(e));
+      setError(
+        isNotConfigured(e)
+          ? NOT_CONFIGURED
+          : e instanceof ApiError && e.status === 503
+            ? `${e.message}. Try again later.`
+            : errorText(e),
+      );
     } finally {
       if (ticket === latest.current) setBusy(false);
     }
