@@ -42,6 +42,32 @@ and a digit) and `ADMIN_NAME` in your local `.env` (or the shell), then run
 `vp run server#admin:create`. It creates the admin, or promotes/resets the account with that
 email. Clear the password from `.env` afterwards.
 
+## Optional services
+The submission ships no keys. The core app (feed, search, editor, messaging) runs on local Postgres with only
+`JWT_SECRET` set. The services below are optional; add your own free key or a local AI server to `.env`, then restart
+the server. Never commit `.env`.
+
+| Feature | Env vars | When unset | To enable |
+|---|---|---|---|
+| Unsplash images (editor picker) | `UNSPLASH_ACCESS_KEY` | `/api/unsplash` answers 503 "Unsplash is not configured" | Free key from the Unsplash developer site |
+| Jamendo music (music chip) | `JAMENDO_CLIENT_ID` | Music search answers 503 "Music search is not configured" | Free client id from the Jamendo developer site |
+| AI aids (outline, rewrite, shorten, quiz: UC30, UC31) | `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (all three), `AI_DISABLED=true` as the kill switch | `/api/ai` answers 404 and the editor hides the AI aids | Any OpenAI-compatible server, or a local one below |
+| Upload storage | `STORAGE_DRIVER` (`local` or `r2`), `STORAGE_DIR`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Uploads go to the local `uploads/` folder | Local disk needs nothing; `r2` is for a deployed copy and needs all four `R2_*` values |
+| Error tracking | `SENTRY_DSN` | Off; nothing is sent | Your own Sentry DSN (optional) |
+
+Local AI with no cloud key: run Ollama or LM Studio and point the three AI vars at it. The server requires a
+non-empty `AI_API_KEY`, but a local server ignores it, so use any placeholder.
+
+```sh
+# Ollama (after: ollama pull llama3.2)
+AI_BASE_URL=http://localhost:11434/v1
+AI_API_KEY=ollama
+AI_MODEL=llama3.2
+# LM Studio: AI_BASE_URL=http://localhost:1234/v1 and AI_MODEL set to the loaded model's name
+```
+The server sends `POST {AI_BASE_URL}/chat/completions` with `response_format: json_object`, so pick a model that
+supports JSON output. `AI_BASE_URL` must be `https://` only when `NODE_ENV=production`.
+
 ## Commands
 Tasks in the `vite.config.ts` files are cached: a rerun with unchanged inputs replays the result. Each one builds
 `@notalah/shared` first (also cached). Server tests are never cached, since they depend on the database.

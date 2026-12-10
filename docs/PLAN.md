@@ -68,6 +68,7 @@ gantt
 - **Feed re-measured before UAT (#197, ADR 0117):** realistic ~71-note demo seed and a held-out partition; replay
   ranked 2.27 vs newest-first 1.91 (dev), 2.39 vs 1.35 (held-out, inflated by one module, see the ADR); ranking unchanged, module-in-M left to the owner (#199).
 - **Editor UX fixes (#210, ADR 0121):** hashtag suggestions, browsable music picker, code language dropdown removed.
+- **Local-first optional services (#237):** README "Optional services" table, local OpenAI-compatible AI endpoint documented and request-shape tested (AI-TC58), inline "not configured" notices in the client.
 - **Meeting #3** (11 Dec, the 3rd FYP meeting and the 6th overall): demo and interim UAT results; logged on PG Bank.
 
 ## Phase 3: Report (3-13 Dec, alongside Phases 1 and 2) - in progress

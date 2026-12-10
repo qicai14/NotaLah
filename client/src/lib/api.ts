@@ -69,6 +69,10 @@ export async function postFile<T>(path: string, file: File): Promise<T> {
   return data.asset as T;
 }
 
+export const NOT_CONFIGURED = 'Not configured in this build';
+export const isNotConfigured = (e: unknown) =>
+  e instanceof ApiError && e.status === 503 && /not configured/i.test(e.message);
+
 export function errorText(e: unknown): string {
   if (e instanceof ApiError) return Object.values(e.errors ?? {})[0] || e.message;
   return 'Could not reach the server. Please try again.';

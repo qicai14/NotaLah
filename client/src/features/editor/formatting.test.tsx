@@ -257,4 +257,19 @@ describe('code block toolbar', () => {
     expect(first<'code'>()).toMatchObject({ language: 'sql', theme: 'light' });
     expect(valid()).toBe(true);
   });
+
+  it('CLI-TC128: photo search says "Not configured in this build" for the no-key 503, not for a busy one', async () => {
+    let body = { error: 'Unsplash is not configured' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => json(body, 503)),
+    );
+    render(<PhotosPanel />);
+    type('Search free photos', 'server');
+    fireEvent.submit(screen.getByRole('search'));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Not configured in this build'));
+    body = { error: 'Unsplash is busy. Try again later' };
+    fireEvent.submit(screen.getByRole('search'));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Photo search is not available right now.'));
+  });
 });

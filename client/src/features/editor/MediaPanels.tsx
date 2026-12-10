@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { Button } from '@/components/ui/button';
 import { isIdle, onActivity } from '@/lib/activity';
-import { api, apiOrigin, ApiError, errorText, postFile } from '@/lib/api';
+import { api, apiOrigin, ApiError, errorText, isNotConfigured, NOT_CONFIGURED, postFile } from '@/lib/api';
 import { usePaged } from '@/lib/usePaged';
 import { cn } from '@/lib/utils';
 import type { VideoStatus } from '@/types';
@@ -192,6 +192,7 @@ export function PhotosPanel({ onAdd }: { onAdd?: () => void }) {
       setPage(p);
     } catch (e) {
       if (ticket !== latest.current) return;
+      if (isNotConfigured(e)) return setError(NOT_CONFIGURED);
       setError(e instanceof ApiError && e.status === 503 ? 'Photo search is not available right now.' : errorText(e));
     } finally {
       if (ticket === latest.current) setBusy(false);

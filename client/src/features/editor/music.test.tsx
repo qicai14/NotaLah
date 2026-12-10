@@ -78,6 +78,16 @@ const searchFor = async (text: string) => {
 const urlOf = (n = 0) => String(fetchMock.mock.calls[n][0]);
 
 describe('Music panel (R9)', () => {
+  it('MUS-TC24: the no-key 503 reads "Not configured in this build"; a paused 503 keeps its own message', async () => {
+    fetchMock.mockImplementation(() => json({ error: 'Music search is not configured' }, 503));
+    render(<MusicPanel />);
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Not configured in this build'));
+    cleanup();
+    fetchMock.mockImplementation(() => json({ error: 'Music search is paused' }, 503));
+    render(<MusicPanel />);
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Music search is paused. Try again later.'));
+  });
+
   it('MUS-TC10: searches instrumental by default, previews only on tap, picks a track and sets the volume', async () => {
     render(<MusicPanel />);
     expect((screen.getByLabelText('Instrumental only') as HTMLInputElement).checked).toBe(true);
