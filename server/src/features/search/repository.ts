@@ -1,5 +1,5 @@
 import { type KeysetPage, toPage } from '../../lib/keyset';
-import { pool } from '../../lib/pool';
+import { inTransaction, pool } from '../../lib/pool';
 import { VALID_VERIFICATIONS, VISIBLE, countsCol } from '../notes/repository';
 import { approvedLecturer, blockedWith, countingLecturer } from '../users/repository';
 import { RANKING } from '../ranking/config';
@@ -48,11 +48,14 @@ const verifiedAtCutoff = (byLecturer = false) =>
 export async function matchNotes(viewerId: number, q: string, f: NoteFilters, cutoff: Date): Promise<NoteMatch[]> {
   const tag = q.startsWith('#') ? q.slice(1).toLowerCase() : null;
   const text = tag ?? q;
-  const { rows } = await pool.query<NoteMatch>(
-    `WITH mods AS (SELECT mod_id FROM "MODULE_T"
+  // JIT compiles this plan on every call (about 50 ms at 10x) and never pays it back (ADR 0126).
+  const { rows } = await inTransaction(async (c) => {
+    await c.query('SET LOCAL jit = off');
+    return c.query<NoteMatch>(
+      `WITH mods AS (SELECT mod_id FROM "MODULE_T"
                    WHERE mod_code ILIKE $3 || '%' OR mod_name ILIKE '%' || $3 || '%' OR mod_programme ILIKE '%' || $3 || '%'),
-     candidates AS (
-       SELECT p.pst_id, ts_rank_cd(p.pst_search_doc, websearch_to_tsquery('english', $2), $4) AS "textRank"
+     prefiltered AS (
+       SELECT p.pst_id
        FROM "POST_T" p JOIN "USER_T" u ON u.usr_id = p.pst_usr_id
        WHERE p.pst_status = 'published' AND p.pst_published_at <= $11::TIMESTAMPTZ AND ${VISIBLE}
          AND ${tag === null ? TEXT_MATCH : TAG_MATCH}
@@ -61,26 +64,33 @@ export async function matchNotes(viewerId: number, q: string, f: NoteFilters, cu
          AND ($7::DATE IS NULL OR p.pst_published_at >= $7::DATE::TIMESTAMP AT TIME ZONE $9)
          AND ($8::DATE IS NULL OR p.pst_published_at < ($8::DATE + 1)::TIMESTAMP AT TIME ZONE $9)
          AND ($10::INT IS NULL OR p.pst_mod_id = $10)
+       ORDER BY ts_rank(p.pst_search_doc, websearch_to_tsquery('english', $2), 16) DESC, p.pst_published_at DESC, p.pst_id DESC
+       LIMIT $13),
+     candidates AS (
+       SELECT p.pst_id, ts_rank_cd(p.pst_search_doc, websearch_to_tsquery('english', $2), $4) AS "textRank"
+       FROM prefiltered f JOIN "POST_T" p ON p.pst_id = f.pst_id
        ORDER BY "textRank" DESC, p.pst_published_at DESC, p.pst_id DESC
        LIMIT $12)
      SELECT p.pst_id AS "id", p.pst_published_at AS "publishedAt", c."textRank",
             ${countsCol('$11::TIMESTAMPTZ')}, ${verifiedAtCutoff()} AS "verified", ${countingLecturer('u')} AS "lecturerAuthor"
      FROM candidates c JOIN "POST_T" p ON p.pst_id = c.pst_id JOIN "USER_T" u ON u.usr_id = p.pst_usr_id`,
-    [
-      viewerId,
-      text,
-      literal(text),
-      RANKING.searchRankNormalization,
-      f.lecturer === 'any',
-      typeof f.lecturer === 'number' ? f.lecturer : null,
-      f.from,
-      f.to,
-      CAMPUS_TIME_ZONE,
-      f.moduleId,
-      cutoff,
-      RANKING.searchCandidateLimit,
-    ],
-  );
+      [
+        viewerId,
+        text,
+        literal(text),
+        RANKING.searchRankNormalization,
+        f.lecturer === 'any',
+        typeof f.lecturer === 'number' ? f.lecturer : null,
+        f.from,
+        f.to,
+        CAMPUS_TIME_ZONE,
+        f.moduleId,
+        cutoff,
+        RANKING.searchCandidateLimit,
+        RANKING.searchPrefilterLimit,
+      ],
+    );
+  });
   return rows;
 }
 

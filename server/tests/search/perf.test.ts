@@ -5,7 +5,7 @@ import { app } from '../../src/app';
 import { pool } from '../../src/lib/pool';
 import { asUser, truncateAll } from '../helpers';
 
-// SRCH-TC10 (NFR1). Seeds 10,000 notes, so it runs only on request: SEARCH_PERF=1 npx vitest run tests/search/perf.test.ts
+// SRCH-TC10 (NFR1). Seeds 10,000 notes (about 45 s), part of the default server suite since 11 Dec.
 const NOTES = 10_000;
 const WORDS =
   `database normalisation third normal form index query join transaction deadlock kernel thread process scheduler
@@ -135,7 +135,7 @@ function queries(termId: number): Record<string, string>[] {
   return [...base, ...base.map((q) => ({ ...q, signedIn: '1' }))];
 }
 
-describe.skipIf(!process.env.SEARCH_PERF)('Search latency (NFR1)', () => {
+describe('Search latency (NFR1)', () => {
   beforeAll(seed, 600_000);
   afterAll(async () => {
     await truncateAll();
