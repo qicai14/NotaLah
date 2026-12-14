@@ -36,6 +36,9 @@ const BASE = {
 // Sequence diagrams are already orthogonal, so only these types get a config.
 const ORTHOGONAL = /^\s*(flowchart|graph|classDiagram|erDiagram|stateDiagram)/;
 // Mermaid 12 bundles ELK, whose routes are orthogonal; its default for these types, named here so it stays so.
+// Longest side of a PNG in px: above this, headless Chrome silently leaves tiles of the screenshot blank.
+const MAX_PNG = 8000;
+
 const ATTEMPTS = [
   ['elk', { layout: 'elk', flowchart: { ...FLOWCHART, curve: 'linear' } }],
   ['step', { layout: 'dagre', flowchart: { ...FLOWCHART, curve: 'step' } }],
@@ -153,7 +156,15 @@ async function main() {
         console.log(`${name}: FAILED ${error}`);
         continue;
       }
-      await page.setViewportSize({ width: result.width, height: result.height });
+      // The page is 2x, so the SVG is shown smaller where twice its size would pass the cap.
+      const shrink = Math.min(1, MAX_PNG / (2 * Math.max(result.width, result.height)));
+      const view = { width: Math.floor(result.width * shrink), height: Math.floor(result.height * shrink) };
+      await page.evaluate(({ width, height }) => {
+        const el = document.querySelector('#d > svg');
+        el.setAttribute('width', width);
+        el.setAttribute('height', height);
+      }, view);
+      await page.setViewportSize(view);
       await page.locator('#d > svg').screenshot({ path: path.join(out, `${name}.png`) });
       writeFileSync(path.join(svgOut, `${name}.svg`), result.svg);
       counts[result.mode] = (counts[result.mode] ?? 0) + 1;

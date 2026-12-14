@@ -49,6 +49,14 @@ describe('check-diagrams', () => {
       expect(bad).toContain('clipped by the viewBox: "Clipped"');
       expect(bad).toContain('overlaps an edge: "Struck"');
       expect(bad).toContain('overlaps a label: "Stacked"');
+      await checkSvg(page, svg(node));
+      const white = await page.screenshot({ clip: { x: 0, y: 0, width: 300, height: 100 } });
+      await page.setContent('<body></body>');
+      const blank = await page.screenshot({ clip: { x: 0, y: 0, width: 300, height: 100 } });
+      expect(await checkSvg(page, svg(node), false, white)).not.toContain(
+        '1 labels are blank in the PNG, such as "Ok"',
+      );
+      expect(await checkSvg(page, svg(node), false, blank)).toEqual(['1 labels are blank in the PNG, such as "Ok"']);
       expect(bad.at(-1)).toMatch(/^font prints at /);
     } finally {
       await browser.close();

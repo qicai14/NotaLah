@@ -1,4 +1,4 @@
-// Readability check for rendered diagrams: labels overlapping a foreign shape or edge, labels clipped by the viewBox,
+// Readability check for rendered diagrams: labels missing from the PNG (Chrome drops tiles of huge screenshots), labels overlapping a foreign shape or edge, labels clipped by the viewBox,
 // and text that would print under 8 pt when the diagram fills the report's 150 mm x 210 mm text area.
 // Usage: node scripts/check-diagrams.mjs [--waivers file.json] [svg|dir ...]   (default docs/chapter4/diagrams/svg)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -17,15 +17,42 @@ export function printedPt(px, width, height, [across, down] = PORTRAIT) {
   return (px * Math.min(across / width, down / height) * 72) / 25.4;
 }
 
-export async function checkSvg(page, svg, part = false) {
+export async function checkSvg(page, svg, part = false, png) {
   await page.setContent(`<body style="margin:0">${svg}</body>`);
-  const { width, height, fontPx, problems } = await page.evaluate(inspect);
+  const { width, height, fontPx, problems, rects } = await page.evaluate(inspect);
+  if (png) {
+    const blank = await page.evaluate(blankLabels, { data: png.toString('base64'), rects, width });
+    if (blank.length) problems.push(`${blank.length} labels are blank in the PNG, such as "${blank[0]}"`);
+  }
   const pt = Math.max(...(part ? [PORTRAIT, LANDSCAPE] : [PORTRAIT]).map((a) => printedPt(fontPx, width, height, a)));
   if (pt < MIN_PT) problems.push(`font prints at ${pt.toFixed(1)} pt (${width}x${height})`);
   return problems;
 }
 
-/* global document, getComputedStyle, NodeFilter, DOMPoint */
+/* global document, getComputedStyle, NodeFilter, DOMPoint, createImageBitmap, OffscreenCanvas, fetch */
+// A label has ink where its pixels differ in brightness; a dropped tile is flat.
+async function blankLabels({ data, rects, width }) {
+  const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+  const scale = image.width / width;
+  return rects
+    .filter((r) => {
+      const w = Math.max(1, Math.floor((r.right - r.left) * scale));
+      const h = Math.max(1, Math.floor((r.bottom - r.top) * scale));
+      const context = new OffscreenCanvas(w, h).getContext('2d');
+      context.drawImage(image, r.left * scale, r.top * scale, w, h, 0, 0, w, h);
+      const pixels = context.getImageData(0, 0, w, h).data;
+      let low = 255;
+      let high = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const light = pixels[i + 3] ? pixels[i + 1] : 255;
+        low = Math.min(low, light);
+        high = Math.max(high, light);
+      }
+      return high - low < 40;
+    })
+    .map((r) => r.text);
+}
+
 function inspect() {
   const svg = document.querySelector('svg');
   const view = svg.viewBox.baseVal;
@@ -119,7 +146,14 @@ function inspect() {
     );
     if (onEdge) problems.push(`overlaps an edge: "${l.text}"`);
   }
-  return { width, height, fontPx: Math.min(...labels.map((l) => l.px)), problems };
+  const rects = labels.map(({ text, left, right, top, bottom }) => ({
+    text,
+    left: left - frame.left,
+    right: right - frame.left,
+    top: top - frame.top,
+    bottom: bottom - frame.top,
+  }));
+  return { width, height, fontPx: Math.min(...labels.map((l) => l.px)), problems, rects };
 }
 
 async function main() {
@@ -143,7 +177,11 @@ async function main() {
       const name = path.basename(file, '.svg');
       // A part exists to be legible, so the catch-all waiver does not cover it.
       const part = /_part\d/.test(name);
-      const problems = await checkSvg(page, readFileSync(file, 'utf8'), part);
+      // The render writes the PNG beside the SVG, or to ../png for Chapter 4's own folders.
+      const png = [path.dirname(file), path.join(path.dirname(file), '../png')]
+        .map((dir) => path.join(dir, `${name}.png`))
+        .find((candidate) => existsSync(candidate));
+      const problems = await checkSvg(page, readFileSync(file, 'utf8'), part, png && readFileSync(png));
       const waiver = waivers[name] ?? (part ? undefined : waivers['*']);
       const open = waiver ? problems.filter((p) => !new RegExp(waiver.match).test(p)) : problems;
       counts[open.length ? 'failed' : problems.length ? 'waived' : 'clean']++;
