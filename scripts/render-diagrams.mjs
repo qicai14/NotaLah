@@ -19,6 +19,8 @@ const BASE = {
   securityLevel: 'loose',
   themeVariables: { fontSize: '22px' },
   flowchart: FLOWCHART,
+  er: { nodeSpacing: 25, rankSpacing: 20, diagramPadding: 4 },
+  class: { nodeSpacing: 25, rankSpacing: 45, diagramPadding: 8 },
   // No wrap: mermaid sizes wrapped messages too small, so they run into the arrows.
   sequence: {
     wrap: false,
@@ -47,6 +49,30 @@ export function blocksOf(markdown) {
   return [...markdown.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) => m[1]);
 }
 
+// One block per group of a diagram too big to read whole: the group's boxes in full, plus each link on the side of
+// its child (the arrow's tail for class dependencies), so every link is drawn once and other boxes are bare names.
+export function partsOf(code, groups) {
+  const [header] = code.trim().split('\n');
+  const bodies = new Map([...code.matchAll(/^ {2}(?:class )?(\w+) \{\r?\n[\s\S]*?^ {2}\}/gm)].map((m) => [m[1], m[0]]));
+  const links = [...code.matchAll(/^ {2}(\w+)(?: "[^"]*")? (\S+) (?:"[^"]*" )?(\w+)(?: :.*)?$/gm)].map(
+    ([line, from, arrow, to]) => ({ line, owner: arrow.endsWith('>') ? from : to }),
+  );
+  const grouped = Object.values(groups).flat();
+  const missing = [...bodies.keys()].filter((name) => !grouped.includes(name));
+  const unknown = grouped.filter((name) => !bodies.has(name));
+  if (missing.length || unknown.length)
+    throw new Error(`parts: ungrouped ${missing.join()}; unknown ${unknown.join()}`);
+  return Object.entries(groups).map(([title, names]) => ({
+    title,
+    code: [
+      header,
+      '  direction LR',
+      ...names.map((name) => bodies.get(name)),
+      ...links.filter((l) => names.includes(l.owner)).map((l) => l.line),
+    ].join('\n'),
+  }));
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -70,6 +96,14 @@ async function main() {
     const base = ALIASES[path.basename(f, '.md')] ?? path.basename(f, '.md');
     return blocks.map((code, i) => ({ code, name: blocks.length > 1 ? `${base}_${i + 1}` : base }));
   });
+  const parts = JSON.parse(readFileSync(path.join(diagrams, 'parts.json'), 'utf8'));
+  for (const { name, code } of sources.slice()) {
+    if (!parts[name]) continue;
+    partsOf(code.replaceAll('\r', ''), parts[name]).forEach((part, i) => {
+      const slug = part.title.toLowerCase().replace(/[^a-z]+/g, '-');
+      sources.push({ code: part.code, part: true, name: `${name}_part${i + 1}_${slug}` });
+    });
+  }
   values.names?.split(',').forEach((name, i) => (sources[i].name = name));
 
   const dist = path.join(root, 'node_modules/mermaid/dist');
@@ -89,15 +123,25 @@ async function main() {
     });
     await page.goto('http://mmd.test/');
 
-    for (const { name, code } of sources) {
+    for (const { name, code, part } of sources) {
       const attempts = ORTHOGONAL.test(code) ? ATTEMPTS : ATTEMPTS.slice(-1);
       let result;
       let error;
       for (const [mode, config] of attempts) {
         try {
           // Class members are wrapped mid-signature at the larger font, so class diagrams keep mermaid's own.
-          const themeVariables = /^\s*classDiagram/.test(code) ? {} : BASE.themeVariables;
-          result = await page.evaluate(renderInPage, { code, config: { ...BASE, ...config, themeVariables } });
+          const isClass = /^\s*classDiagram/.test(code);
+          const themeVariables = isClass ? {} : BASE.themeVariables;
+          // A part must reach 8 pt, so its smallest labels (cardinalities, relationship names) match its other text.
+          const themeCSS = !part
+            ? ''
+            : isClass
+              ? '.edgeTerminals * { font-size: 16px !important; }'
+              : '.edgeLabel * { font-size: 22px !important; }';
+          result = await page.evaluate(renderInPage, {
+            code,
+            config: { ...BASE, ...config, themeVariables, themeCSS },
+          });
           result.mode = ORTHOGONAL.test(code) ? mode : 'as-is';
           break;
         } catch (e) {
@@ -137,6 +181,35 @@ async function renderInPage({ code, config }) {
   el.setAttribute('width', width);
   el.setAttribute('height', height);
   el.style.maxWidth = 'none';
+  // A class cardinality sits a fixed distance from its line's end, often on the next line over: take the nearest spot
+  // clear of every line and other cardinality.
+  const lines = [...el.querySelectorAll('path.relation')].flatMap((p) => {
+    const length = p.getTotalLength();
+    return Array.from({ length: Math.ceil(length / 2) }, (_, i) =>
+      p.getPointAtLength(i * 2).matrixTransform(p.getScreenCTM()),
+    );
+  });
+  const terminals = [...el.querySelectorAll('g.edgeTerminals foreignObject')];
+  const offsets = [-48, -36, -24, -16, -8, 0, 8, 16, 24, 36, 48];
+  const spots = offsets.flatMap((x) => offsets.map((y) => [x, y])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+  for (const terminal of terminals) {
+    const text = terminal.querySelector('p, span') ?? terminal;
+    const free = spots.find(([x, y]) => {
+      terminal.setAttribute('transform', `translate(${x}, ${y})`);
+      const box = text.getBoundingClientRect();
+      // 7 px of air, so a diamond or arrowhead on the line is cleared too.
+      const onLine = lines.some(
+        (p) => p.x > box.left - 7 && p.x < box.right + 7 && p.y > box.top - 7 && p.y < box.bottom + 7,
+      );
+      const onOther = [...el.querySelectorAll('g.node, g.edgeTerminals p, g.edgeLabel p')].some((other) => {
+        if (terminal.contains(other)) return false;
+        const b = other.getBoundingClientRect();
+        return box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top;
+      });
+      return !onLine && !onOther;
+    });
+    if (!free) terminal.removeAttribute('transform');
+  }
   // Edges cross a swimlane's centred title, so it moves to the first stretch of the lane's top that no edge crosses.
   const edgePoints = [...el.querySelectorAll('path.flowchart-link')].flatMap((p) => {
     const length = p.getTotalLength();

@@ -2,30 +2,39 @@ import { existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { describe, expect, it } from 'vite-plus/test';
 import { checkSvg, printedPt } from './check-diagrams.mjs';
-import { blocksOf } from './render-diagrams.mjs';
+import { blocksOf, partsOf } from './render-diagrams.mjs';
 
 const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" font-size="16">${body}</svg>`;
 const node =
   '<g class="node"><rect x="10" y="20" width="100" height="40" fill="#eee"/><text x="20" y="45">Ok</text></g>';
 
 describe('render-diagrams', () => {
-  it('reads every mermaid block, with either line ending', () => {
+  it('OPS-TC40 reads every mermaid block, with either line ending', () => {
     expect(blocksOf('a\n```mermaid\nflowchart TB\n```\n```mermaid\r\nerDiagram\r\n```\n')).toEqual([
       'flowchart TB\n',
       'erDiagram\r\n',
     ]);
   });
+
+  it('OPS-TC40 slices a diagram into parts, each link once on its child side', () => {
+    const code = 'classDiagram\n  class A {\n  }\n  class B {\n  }\n  A "1" -- "0..*" B : has\n  A ..> B : reads\n';
+    const [a, b] = partsOf(code, { one: ['A'], two: ['B'] });
+    expect(a.code).toContain('A ..> B : reads');
+    expect(a.code).not.toContain(': has');
+    expect(b.code).toContain(': has');
+    expect(() => partsOf(code, { one: ['A'] })).toThrow('ungrouped B');
+  });
 });
 
 describe('check-diagrams', () => {
-  it('scales the font to the narrower of the page width and height', () => {
+  it('OPS-TC40 scales the font to the narrower of the page width and height', () => {
     expect(printedPt(16, 850, 100)).toBeGreaterThan(8);
     expect(printedPt(16, 1700, 100)).toBeLessThan(8);
     expect(printedPt(16, 100, 2400)).toBeLessThan(8);
   });
 
   // CI's unit job installs no browser.
-  it.skipIf(!existsSync(chromium.executablePath()))('flags overlap, clipping and small text', async () => {
+  it.skipIf(!existsSync(chromium.executablePath()))('OPS-TC40 flags overlap, clipping and small text', async () => {
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage();

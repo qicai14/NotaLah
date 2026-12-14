@@ -9,14 +9,18 @@ import { chromium } from '@playwright/test';
 const diagrams = path.resolve(import.meta.dirname, '../docs/chapter4/diagrams');
 const MIN_PT = 8;
 
-export function printedPt(px, width, height) {
-  return (px * Math.min(150 / width, 210 / height) * 72) / 25.4;
+// Text area in mm of the report's portrait page and of a landscape one; a split part may go on either.
+const PORTRAIT = [150, 210];
+const LANDSCAPE = [247, 160];
+
+export function printedPt(px, width, height, [across, down] = PORTRAIT) {
+  return (px * Math.min(across / width, down / height) * 72) / 25.4;
 }
 
-export async function checkSvg(page, svg) {
+export async function checkSvg(page, svg, part = false) {
   await page.setContent(`<body style="margin:0">${svg}</body>`);
   const { width, height, fontPx, problems } = await page.evaluate(inspect);
-  const pt = printedPt(fontPx, width, height);
+  const pt = Math.max(...(part ? [PORTRAIT, LANDSCAPE] : [PORTRAIT]).map((a) => printedPt(fontPx, width, height, a)));
   if (pt < MIN_PT) problems.push(`font prints at ${pt.toFixed(1)} pt (${width}x${height})`);
   return problems;
 }
@@ -137,8 +141,10 @@ async function main() {
     const page = await browser.newPage();
     for (const file of files) {
       const name = path.basename(file, '.svg');
-      const problems = await checkSvg(page, readFileSync(file, 'utf8'));
-      const waiver = waivers[name] ?? waivers['*'];
+      // A part exists to be legible, so the catch-all waiver does not cover it.
+      const part = /_part\d/.test(name);
+      const problems = await checkSvg(page, readFileSync(file, 'utf8'), part);
+      const waiver = waivers[name] ?? (part ? undefined : waivers['*']);
       const open = waiver ? problems.filter((p) => !new RegExp(waiver.match).test(p)) : problems;
       counts[open.length ? 'failed' : problems.length ? 'waived' : 'clean']++;
       for (const p of open) console.log(`FAIL ${name}: ${p}`);

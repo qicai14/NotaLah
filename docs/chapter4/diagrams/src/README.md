@@ -3,6 +3,8 @@
 Mermaid text. `node scripts/render-diagrams.mjs` renders each block to `../png/<same name>.png` and `../svg/` (not
 committed) with orthogonal edges; `node scripts/check-diagrams.mjs` then checks the SVGs for overlapped or clipped
 labels and text under 8 pt on the report page. Accepted failures are listed with reasons in `../waivers.json`.
+The class diagram and ERD are too big to read on A4, so the render also writes `*_partN_*` figures from the groups
+in `../parts.json`; a new class or table must be added to a group.
 
 - `00_architecture.md`, `01_use_case.md`, `02_class.md`, `10_erd.md`: structure diagrams.
 - `ucNN_act_<slug>.md` and `ucNN_seq_<slug>.md`: one activity and one sequence diagram per use case, drawn from the
