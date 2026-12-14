@@ -1,0 +1,24 @@
+{
+  "class": {
+    "Users": ["User", "Student", "Lecturer", "Administrator"],
+    "Account types and actions": ["Role", "AccountStatus", "AccountAction"],
+    "Notes": ["Module", "Post", "Slide", "Hashtag"],
+    "Engagement": ["Like", "Comment", "Bookmark", "Interaction"],
+    "Verification and reports": ["Verification", "Report"],
+    "Messaging": ["MessageRequest", "Conversation", "Message"],
+    "Ranking and search": ["RankingService", "RankingConfig", "SearchService"]
+  },
+  "erd": {
+    "Accounts": ["USER_T", "FOLLOW_T", "BLOCK_T", "ACCOUNT_ACTION_T"],
+    "Notes and modules": ["POST_T", "MODULE_T"],
+    "Slides and hashtags": ["SLIDE_T", "HASHTAG_T", "POST_HASHTAG_T"],
+    "Media": ["ASSET_T", "POST_ASSET_T", "VIDEO_JOB_T"],
+    "Likes, bookmarks and feed": ["LIKE_T", "BOOKMARK_T", "INTERACTION_T", "FEED_SNAPSHOT_T"],
+    "Comments and verification": ["COMMENT_T", "COMMENT_LIKE_T", "VERIFICATION_T"],
+    "Reports and annotations": ["REPORT_T", "ANNOTATION_T"],
+    "Sharing and collaboration": ["COLLABORATOR_T", "SHARE_LINK_T", "COLLAB_REQUEST_T"],
+    "Messaging": ["CONVERSATION_T", "CONV_MEMBER_T", "MESSAGE_T", "MESSAGE_REQUEST_T"],
+    "Notifications": ["NOTIFICATION_T"],
+    "Terms, usage and limits": ["TERM_T", "USAGE_COUNTER_T", "RATE_LIMIT_T"]
+  }
+}

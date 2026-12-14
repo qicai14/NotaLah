@@ -1,0 +1,14 @@
+{
+  "*": {
+    "match": "^font prints at [2-7]\\.",
+    "reason": "Under 8 pt: the diagram fills the report's 150 x 210 mm text area; 8 pt would need it split into several figures or a larger page."
+  },
+  "class": {
+    "match": "^font prints at ",
+    "reason": "One figure for every class cannot reach 8 pt on A4; read it by zooming, or split it or use a fold-out page."
+  },
+  "erd": {
+    "match": "^font prints at ",
+    "reason": "One figure for every table cannot reach 8 pt on A4; the schema tables in Section 4.3 repeat its content in body text."
+  }
+}

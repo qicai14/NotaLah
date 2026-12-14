@@ -16,7 +16,7 @@ sequenceDiagram
   MR-->>C: Module list
   C-->>U: Editor with one blank slide
   U->>C: Enter title, pick theme, edit slides, optionally choose module
-  Note over U,C: Autosave runs 2 s after any change to a draft, so module and hashtags may still be missing
+  Note over U,C: Autosave runs 2 s after any change to a draft,<br/>so module and hashtags may still be missing
   loop each hashtag typed
     U->>C: Type a hashtag
     alt invalid characters or more than 5

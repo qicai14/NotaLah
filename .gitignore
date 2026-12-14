@@ -17,4 +17,5 @@ playwright-report/
 test-results/
 server/reports/
 server/.stryker-tmp/
+docs/chapter4/diagrams/svg/
 HANDOFF.md
