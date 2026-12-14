@@ -1,6 +1,6 @@
 ---
 name: autopilot
-description: Runs NotaLah work unattended until a stop time the user gives - a queue file, code tickets one at a time, safe defaults, decisions logged for review, a clean wrap-up at 75% of the 5-hour usage window, the cache kept warm until the window resets, then automatic continuation, and a handover at the end. Use when the user asks to autopilot or to keep working while they are away.
+description: Runs NotaLah work unattended until a stop time the user gives - a queue file, code tickets one at a time, safe defaults, decisions logged for review, a clean wrap-up at about 90% of the 5-hour usage window, the cache kept warm until the window resets, then automatic continuation, and a handover at the end. Use when the user asks to autopilot or to keep working while they are away.
 ---
 
 # Autopilot
@@ -34,7 +34,7 @@ The user is away. Work the queue on safe defaults, never stop abruptly, and leav
 
 ## Usage window (always)
 - Check `get_usage` after every merged item and before starting a new one.
-- **At 75% of the 5-hour window:** start nothing new. Tell running agents to commit a clean stopping point and push.
+- **At about 90% of the 5-hour window:** start nothing new (quality over speed: pace the work to end near the reset). Tell running agents to commit a clean stopping point and push.
   Update the Log and `HANDOVER.md`. Note the reset time from `get_usage`.
 - **Keep the cache warm until the reset:** the user's `cache-tax-plus` mod does this (`/keepwarm`, set to `always`):
   after 50 idle minutes it sends one invisible cache-read ping. Do not schedule pings of your own; they would double
@@ -44,6 +44,9 @@ The user is away. Work the queue on safe defaults, never stop abruptly, and leav
   under "Needs you" and tell the user before they leave. The pings spend from what is left of the window.
 - **Resume:** CronCreate one-shot a few minutes after the reset with "Autopilot resume: read
   ../run-logs/AUTOPILOT_<date>.md and continue the queue". If the cache still went cold, just continue.
+- **Across sessions:** a new scheduled task (`create_scheduled_task`) starts without the owner's Auto permission mode,
+  so it stalls on the first prompt. Continue through tasks the owner pre-created and set to Auto: re-time the next one
+  with `update_scheduled_task`, and disable the rest when the queue is done.
 
 ## Stop
 At the stop time, or when the queue is empty or every item is blocked:

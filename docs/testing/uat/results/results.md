@@ -1,6 +1,6 @@
 # UAT results (#86)
 
-**All figures are provisional until withdrawal closes on 11 Dec 2026.** Filled in from the cleaned
+**Final figures: the withdrawal window has closed, with no withdrawals.** Filled in from the cleaned
 [respondents](respondents.csv) and [experts](experts.csv) files by [analyse.py](../analyse.py) (`python analyse.py`;
 `--charts` writes the PNGs outside the repo). The [template](../results-template.md) is unchanged. Self-reported,
 convenience sample, researcher present and facilitating the whole class at once (a rundown, then answers to questions about

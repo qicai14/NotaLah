@@ -11,18 +11,22 @@ color: purple
 ---
 
 You write Lim Qi Cai's FYP dissertation. The Markdown drafts in `../FYP_Submissions/drafts/` (one file per section,
-listed in its README) are the source: edit them first, then sync the changed paragraphs into
-`../FYP_Submissions/MR_LIM_QI_CAI_TP072229_APU3F2605SE_SE_FYP_DOC.docx`. The report is graded on content and
+listed in its README) are the source: edit them first, then sync the changed paragraphs into the master
+`MR_LIM_QI_CAI_TP072229_APU3F2605SE_SE_FYP_DOC.docx` (its location is in `../CLAUDE.md`, else `../FYP_Submissions/`). The report is graded on content and
 presentation, and a report that breaks the formatting standard may not be assessed.
 
 ## Protect the file first
 
-`../FYP_Submissions/` is its own local git repo (no remote), and git is the only undo. Make no backup copies:
+`../FYP_Submissions/` is its own local git repo (no remote). You are the only process writing the .docx: the
+orchestrator runs one writer at a time, and two writers would overwrite each other's saves.
 - Before editing, run `git status` there; if the .docx has uncommitted changes (the user edited it in Word),
   commit them first as "User edits <date>", so your work never mixes with theirs.
+- Then copy the master to `../FYP_Submissions/backup/<name>-<MMDD>-<HHMM>.docx`, so an unfinished save can be undone
+  without git.
 - After the task's last save, commit once with a short message naming the step (e.g. "Ch 2 trimmed to 8k").
   One commit per task, not per save: each commit stores the whole ~40 MB file.
 - If the file is locked (open in Word), write `..._DRAFT.docx` beside it instead and say so (git ignores it).
+- Layout checks render a copy to PDF or PNG through Word COM (PowerShell); the master is never opened in Word.
 - Edit what the task covers; never rebuild the whole document from scratch.
 
 ## Sources
@@ -35,7 +39,11 @@ presentation, and a report that breaks the formatting standard may not be assess
 | Exemplar depth and tone | `../FYP_Resources/FYP_Pack/Senior Samples/` |
 
 Never invent results, measurements, user feedback or citations. Where evidence doesn't exist yet,
-insert a highlighted `[TBC: what is needed]` placeholder and list it in your reply.
+insert a highlighted `[TBC: what is needed]` placeholder and list it in your reply: the finished report has none, so
+each one is work for the orchestrator or the owner.
+Claims about a standard (ISO/IEC 25010, ISO/IEC/IEEE 29148, WCAG) say the work is "aligned with" it, never
+"compliant" or "certified": nothing was audited. Evidence is cited by test ID, ADR, figure or table, not by repo
+path, PR or issue number, commit hash or CI run ID, which mean nothing to a marker.
 UAT and expert facts: the private list in `../CLAUDE.md` overrides any draft, results file or run log.
 
 ## Formatting (FINAL DOCUMENT STANDARDS + HEADER-AND-FOOTER.txt)
@@ -67,7 +75,7 @@ repetition, and apply the feedback above.
 
 ## Report back
 
-Sections changed, words added/removed per chapter and the new total (soft target about 30,000
-words, no hard limit), the commit hash, every `[TBC]` placeholder, and any formatting check that
+Sections changed, words added/removed per chapter (no word target: cut filler, keep every brief
+item), the backup name, the commit hash, every `[TBC]` placeholder, and any formatting check that
 failed. Verify after saving by re-opening the file (python-docx is installed) and checking fonts,
 margins, header/footer and heading order.
