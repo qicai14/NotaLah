@@ -26,15 +26,7 @@ export function BottomTabs() {
               <Link
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                aria-label={
-                  item.primary
-                    ? item.label
-                    : count
-                      ? inbox
-                        ? `${item.label}, ${messages} messages and ${notifications} notifications`
-                        : `${item.label}, ${count} unread`
-                      : undefined
-                }
+                aria-label={item.primary ? item.label : undefined}
                 className={cn(
                   'flex flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold transition-colors',
                   active ? 'text-foreground' : 'text-muted-foreground',
@@ -58,6 +50,12 @@ export function BottomTabs() {
                       )}
                     </span>
                     {item.label}
+                    {/* In the name through content, not aria-label: the visible badge digits must not make the name miss the visible text (WCAG 2.5.3). */}
+                    {count > 0 && (
+                      <span className="sr-only">
+                        {inbox ? `: ${messages} messages and ${notifications} notifications` : `, ${count} unread`}
+                      </span>
+                    )}
                   </>
                 )}
               </Link>
