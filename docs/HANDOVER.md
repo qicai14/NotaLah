@@ -14,7 +14,7 @@ and the expert review are pending. Phase 3 (report) is in progress in `../FYP_Su
 - Table 5-1 is merged on `report-lane-1203` in FYP_Submissions (ca5237f): 724 IDs, 709 pass, 1 fail (SRCH-TC23, misses
   300 ms), 14 not run. E2E rows are from CI.
 - ADR [0125](adr/0125-one-standard-demo-uat-password.md): one standard demo and UAT password (see
-  [0124](adr/0124-seed-demo-content-on-expert-deployment.md), #229, #230). Next free ADR: 0126.
+  [0124](adr/0124-seed-demo-content-on-expert-deployment.md), #229, #230). Next free ADR: 0127.
 
 ## Open branches and PRs
 None open.

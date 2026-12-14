@@ -23,7 +23,8 @@ const BASE = {
   sequence: {
     wrap: false,
     actorMargin: 25,
-    boxMargin: 5,
+    boxMargin: 12,
+    width: 220,
     messageMargin: 30,
     diagramMarginX: 5,
     diagramMarginY: 5,

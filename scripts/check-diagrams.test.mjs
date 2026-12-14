@@ -34,11 +34,12 @@ describe('check-diagrams', () => {
         page,
         svg(`${node}<text x="95" y="45">Across</text><text x="280" y="90">Clipped</text>
 <path class="flowchart-link" d="M0,85 L200,85" stroke="#000"/><text x="120" y="90">Struck</text>
-<text x="200" y="40" font-size="4">tiny</text>`),
+<text x="124" y="90">Stacked</text><text x="200" y="40" font-size="4">tiny</text>`),
       );
       expect(bad).toContain('overlaps a shape: "Across"');
       expect(bad).toContain('clipped by the viewBox: "Clipped"');
       expect(bad).toContain('overlaps an edge: "Struck"');
+      expect(bad).toContain('overlaps a label: "Stacked"');
       expect(bad.at(-1)).toMatch(/^font prints at /);
     } finally {
       await browser.close();

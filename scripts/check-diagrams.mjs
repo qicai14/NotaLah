@@ -57,7 +57,7 @@ function inspect() {
   };
   const labels = [...svg.querySelectorAll('foreignObject, text:not(.sequenceNumber)')].map(textRect).filter(Boolean);
   const edges = [
-    ...svg.querySelectorAll('.flowchart-link, .relation, .relationshipLine, .messageLine0, .messageLine1'),
+    ...svg.querySelectorAll('.flowchart-link, .relation, .relationshipLine, .messageLine0, .messageLine1, .loopLine'),
   ];
   const shapes = [...svg.querySelectorAll('rect, circle, ellipse, polygon, path')].filter(
     (s) => !s.closest('marker, defs, foreignObject') && !edges.includes(s) && s.getBoundingClientRect().width > 2,
@@ -81,10 +81,20 @@ function inspect() {
     return { id: e.getAttribute('data-id'), points };
   });
 
-  const problems = [];
+  const problems = labels.length ? [] : ['no labels found'];
   for (const l of labels) {
     if (l.left < frame.left - 1 || l.right > frame.right + 1 || l.top < frame.top - 1 || l.bottom > frame.bottom + 1)
       problems.push(`clipped by the viewBox: "${l.text}"`);
+    const box = l.el.tagName === 'foreignObject' && l.el.getBoundingClientRect();
+    if (box && (l.right > box.right + 2 || l.bottom > box.bottom + 2 || l.left < box.left - 2))
+      problems.push(`cut off by its box: "${l.text}"`);
+    const onLabel = labels.some(
+      (m) =>
+        m !== l &&
+        Math.min(l.right, m.right) - Math.max(l.left, m.left) > 2 &&
+        Math.min(l.bottom, m.bottom) - Math.max(l.top, m.top) > 3,
+    );
+    if (onLabel) problems.push(`overlaps a label: "${l.text}"`);
     const owner =
       l.el.closest('g.node, g.edgeLabel, g.cluster, g.edgeTerminals') ??
       (l.el.parentElement === svg ? null : l.el.parentElement);
