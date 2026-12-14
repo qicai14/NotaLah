@@ -40,6 +40,12 @@ export const RANKING = Object.freeze({
   searchRankNormalization: 1,
   /** Notes scored per search: the best this many by text rank, then newest; later matches are not returned (D48). */
   searchCandidateLimit: 500,
+  /**
+   * Matches ranked with ts_rank_cd (ADR 0126): the best this many by the cheaper ts_rank (normalisation 16, which kept
+   * 498 to 500 of the exact top 500 for one-word queries at 10x), then newest. ts_rank_cd on every match cost about
+   * 470 ms when a word matched 18,000 notes; with fewer matches than this the order is unchanged.
+   */
+  searchPrefilterLimit: 1000,
 });
 
 export function assertWeightsSumToOne(weights: Record<string, number> = RANKING.weights): void {
