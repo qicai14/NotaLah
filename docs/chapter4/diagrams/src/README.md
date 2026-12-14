@@ -1,6 +1,8 @@
 # Diagram sources
 
-Mermaid text; the owner renders each file on mermaid.live to `../png/<same name>.png`.
+Mermaid text. `node scripts/render-diagrams.mjs` renders each block to `../png/<same name>.png` and `../svg/` (not
+committed) with orthogonal edges; `node scripts/check-diagrams.mjs` then checks the SVGs for overlapped or clipped
+labels and text under 8 pt on the report page. Accepted failures are listed with reasons in `../waivers.json`.
 
 - `00_architecture.md`, `01_use_case.md`, `02_class.md`, `10_erd.md`: structure diagrams.
 - `ucNN_act_<slug>.md` and `ucNN_seq_<slug>.md`: one activity and one sequence diagram per use case, drawn from the

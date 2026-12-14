@@ -120,7 +120,7 @@ sequenceDiagram
   A->>W: wake
   W->>DB: claim oldest job (FOR UPDATE SKIP LOCKED, 2 min lease)
   W->>S: get original
-  W->>W: ffmpeg (stream-copy or ≤720p re-encode)
+  W->>W: ffmpeg<br/>(stream-copy<br/>or ≤720p re-encode)
   W->>S: put MP4 + WebP poster
   W->>DB: asset ready, job done
   W->>S: delete original
