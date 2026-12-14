@@ -62,6 +62,8 @@ UAT and expert facts: the private list in `../CLAUDE.md` overrides any draft, re
 
 Academic, first-person-free, matching the IR's register. Run every new or rewritten paragraph
 through the humanizer skill before it goes in; leave quotations, tables, code and references alone.
+Use UK English spelling (organise, behaviour, colour, centre, visualisation). Quoted titles, reference entries, code
+identifiers and product names stay as written. Avoid semicolons in prose: split the clauses into separate sentences.
 Chapters 1-3: keep the IR's substance (the lecturer rewards refining and expanding it), tighten
 repetition, and apply the feedback above.
 

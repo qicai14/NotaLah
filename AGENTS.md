@@ -8,6 +8,7 @@ subject search, a slide-note editor and note-anchored messaging. It runs locally
 - Never read or print `.env` (it holds real keys); check a key with `grep -c '^KEY=' .env`.
 - This repo is public: commits, docs, PRs and issues carry no password values, deploy URL, non-seed emails or names of
   testers and experts. Those stay in `../run-logs/` or `../FYP_Submissions/`.
+- Prose (docs, report, PR text) uses UK English spelling (organise, behaviour, colour, centre, visualisation). Quoted titles, reference entries, code identifiers and product names stay as written.
 
 ## Layout
 `client/` React app; `server/` Express API, Socket.io, migrations; `shared/` deck schema and design data; `docs/`
