@@ -1,4 +1,4 @@
-# 0126 - Diagrams rendered by script with Mermaid 12 (14 Dec 2026)
+# 0127 - Diagrams rendered by script with Mermaid 12 (14 Dec 2026)
 
 - **Context:** Chapter 4 diagrams were rendered by hand on mermaid.live with curved edges and overlapped labels.
 - **Decision:** `scripts/render-diagrams.mjs` renders every source with Mermaid 12 (ELK layout, orthogonal edges) and

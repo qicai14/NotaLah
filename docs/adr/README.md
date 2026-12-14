@@ -39,4 +39,8 @@ in 0098), [0112](0112-search-300ms-stretch-target-not-met.md) search 300 ms stre
 [0123](0123-plain-email-and-lecturer-faculty.md) plain Email labels; lecturers choose a faculty (FR34),
 [0124](0124-seed-demo-content-on-expert-deployment.md) seed demo content on the expert deployment (amends 0116),
 [0125](0125-one-standard-demo-uat-password.md) one standard demo and UAT password (extends 0124),
+<<<<<<< HEAD
 [0126](0126-mermaid-12-scripted-diagram-renders.md) diagrams rendered by script with Mermaid 12.
+=======
+[0126](0126-two-stage-search-ranking.md) two-stage search text ranking and no JIT for the search query (changes 0090, 0112).
+>>>>>>> origin/main

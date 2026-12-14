@@ -20,7 +20,7 @@ describe('R8 UI phone inbox badge', () => {
         <BottomTabs />
       </MemoryRouter>,
     );
-    const tab = screen.getByRole('link', { name: 'Inbox, 3 messages and 2 notifications' });
+    const tab = screen.getByRole('link', { name: 'Inbox: 3 messages and 2 notifications' });
     expect(tab.textContent).toContain('5');
   });
 
