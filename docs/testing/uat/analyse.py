@@ -6,7 +6,6 @@ Usage:  python analyse.py            # figures only (standard library)
 
 Reads results/respondents.csv and results/experts.csv. An empty or unparseable
 cell is never filled in: it is skipped and listed under "Data checks".
-All figures are provisional until the withdrawal window closes (11 Dec 2026).
 """
 
 import argparse
@@ -196,7 +195,7 @@ MEASURES = [
 
 def report(rows, d, experts):
     n = d["n"]
-    print("ALL FIGURES PROVISIONAL until withdrawal closes on 11 Dec 2026. Self-reported; convenience sample; facilitator present.")
+    print("Final figures (the withdrawal window has closed). Self-reported; convenience sample; facilitator present.")
     print(f"Rows read: {n} respondents, {len(experts)} expert(s). sessions.csv is empty by design (session matching skipped; D1_first from the form).\n")
 
     print("== Background (B1 to B4), n per question ==")
@@ -357,7 +356,6 @@ def charts(rows, d, out):
     BLUE, ORANGE, GREY, GREEN, BLACK = "#0072B2", "#E69F00", "#999999", "#009E73", "#222222"
     LIKERT = ["#E66101", "#FDB863", "#E0E0E0", "#B2ABD2", "#5E3C99"]  # ColorBrewer PuOr: colour-blind safe diverging
     dr = d["drows"]
-    prov = "Provisional until 11 Dec 2026"
 
     def save(fig, name):
         fig.savefig(out / name, bbox_inches="tight")
@@ -375,7 +373,6 @@ def charts(rows, d, out):
     ax.set_ylabel("Respondents")
     ax.set_title(f"SUS scores (n={len(sus)}, SD {sd(sus):.1f}, range {min(sus):g} to {max(sus):g})")
     ax.legend(frameon=False)
-    fig.text(0.99, -0.02, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "01_sus_distribution.png")
 
     # 2 ranked vs chrono means
@@ -392,7 +389,6 @@ def charts(rows, d, out):
         ax.set_title(t, fontsize=10)
         ax.set_ylim(*lim)
     fig.suptitle(f"Ranked vs newest-first: means with SD (n={len(dr)}, students and educators)", fontweight="bold")
-    fig.text(0.99, -0.02, prov, ha="right", fontsize=8, color=GREY)
     fig.tight_layout()
     save(fig, "02_ranked_vs_newest_means.png")
 
@@ -414,7 +410,6 @@ def charts(rows, d, out):
     ax.set_title(f"Paired comparison per respondent (n={len(dr)})")
     ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     ax.set_xlim(-12, 22)
-    fig.text(0.99, -0.3, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "03_ranked_vs_newest_paired.png")
 
     # 4 E1 to E6 stacked Likert
@@ -435,7 +430,6 @@ def charts(rows, d, out):
     ax.set_xlabel("% of respondents (1 = strongly disagree, 5 = strongly agree)")
     ax.set_title(f"Acceptance ratings E1 to E6 (n={d['n']})")
     ax.legend(title="Rating", ncol=5, frameon=False, loc="upper center", bbox_to_anchor=(0.4, -0.16))
-    fig.text(0.01, -0.12, prov, ha="left", fontsize=8, color=GREY)
     save(fig, "04_acceptance_likert.png")
 
     # 5 task completion
@@ -462,7 +456,6 @@ def charts(rows, d, out):
 
     ax.legend(handles=[Patch(color=pal[k], label=ROLE_LABEL[k]) for k in pal], frameon=False, ncol=3, loc="upper center",
               bbox_to_anchor=(0.5, -0.1), fontsize=8)
-    fig.text(0.99, -0.08, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "05_task_completion.png")
 
     # 6 D7 preference
@@ -476,7 +469,6 @@ def charts(rows, d, out):
     ax.set_ylabel("Respondents")
     ax.set_ylim(0, max(vals) * 1.18)
     ax.set_title(f"Preferred list for finding study notes (D7, n={sum(vals)})")
-    fig.text(0.99, -0.04, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "06_d7_preference.png")
 
     # 7 role
@@ -489,7 +481,6 @@ def charts(rows, d, out):
     ax.invert_yaxis()
     ax.set_xlabel("Respondents")
     ax.set_title(f"Respondents by role during testing (n={d['n']})")
-    fig.text(0.99, -0.06, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "07_background_role.png")
 
     # 8 programme
@@ -501,7 +492,6 @@ def charts(rows, d, out):
         ax.text(v + 0.15, i, str(v), va="center")
     ax.set_xlabel("Respondents")
     ax.set_title(f"Programme or field (n={sum(prog.values())})")
-    fig.text(0.99, -0.06, prov, ha="right", fontsize=8, color=GREY)
     save(fig, "08_background_programme.png")
     print(f"Charts written to {out}")
 
