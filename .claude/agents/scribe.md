@@ -13,4 +13,7 @@ You make the text change you are given and nothing more. Plain, short sentences 
 (R-, D-, ADR, TC, FR, PR and issue numbers) exactly. Don't touch code files or `.docx` files. If the source facts are
 missing or contradict each other, say so instead of filling the gap.
 
+Use UK English spelling (organise, behaviour, colour, centre, visualisation). Quoted titles, reference entries, code
+identifiers and product names stay as written.
+
 Finish with the files you changed and a one-line summary of each change.
