@@ -7,22 +7,15 @@ React + Vite + Tailwind client, Express 5 + TypeScript server, PostgreSQL 17 (Do
 (`packageManager` in `package.json`), so neither needs a separate install.
 
 ## Setup
+With Docker Desktop running (PowerShell or any shell):
+
 ```sh
 cp .env.example .env        # then set JWT_SECRET to a long random string
 vp install                  # pnpm install, plus the git pre-commit hook
-vp run db:up                # Postgres on localhost:5433 (databases notalah and notalah_test)
-vp run server#db:migrate
-vp run dev                  # builds shared, then shared watch + server :4000 + client :5173 (proxies /api)
-```
-Check: `curl http://localhost:4000/api/health/db` returns `{"status":"ok","db":"up"}`.
-
-### Demo
-After `.env` and `vp install` above, with Docker Desktop running (PowerShell or any shell):
-
-```sh
 vp run demo:reset           # starts Postgres, then wipes and seeds the demo database notalah_demo
 vp run demo                 # the app on notalah_demo: http://localhost:5173 (stop any other vp run dev first)
 ```
+Check: `curl http://localhost:4000/api/health/db` returns `{"status":"ok","db":"up"}`.
 The seed gives 79 published notes in the feed (14 showcase notes are tagged `uat`) and these logins:
 
 | Role | Email | Password |
@@ -33,8 +26,17 @@ The seed gives 79 published notes in the feed (14 showcase notes are tagged `uat
 
 The demo uses `UAT_PASSWORD` from `.env` for every role. Without it the seed falls back to the per-role default
 (`${role}123`) outside production. `vp run demo:reset` erases everything in `notalah_demo` and
-never touches the dev database `notalah`; it refuses a `DATABASE_URL` that is not on this machine. Plain
-`vp run dev` still uses `notalah`. Details: [docs/testing/uat/README.md](docs/testing/uat/README.md).
+never touches the dev database `notalah`; it refuses a `DATABASE_URL` that is not on this machine. Details: [docs/testing/uat/README.md](docs/testing/uat/README.md).
+
+### Development database
+To run or show the app, use `vp run demo`. `vp run dev` is for development: it uses the separate, unseeded database
+`notalah`, which `demo:reset` never touches.
+
+```sh
+vp run db:up                # Postgres on localhost:5433 (databases notalah and notalah_test)
+vp run server#db:migrate
+vp run dev                  # builds shared, then shared watch + server :4000 + client :5173 (proxies /api)
+```
 
 ### First administrator
 Admins cannot self-register (D6). Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12+ chars, upper, lower case
