@@ -28,6 +28,6 @@ PostgreSQL, Socket.io, JWT, Passport.js) is kept. Requirements: [`SPEC.md`](SPEC
 | Architecture rules | dependency-cruiser 18.9.0 inside `vp run check` | [0110](adr/0110-dependency-cruiser-architecture-rules.md) |
 | CI | GitHub Actions on Node 24: `ci.yml` (verify, cage, crap, mutation, audit), `mutation-nightly.yml`, `purge.yml` | D39 |
 | Deployment (optional, off) | `Dockerfile` (Vite+ image), `render.yaml` (Render), Cloudflare Pages Function proxy in `client/functions/`, `deploy.yml` | [0108](adr/0108-local-first-demo-deploy-optional.md), D74, D77, D82 |
-| Local demo | Docker Postgres (`vp run db:up`) and `vp run dev` (Vite on :5173 proxying to Express on :4000) | [0108](adr/0108-local-first-demo-deploy-optional.md) |
+| Local demo | Docker Postgres, `vp run demo:reset` then `vp run demo` (Vite on :5173 proxying to Express on :4000) | [0108](adr/0108-local-first-demo-deploy-optional.md) |
 
 Not in the stack: no ORM (plain SQL), no state library beyond Zustand, no Yjs (real-time co-editing cut).
